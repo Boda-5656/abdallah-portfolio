@@ -1,0 +1,30 @@
+<section class="hero" id="hero">
+  <div class="hero-grid section-shell">
+    <div class="hero-copy">
+      <div class="availability"><span></span> {{ language.isArabic ? 'متاح للعمل على مشاريع جديدة' : 'Available for new projects' }}</div>
+      <p class="intro">{{ language.isArabic ? 'مرحباً، أنا' : "Hi, I'm" }}</p>
+      <h1>{{ language.isArabic ? 'عبدالله' : 'Abdallah' }}<br><em>{{ language.isArabic ? 'أيمن' : 'Ayman' }}</em></h1>
+      <p class="role"><span></span> Front-End Developer</p>
+      <p class="summary">{{ language.isArabic ? 'أحوّل الأفكار إلى تجارب رقمية أنيقة وسريعة، بواجهات عصرية تركز على التفاصيل وتجربة المستخدم.' : 'I turn ideas into polished, fast digital experiences with modern interfaces focused on detail and user experience.' }}</p>
+      <div class="hero-actions">
+        <a href="#projects" class="primary-action">{{ language.isArabic ? 'شاهد أعمالي' : 'View my work' }} <i class="bi bi-arrow-left"></i></a>
+        <a href="#contact" class="secondary-action">{{ language.isArabic ? 'تواصل معي' : 'Contact me' }}</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>+3</strong><span>{{ language.isArabic ? 'سنوات تعلم وتطوير' : 'Years learning and building' }}</span></div>
+        <div><strong>+1</strong><span>{{ language.isArabic ? 'مشروع مميز' : 'Featured project' }}</span></div>
+        <div><strong>100%</strong><span>{{ language.isArabic ? 'اهتمام بالتفاصيل' : 'Attention to detail' }}</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" [attr.aria-label]="language.isArabic ? 'صورة عبدالله أيمن' : 'Portrait of Abdallah Ayman'">
+      <div class="green-orbit orbit-one"></div>
+      <div class="green-orbit orbit-two"></div>
+      <div class="portrait-card">
+        <img src="assets/Profile Photo/IMG_20260523_095405_761.webp" [alt]="language.isArabic ? 'عبدالله أيمن' : 'Abdallah Ayman'">
+      </div>
+      <div class="floating-card code-card"><i class="bi bi-code-slash"></i><div><strong>Clean Code</strong><span>Modern & scalable</span></div></div>
+      <div class="floating-card design-card"><i class="bi bi-palette2"></i><div><strong>UI/UX</strong><span>Pixel perfect</span></div></div>
+    </div>
+  </div>
+</section>
+

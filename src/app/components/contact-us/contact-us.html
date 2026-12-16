@@ -1,0 +1,12 @@
+<section class="contact-section" id="contact">
+  <div class="contact-grid section-shell">
+    <div class="contact-copy">
+      <div class="section-heading"><span class="eyebrow">{{ language.isArabic ? 'تواصل معي' : 'Get in touch' }}</span><h2>{{ language.isArabic ? 'لديك فكرة؟' : 'Have an idea?' }}<br>{{ language.isArabic ? 'لنصنعها معاً.' : "Let's build it together." }}</h2></div>
+      <p>{{ language.isArabic ? 'للتواصل بخصوص المشاريع أو فرص التعاون، استخدم أحد الرقمين التاليين.' : 'For project inquiries or collaboration opportunities, reach me at either number below.' }}</p>
+      <div class="phone-list" [attr.aria-label]="language.isArabic ? 'أرقام التواصل' : 'Contact phone numbers'">
+        <div class="phone-number"><i class="bi bi-telephone"></i><span dir="ltr">01203662380</span></div>
+        <div class="phone-number"><i class="bi bi-telephone"></i><span dir="ltr">01035590218</span></div>
+      </div>
+    </div>
+  </div>
+</section>
