@@ -6,8 +6,39 @@
     </div>
     <div class="projects-grid">
       <article class="project-card">
-        <div class="project-image"><img src="assets/coffe 2.jpg" [alt]="language.isArabic ? 'مقهى إلكتروني' : 'Online coffee shop'"><span>Web Application</span></div>
-        <div class="project-body"><div><small>UI / Front-End</small><h3>{{ language.isArabic ? 'موقع قهوة متكامل' : 'Complete coffee shop website' }}</h3></div><a href="assets/PDF/project 1.pdf" target="_blank" [attr.aria-label]="language.isArabic ? 'عرض المشروع' : 'View project'"><i class="bi bi-arrow-left"></i></a></div>
+        <div class="project-image">
+          <img src="assets/coffe 2.jpg" [alt]="language.isArabic ? 'مقهى إلكتروني' : 'Online coffee shop'">
+          <span>Angular · Web Application</span>
+        </div>
+        <div class="project-body">
+          <div class="project-details">
+            <small>{{ language.isArabic ? 'واجهات المستخدم · تصميم متجاوب' : 'UI / Front-End · Responsive design' }}</small>
+            <h3>{{ language.isArabic ? 'موقع قهوة متكامل' : 'Complete coffee shop website' }}</h3>
+          </div>
+          <div class="project-actions">
+            <a class="project-live" href="https://coffee-shop-kappa-three.vercel.app/login" target="_blank" rel="noopener noreferrer" [attr.aria-label]="language.isArabic ? 'زيارة الموقع المنشور' : 'Visit live website'">
+              {{ language.isArabic ? 'زيارة الموقع' : 'Visit live site' }}
+              <i class="bi bi-box-arrow-up-left"></i>
+            </a>
+            <a class="project-pdf" href="assets/PDF/project 1.pdf" target="_blank" rel="noopener noreferrer" [attr.aria-label]="language.isArabic ? 'عرض ملف المشروع' : 'View project PDF'">
+              <i class="bi bi-file-earmark-pdf"></i>
+            </a>
+          </div>
+        </div>
+        <div class="project-credentials" [attr.aria-label]="language.isArabic ? 'بيانات تسجيل الدخول للموقع' : 'Website login details'">
+          <span class="credentials-title">
+            <i class="bi bi-key-fill"></i>
+            {{ language.isArabic ? 'بيانات الدخول التجريبية' : 'Demo login details' }}
+          </span>
+          <div class="credential-row">
+            <span>{{ language.isArabic ? 'اسم المستخدم' : 'Username' }}</span>
+            <strong>Abdallah Ayman</strong>
+          </div>
+          <div class="credential-row">
+            <span>{{ language.isArabic ? 'كلمة المرور' : 'Password' }}</span>
+            <strong>Abdallahaiman282010</strong>
+          </div>
+        </div>
       </article>
     </div>
   </div>

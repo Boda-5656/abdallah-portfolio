@@ -15,4 +15,14 @@
 .about-details strong { overflow-wrap: anywhere; color: var(--ink); font-size: .82rem; }
 .about-button { height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 22px; border-radius: 13px; background: var(--green-950); color: #fff; font-weight: 800; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 50px; } }
-@media (max-width: 560px) { .about-section { padding: 70px 0; } .about-details { grid-template-columns: 1fr; } .experience-badge { left: 10px; } }
+@media (max-width: 560px) {
+  .about-section { padding: 56px 0; }
+  .about-grid { gap: 38px; }
+  .about-image { aspect-ratio: 4 / 3; border-radius: 18px 18px 18px 70px; }
+  .about-details { grid-template-columns: 1fr; }
+  .experience-badge { left: 8px; bottom: 12px; gap: 8px; padding: 10px 12px; border-width: 5px; }
+  .experience-badge strong { font-size: 1.65rem; }
+  .experience-badge span { font-size: .62rem; }
+  .about-copy > p { font-size: .92rem; line-height: 1.75; }
+  .about-button { width: 100%; justify-content: center; }
+}

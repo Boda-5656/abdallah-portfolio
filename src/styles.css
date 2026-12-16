@@ -191,3 +191,17 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 560px) {
+  .section-shell {
+    width: calc(100% - 28px);
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 2rem;
+  }
+}

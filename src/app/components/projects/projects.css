@@ -10,5 +10,33 @@
 .project-body { min-height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; }
 .project-body small { color: var(--green-600); font-weight: 800; }
 .project-body h3 { margin: 5px 0 0; color: var(--ink); font-size: 1.08rem; }
-.project-body a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--green-950); color: #fff; }
-@media (max-width: 760px) { .projects-section { padding: 70px 0; } .projects-header { align-items: flex-start; } .all-projects { display: none; } }
+.project-details { min-width: 0; }
+.project-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.project-actions a { height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+.project-live { gap: 8px; padding: 0 14px; background: var(--green-950); color: #fff; font-size: .82rem; font-weight: 800; }
+.project-pdf { width: 44px; border: 1px solid var(--line); background: #fff; color: var(--green-800); font-size: 1.12rem; }
+.project-credentials { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--line); background: var(--green-50); direction: ltr; }
+.credentials-title { display: flex; align-items: center; gap: 8px; color: var(--green-900); font-size: .82rem; font-weight: 800; direction: rtl; }
+.credentials-title i { color: var(--green-600); }
+.credential-row { min-width: 0; display: grid; gap: 3px; }
+.credential-row span { color: var(--muted); font-size: .68rem; font-weight: 800; direction: rtl; }
+.credential-row strong { overflow-wrap: anywhere; color: var(--ink); font-size: .82rem; direction: ltr; }
+@media (max-width: 760px) {
+  .projects-section { padding: 56px 0; }
+  .projects-header { align-items: flex-start; }
+  .all-projects { display: none; }
+  .projects-grid { max-width: 100%; }
+  .project-card { border-radius: 16px; }
+  .project-image { height: 210px; }
+  .project-body { min-height: 0; align-items: flex-start; flex-direction: column; gap: 14px; padding: 16px; }
+  .project-details { width: 100%; }
+  .project-details h3 { font-size: 1rem; }
+  .project-actions { width: 100%; }
+  .project-live { flex: 1; min-height: 48px; }
+  .project-pdf { width: 48px; height: 48px; }
+  .project-image > span { right: 12px; top: 12px; max-width: calc(100% - 24px); }
+  .project-credentials { grid-template-columns: 1fr; gap: 10px; padding: 14px 16px; }
+  .credentials-title { padding-bottom: 2px; }
+  .credential-row { grid-template-columns: 86px 1fr; align-items: center; direction: rtl; }
+  .credential-row strong { text-align: left; font-size: .78rem; }
+}
