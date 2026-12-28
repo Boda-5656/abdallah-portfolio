@@ -33,7 +33,6 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
   private cameraTarget?: THREE_TYPES.Vector3;
 
   private mainObject?: THREE_TYPES.Object3D;
-  private portraitGroup?: THREE_TYPES.Group;
 
   private destroyed = false;
   private animationId = 0;
@@ -48,63 +47,41 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
   }> = [];
 
   // ==========================================
-  // PORTRAIT
+  // INTERACTIVE CODE PORTRAIT
   // ==========================================
 
   private heroVisual?: HTMLElement;
   private portraitElement?: HTMLElement;
-  private originalPortraitOpacity = '';
+  private portraitCanvas?: HTMLCanvasElement;
+  private portraitContext?: CanvasRenderingContext2D;
 
-  private voxelMesh?: THREE_TYPES.InstancedMesh;
+  private portraitGlyphs: Array<{
+    char: string;
+    x: number;
+    y: number;
+    scatterX: number;
+    scatterY: number;
+    alpha: number;
+    color: string;
+    size: number;
+    phase: number;
+  }> = [];
 
-  private voxelBasePositions?: Float32Array;
-  private voxelCurrentPositions?: Float32Array;
-  private voxelDepthScales?: Float32Array;
-  private voxelGridIndex?: Int32Array;
-
-  private voxelColumns = 0;
-  private voxelRows = 0;
-  private voxelCount = 0;
-
-  private voxelWidth = 0;
-  private voxelHeight = 0;
-  private voxelXYScale = 0;
-
-  // ==========================================
-  // POINTER INTERACTION
-  // ==========================================
-
-  private raycaster?: THREE_TYPES.Raycaster;
-  private pointerNdc?: THREE_TYPES.Vector2;
-
-  private interactionPlane?: THREE_TYPES.Plane;
-  private intersectionPoint?: THREE_TYPES.Vector3;
-  private pointerLocalPoint?: THREE_TYPES.Vector3;
-
-  private interactionOrigin?: THREE_TYPES.Vector3;
-  private interactionNormal?: THREE_TYPES.Vector3;
-  private interactionDummy?: THREE_TYPES.Object3D;
-
-  private pointerActive = false;
-  private pointerLocalX = 0;
-  private pointerLocalY = 0;
-
-  private interactionDirty = false;
-
-  private activeVoxelIndices = new Set<number>();
-
-  private readonly pointerRadius = 0.48;
-  private readonly pointerStrength = 0.42;
-  private readonly pointerDepth = 0.22;
+  private portraitReveal = 0;
+  private portraitRevealTarget = 0;
+  private portraitAnimating = false;
 
   // ==========================================
   // ENVIRONMENTS
   // ==========================================
 
-  private galleryScreens: Array<{
-    group: THREE_TYPES.Group;
+  private codeStreams: Array<{
+    sprite: THREE_TYPES.Sprite;
+    direction: number;
+    speed: number;
     baseY: number;
     phase: number;
+    baseOpacity: number;
   }> = [];
 
   private conveyorBoxes: THREE_TYPES.Mesh[] = [];
@@ -245,7 +222,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
       this.createWorldGrids(THREE);
       this.createHeroDecorations(THREE);
-      this.createProjectGallery(THREE);
+      this.createCodeStreams(THREE);
       this.createFactoryWorld(THREE);
       this.createCityWorld(THREE);
       this.createContactWorld(THREE);
@@ -263,23 +240,16 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       if (portraitImage) {
 
         const success =
-          await this.createVoxelPortrait(
-            THREE,
-            portraitImage
-          );
+          this.createCodePortraitOverlay(portraitImage);
 
-        if (success) {
-          this.setupVoxelInteraction(THREE);
-        } else {
-          this.createFallbackObject(THREE);
+        if (!success) {
+          console.warn('Code portrait overlay could not be created. Showing the original photo.');
         }
 
       } else {
 
-        this.createFallbackObject(THREE);
-
         console.warn(
-          'Portrait unavailable. Geometric fallback created.'
+          'Portrait unavailable. The 3D background will run without the portrait overlay.'
         );
 
       }
@@ -313,8 +283,8 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
           },
 
           {
-            camera: { x: -3.8, y: 0.2, z: -11 },
-            target: { x: -3.8, y: 0, z: -20 }
+            camera: { x: 0, y: 0.2, z: -11 },
+            target: { x: 0, y: 0, z: -20 }
           },
 
           {
@@ -323,8 +293,8 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
           },
 
           {
-            camera: { x: 3.8, y: 0.2, z: -11 },
-            target: { x: 3.8, y: 0, z: -20 }
+            camera: { x: 0, y: 0.2, z: -11 },
+            target: { x: 0, y: 0, z: -20 }
           },
 
           {
@@ -360,10 +330,6 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
               this.scrollProgress = self.progress;
 
-              if (self.progress > 0.13) {
-                this.deactivatePointer();
-              }
-
             }
           }
 
@@ -395,33 +361,6 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
         }
 
-        if (this.portraitGroup) {
-
-          timeline.to(
-            this.portraitGroup.position,
-            {
-              x: 4.3,
-              y: 0.15,
-              z: -2,
-              duration: 1,
-              ease: 'none'
-            },
-            0
-          );
-
-          timeline.to(
-            this.portraitGroup.scale,
-            {
-              x: 0.82,
-              y: 0.82,
-              z: 0.82,
-              duration: 1,
-              ease: 'none'
-            },
-            0
-          );
-
-        }
 
       });
 
@@ -436,8 +375,8 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       this.animate();
 
       console.log('Cinematic 3D World initialized.');
-      console.log('Voxel Portrait initialized.');
-      console.log('Project Gallery initialized.');
+      console.log('Interactive Code Portrait initialized.');
+      console.log('Background Code Streams initialized.');
       console.log('Factory World initialized.');
       console.log('Digital City initialized.');
       console.log('Contact Portal initialized.');
@@ -569,335 +508,154 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
   }
 
   // ==========================================
-  // PROJECT GALLERY
+  // BACKGROUND CODE STREAMS
   // ==========================================
 
-  private createProjectGallery(
+  private createCodeStreams(
     THREE: typeof import('three')
   ): void {
 
-    const projects = [
+    if (!this.scene) return;
 
-      {
-        title: 'MY PORTFOLIO',
-        subtitle: 'Digital Experience',
-        accent: '#40D99A',
-        type: 'portfolio'
-      },
+    const snippets = [
+      [
+        'const experience = new Experience();',
+        'await renderer.initialize();',
+        'camera.position.set(0, 2, 8);'
+      ],
+      [
+        'interface DeveloperProfile {',
+        '  name: string;',
+        '  skills: Technology[];'
+      ],
+      [
+        'async function loadProjects() {',
+        '  return await api.get("/projects");',
+        '}'
+      ],
+      [
+        'class PortfolioEngine extends Scene {',
+        '  render(frame: number): void;',
+        '}'
+      ],
+      [
+        'const response = await fetch("/api/profile");',
+        'if (response.ok) await response.json();',
+        'return { status: "ready" };'
+      ],
+      [
+        'function buildExperience(data: Data) {',
+        '  return createInterface(data);',
+        '}'
+      ]
+    ];
 
-      {
-        title: 'COFFEE SHOP',
-        subtitle: 'Modern Web Application',
-        accent: '#D8A56D',
-        type: 'coffee'
-      },
+    const textures = snippets.map((lines) => {
 
-      {
-        title: 'ABU EL FADL',
-        subtitle: 'Customer Growth System',
-        accent: '#42DFA0',
-        type: 'management'
+      const canvas = document.createElement('canvas');
+      canvas.width = 1120;
+      canvas.height = 210;
+
+      const context = canvas.getContext('2d');
+      if (!context) {
+        throw new Error('Unable to create background code texture.');
       }
 
-    ];
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.textBaseline = 'middle';
 
-    const positions = [
-      { x: -3.8, rotation: 0.24 },
-      { x: 0, rotation: 0 },
-      { x: 3.8, rotation: -0.24 }
-    ];
+      context.fillStyle = 'rgba(100, 255, 174, 0.34)';
+      context.fillRect(22, 22, 3, 164);
 
-    projects.forEach((project, index) => {
+      lines.forEach((line, lineIndex) => {
 
-      const group = new THREE.Group();
+        const y = 48 + lineIndex * 58;
 
-      const width = 4.3;
-      const height = 2.65;
+        context.fillStyle = 'rgba(116, 255, 185, 0.42)';
+        context.font = '17px Consolas, monospace';
+        context.fillText('0' + (lineIndex + 1), 42, y);
 
-      const frameGeometry = new THREE.BoxGeometry(
-        width + 0.16,
-        height + 0.16,
-        0.18
-      );
+        context.fillStyle = lineIndex === 0
+          ? 'rgba(174, 255, 206, 0.95)'
+          : 'rgba(101, 226, 157, 0.82)';
 
-      const frameMaterial = new THREE.MeshStandardMaterial({
-
-        color: 0x101b17,
-        metalness: 0.88,
-        roughness: 0.23
+        context.font = (lineIndex === 0 ? '24px' : '21px') + ' Consolas, monospace';
+        context.fillText(line, 92, y);
 
       });
 
-      const frame = new THREE.Mesh(
-        frameGeometry,
-        frameMaterial
-      );
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.needsUpdate = true;
+      return texture;
 
-      frame.position.z = -0.10;
+    });
 
-      group.add(frame);
+    this.disposables.push(...textures);
 
-      const texture = this.createProjectTexture(
-        THREE,
-        project
-      );
+    const random = (value: number): number => {
+      const number = Math.sin(value * 127.1) * 43758.5453;
+      return number - Math.floor(number);
+    };
 
-      const screenGeometry = new THREE.PlaneGeometry(
-        width,
-        height,
-        32,
-        12
-      );
+    const depthBands = [
+      -3, -10, -17, -24, -31, -38,
+      -45, -52, -59, -66, -73, -80, -87
+    ];
 
-      // Correct attribute access.
+    for (let i = 0; i < 30; i++) {
 
-      const screenPositions =
-        screenGeometry.getAttribute('position');
+      const direction = i % 2 === 0 ? 1 : -1;
+      const band = i % depthBands.length;
+      const lane = Math.floor(i / depthBands.length);
 
-      for (
-        let i = 0;
-        i < screenPositions.count;
-        i++
-      ) {
+      const yBase = (lane % 3 - 1) * 1.45 +
+        (random(i + 41) - 0.5) * 0.8;
 
-        const x = screenPositions.getX(i);
+      const z = depthBands[band] + (random(i + 17) - 0.5) * 2.2;
+      const texture = textures[i % textures.length];
 
-        const curve =
-          -0.19 * Math.pow(x / (width / 2), 2);
-
-        screenPositions.setZ(i, curve);
-
-      }
-
-      screenPositions.needsUpdate = true;
-
-      screenGeometry.computeVertexNormals();
-
-      const screenMaterial = new THREE.MeshBasicMaterial({
+      const material = new THREE.SpriteMaterial({
 
         map: texture,
-        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.12 + random(i + 71) * 0.09,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        depthTest: true,
         toneMapped: false
 
       });
 
-      const screen = new THREE.Mesh(
-        screenGeometry,
-        screenMaterial
+      const sprite = new THREE.Sprite(material);
+      const width = 5.4 + random(i + 11) * 2.9;
+      sprite.scale.set(width, width * 0.1875, 1);
+
+      sprite.position.set(
+        direction > 0
+          ? -9.4 + random(i + 101) * 3.2
+          : 9.4 - random(i + 101) * 3.2,
+        yBase,
+        z
       );
 
-      screen.position.z = 0.01;
+      sprite.renderOrder = -2;
+      this.scene.add(sprite);
 
-      group.add(screen);
+      this.codeStreams.push({
 
-      const edgeGeometry = new THREE.EdgesGeometry(
-        frameGeometry
-      );
-
-      const edgeMaterial = new THREE.LineBasicMaterial({
-
-        color: 0x42d99a,
-        transparent: true,
-        opacity: 0.48
+        sprite,
+        direction,
+        speed: 0.48 + random(i + 211) * 0.72,
+        baseY: yBase,
+        phase: random(i + 301) * Math.PI * 2,
+        baseOpacity: material.opacity
 
       });
 
-      const edges = new THREE.LineSegments(
-        edgeGeometry,
-        edgeMaterial
-      );
-
-      edges.position.copy(frame.position);
-
-      group.add(edges);
-
-      group.position.set(
-        positions[index].x,
-        0,
-        -20
-      );
-
-      group.rotation.y =
-        positions[index].rotation;
-
-      this.scene!.add(group);
-
-      this.galleryScreens.push({
-
-        group,
-        baseY: 0,
-        phase: index * 1.9
-
-      });
-
-      this.disposables.push(
-        frameGeometry,
-        frameMaterial,
-        texture,
-        screenGeometry,
-        screenMaterial,
-        edgeGeometry,
-        edgeMaterial
-      );
-
-    });
-
-  }
-
-  // ==========================================
-  // PROJECT TEXTURES
-  // ==========================================
-
-  private createProjectTexture(
-    THREE: typeof import('three'),
-    project: {
-      title: string;
-      subtitle: string;
-      accent: string;
-      type: string;
-    }
-  ): THREE_TYPES.CanvasTexture {
-
-    const canvas = document.createElement('canvas');
-
-    canvas.width = 1024;
-    canvas.height = 640;
-
-    const context = canvas.getContext('2d')!;
-
-    context.fillStyle = '#09130F';
-    context.fillRect(0, 0, 1024, 640);
-
-    context.fillStyle = '#101D17';
-    context.fillRect(0, 0, 1024, 64);
-
-    context.fillStyle = project.accent;
-
-    context.beginPath();
-    context.arc(35, 32, 9, 0, Math.PI * 2);
-    context.fill();
-
-    context.fillStyle = '#E7F5EC';
-    context.font = 'bold 19px Arial';
-
-    context.fillText(
-      'ABDALLAH / DIGITAL STUDIO',
-      62,
-      39
-    );
-
-    context.fillStyle = '#101A15';
-    context.fillRect(0, 64, 155, 576);
-
-    for (let i = 0; i < 6; i++) {
-
-      context.fillStyle =
-        i === 0 ? project.accent : '#405047';
-
-      context.fillRect(
-        24,
-        110 + i * 55,
-        i === 0 ? 95 : 72,
-        8
-      );
+      this.disposables.push(material);
 
     }
-
-    context.fillStyle = '#F1F7F2';
-    context.font = 'bold 48px Arial';
-
-    context.fillText(
-      project.title,
-      205,
-      175
-    );
-
-    context.fillStyle = '#9AADA2';
-    context.font = '21px Arial';
-
-    context.fillText(
-      project.subtitle,
-      207,
-      215
-    );
-
-    context.fillStyle = '#14251D';
-
-    context.fillRect(
-      205,
-      260,
-      770,
-      310
-    );
-
-    context.strokeStyle = project.accent;
-    context.lineWidth = 2;
-
-    context.strokeRect(
-      205,
-      260,
-      770,
-      310
-    );
-
-    if (project.type === 'portfolio') {
-
-      context.fillStyle = project.accent;
-      context.font = 'bold 60px Arial';
-
-      context.fillText('DEVELOPER', 260, 365);
-      context.fillText('PORTFOLIO', 260, 435);
-
-      context.fillStyle = '#8DAA9A';
-      context.font = '20px Arial';
-
-      context.fillText(
-        'Creative Web Experiences',
-        265,
-        490
-      );
-
-    } else if (project.type === 'coffee') {
-
-      context.fillStyle = '#D8A56D';
-      context.font = 'bold 53px Georgia';
-
-      context.fillText('COFFEE', 260, 390);
-
-      context.fillStyle = '#E8D8C5';
-      context.font = '25px Georgia';
-
-      context.fillText(
-        'CRAFTED FOR YOU',
-        266,
-        440
-      );
-
-    } else {
-
-      context.fillStyle = project.accent;
-      context.font = 'bold 52px Arial';
-
-      context.fillText('CUSTOMER', 260, 375);
-      context.fillText('GROWTH', 260, 440);
-
-      context.fillStyle = '#9EB7AA';
-      context.font = '19px Arial';
-
-      context.fillText(
-        'Digital Loyalty & Management',
-        265,
-        490
-      );
-
-    }
-
-    const texture = new THREE.CanvasTexture(canvas);
-
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
-
-    return texture;
 
   }
 
@@ -1591,85 +1349,74 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     this.backgroundTime += deltaTime;
 
-    // Floating screens.
+    // Code fragments travel in opposite directions and at different depths.
+    for (const stream of this.codeStreams) {
 
-    for (const screen of this.galleryScreens) {
+      stream.sprite.position.x +=
+        stream.direction * stream.speed * deltaTime;
 
-      screen.group.position.y =
-        screen.baseY +
-        Math.sin(
-          this.backgroundTime * 0.55 + screen.phase
-        ) * 0.055;
+      if (stream.direction > 0 && stream.sprite.position.x > 11.2) {
+        stream.sprite.position.x = -11.2;
+      } else if (stream.direction < 0 && stream.sprite.position.x < -11.2) {
+        stream.sprite.position.x = 11.2;
+      }
 
+      stream.sprite.position.y =
+        stream.baseY +
+        Math.sin(this.backgroundTime * 0.58 + stream.phase) * 0.12;
+
+      stream.sprite.material.opacity =
+        stream.baseOpacity *
+        (0.84 + Math.sin(this.backgroundTime * 0.7 + stream.phase) * 0.16);
     }
 
     // Conveyor boxes.
-
     for (const box of this.conveyorBoxes) {
-
       box.position.z -= deltaTime * 1.15;
-
-      if (box.position.z < -46) {
-        box.position.z = -34;
-      }
-
+      if (box.position.z < -46) box.position.z = -34;
       box.rotation.y += deltaTime * 0.12;
-
     }
 
     // Robot arms.
-
     this.robotArms.forEach((arm, index) => {
-
       arm.rotation.z =
-        Math.sin(
-          this.backgroundTime * 0.6 + index
-        ) * 0.075;
-
+        Math.sin(this.backgroundTime * 0.6 + index) * 0.075;
     });
 
-    // Particles.
-
+    // Ambient particles.
     if (
-      !this.backgroundParticles ||
-      !this.particlePositions ||
-      !this.particleBasePositions ||
-      !this.particlePhases ||
-      !this.particleSpeeds
+      this.backgroundParticles &&
+      this.particlePositions &&
+      this.particleBasePositions &&
+      this.particlePhases &&
+      this.particleSpeeds
     ) {
-      return;
+
+      const count = this.particlePhases.length;
+
+      for (let i = 0; i < count; i++) {
+
+        const offset = i * 3;
+        const phase = this.particlePhases[i];
+        const time = this.backgroundTime * this.particleSpeeds[i];
+
+        this.particlePositions[offset] =
+          this.particleBasePositions[offset] +
+          Math.sin(time + phase) * 0.09;
+
+        this.particlePositions[offset + 1] =
+          this.particleBasePositions[offset + 1] +
+          Math.cos(time * 0.8 + phase) * 0.13;
+
+        this.particlePositions[offset + 2] =
+          this.particleBasePositions[offset + 2] +
+          Math.sin(time * 0.5 + phase) * 0.045;
+      }
+
+      const attribute =
+        this.backgroundParticles.geometry.getAttribute('position');
+      attribute.needsUpdate = true;
     }
-
-    const count = this.particlePhases.length;
-
-    for (let i = 0; i < count; i++) {
-
-      const offset = i * 3;
-
-      const phase = this.particlePhases[i];
-
-      const time =
-        this.backgroundTime * this.particleSpeeds[i];
-
-      this.particlePositions[offset] =
-        this.particleBasePositions[offset] +
-        Math.sin(time + phase) * 0.09;
-
-      this.particlePositions[offset + 1] =
-        this.particleBasePositions[offset + 1] +
-        Math.cos(time * 0.8 + phase) * 0.13;
-
-      this.particlePositions[offset + 2] =
-        this.particleBasePositions[offset + 2] +
-        Math.sin(time * 0.5 + phase) * 0.045;
-
-    }
-
-    const attribute =
-      this.backgroundParticles.geometry.getAttribute('position');
-
-    attribute.needsUpdate = true;
-
   }
 
   // ==========================================
@@ -1766,67 +1513,53 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
   }
 
   // ==========================================
-  // VOXEL PORTRAIT
+  // TYPOGRAPHIC PORTRAIT / CODE REVEAL
   // ==========================================
 
-  private async createVoxelPortrait(
-    THREE: typeof import('three'),
+  private createCodePortraitOverlay(
     image: HTMLImageElement
-  ): Promise<boolean> {
+  ): boolean {
 
-    if (!this.scene) return false;
+    const portraitCard = image.closest<HTMLElement>('.portrait-card');
+    if (!portraitCard) return false;
 
-    const columns = 400;
-    const rows = 512;
+    const columns = 76;
+    const rows = 96;
+    const sampleCanvas = document.createElement('canvas');
 
-    this.voxelColumns = columns;
-    this.voxelRows = rows;
+    sampleCanvas.width = columns;
+    sampleCanvas.height = rows;
 
-    const canvas = document.createElement('canvas');
-
-    canvas.width = columns;
-    canvas.height = rows;
-
-    const context = canvas.getContext('2d', {
+    const sampleContext = sampleCanvas.getContext('2d', {
       willReadFrequently: true
     });
 
-    if (!context) return false;
-
-    // Image crop.
+    if (!sampleContext) return false;
 
     const sourceWidth = image.naturalWidth;
     const sourceHeight = image.naturalHeight;
+    if (!sourceWidth || !sourceHeight) return false;
 
     const targetAspect = columns / rows;
     const sourceAspect = sourceWidth / sourceHeight;
-
     let sx = 0;
     let sy = 0;
-
     let cropWidth = sourceWidth;
     let cropHeight = sourceHeight;
 
     if (sourceAspect > targetAspect) {
-
       cropWidth = sourceHeight * targetAspect;
-
       sx = (sourceWidth - cropWidth) / 2;
-
     } else {
-
       cropHeight = sourceWidth / targetAspect;
-
       sy = (sourceHeight - cropHeight) / 2;
-
     }
 
     try {
 
-      context.imageSmoothingEnabled = true;
-      context.imageSmoothingQuality = 'high';
-
-      context.drawImage(
+      sampleContext.imageSmoothingEnabled = true;
+      sampleContext.imageSmoothingQuality = 'high';
+      sampleContext.drawImage(
         image,
         sx,
         sy,
@@ -1840,11 +1573,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     } catch (error) {
 
-      console.error(
-        'Portrait image drawing failed:',
-        error
-      );
-
+      console.error('Unable to sample portrait image for code art.', error);
       return false;
 
     }
@@ -1852,638 +1581,219 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     let pixels: ImageData;
 
     try {
-
-      pixels = context.getImageData(
-        0,
-        0,
-        columns,
-        rows
-      );
-
+      pixels = sampleContext.getImageData(0, 0, columns, rows);
     } catch (error) {
-
-      console.error(
-        'Portrait image pixel access failed.',
-        error
-      );
-
+      console.error('Unable to read portrait pixels.', error);
       return false;
-
     }
 
-    const data = pixels.data;
+    const canvas = document.createElement('canvas');
+    canvas.width = 456;
+    canvas.height = 576;
+    canvas.className = 'code-portrait-overlay';
+    canvas.setAttribute('aria-hidden', 'true');
 
-    // Count visible pixels.
-
-    let visibleCount = 0;
-
-    for (let i = 0; i < data.length; i += 4) {
-
-      if (data[i + 3] > 12) {
-        visibleCount++;
-      }
-
-    }
-
-    if (visibleCount < 100) return false;
-
-    // Create group.
-
-    const group = new THREE.Group();
-
-    group.position.set(2.15, 0.05, 0);
-
-    const worldWidth = 3.6;
-
-    const voxelWidth = worldWidth / columns;
-
-    const voxelHeight = worldWidth * rows / columns;
-
-    this.voxelWidth = voxelWidth;
-
-    // FIX: This property is now declared in the class.
-
-    this.voxelHeight = voxelHeight;
-
-    const voxelXYScale = voxelWidth * 0.94;
-
-    this.voxelXYScale = voxelXYScale;
-
-    const geometry = new THREE.BoxGeometry(
-      1,
-      1,
-      1
-    );
-
-    const material = new THREE.MeshStandardMaterial({
-
-      roughness: 0.72,
-      metalness: 0.06
-
+    Object.assign(canvas.style, {
+      position: 'absolute',
+      inset: '0',
+      zIndex: '3',
+      display: 'block',
+      width: '100%',
+      height: '100%',
+      pointerEvents: 'none',
+      mixBlendMode: 'screen',
+      opacity: '1'
     });
 
-    const voxels = new THREE.InstancedMesh(
-      geometry,
-      material,
-      visibleCount
-    );
+    const context = canvas.getContext('2d');
+    if (!context) return false;
 
-    voxels.instanceMatrix.setUsage(
-      THREE.DynamicDrawUsage
-    );
+    const cellWidth = canvas.width / columns;
+    const cellHeight = canvas.height / rows;
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
 
-    voxels.frustumCulled = false;
+    const glyphBank = [
+      '0', '1', '{', '}', '<', '>', '/', ';',
+      '=', '+', '*', 'A', 'S', 'Y', 'N', 'C',
+      '(', ')', '[', ']', '=>', 'const'
+    ];
 
-    const basePositions = new Float32Array(
-      visibleCount * 3
-    );
+    const random = (value: number): number => {
+      const number = Math.sin(value * 127.1) * 43758.5453;
+      return number - Math.floor(number);
+    };
 
-    const currentPositions = new Float32Array(
-      visibleCount * 3
-    );
-
-    const depthScales = new Float32Array(
-      visibleCount
-    );
-
-    const gridIndex = new Int32Array(
-      columns * rows
-    );
-
-    gridIndex.fill(-1);
-
-    const dummy = new THREE.Object3D();
-
-    const color = new THREE.Color();
-
-    let index = 0;
-
-    // Build voxels.
+    this.portraitGlyphs = [];
 
     for (let row = 0; row < rows; row++) {
 
       for (let column = 0; column < columns; column++) {
 
-        const pixelIndex =
-          (row * columns + column) * 4;
+        const pixelIndex = (row * columns + column) * 4;
+        const red = pixels.data[pixelIndex];
+        const green = pixels.data[pixelIndex + 1];
+        const blue = pixels.data[pixelIndex + 2];
+        const alpha = pixels.data[pixelIndex + 3];
 
-        const red = data[pixelIndex];
-        const green = data[pixelIndex + 1];
-        const blue = data[pixelIndex + 2];
-        const alpha = data[pixelIndex + 3];
-
-        if (alpha <= 12) continue;
+        if (alpha < 18) continue;
 
         const brightness =
-          (red + green + blue) / 765;
+          (red * 0.28 + green * 0.58 + blue * 0.14) / 255;
 
-        const x =
-          (column - (columns - 1) / 2) * voxelWidth;
-
-        const y =
-          ((rows - 1) / 2 - row) * voxelWidth;
-
-        const depth =
-          (brightness - 0.5) * 0.18;
-
-        const offset = index * 3;
-
-        basePositions[offset] = x;
-        basePositions[offset + 1] = y;
-        basePositions[offset + 2] = depth;
-
-        currentPositions[offset] = x;
-        currentPositions[offset + 1] = y;
-        currentPositions[offset + 2] = depth;
-
-        const depthScale =
-          voxelWidth * (0.72 + brightness * 0.42);
-
-        depthScales[index] = depthScale;
-
-        gridIndex[row * columns + column] = index;
-
-        dummy.position.set(x, y, depth);
-
-        dummy.scale.set(
-          voxelXYScale,
-          voxelXYScale,
-          depthScale
+        const seed = row * columns + column;
+        const charIndex = Math.floor(
+          random(seed + 17) * glyphBank.length
         );
 
-        dummy.updateMatrix();
+        const x = (column + 0.5) * cellWidth;
+        const y = (row + 0.5) * cellHeight;
+        const vectorX = x - centerX;
+        const vectorY = y - centerY;
+        const angle = Math.atan2(vectorY, vectorX) +
+          (random(seed + 53) - 0.5) * 0.48;
 
-        voxels.setMatrixAt(
-          index,
-          dummy.matrix
-        );
+        const distanceFactor = 0.72 + random(seed + 83) * 0.55;
+        const scatterDistance =
+          Math.max(canvas.width, canvas.height) * distanceFactor;
 
-        color.setRGB(
-          red / 255,
-          green / 255,
-          blue / 255,
-          THREE.SRGBColorSpace
-        );
+        const color = brightness > 0.7
+          ? '#d5ffe4'
+          : brightness > 0.38
+            ? '#75f5ad'
+            : '#319a68';
 
-        voxels.setColorAt(
-          index,
-          color
-        );
-
-        index++;
+        this.portraitGlyphs.push({
+          char: glyphBank[charIndex],
+          x,
+          y,
+          scatterX: Math.cos(angle) * scatterDistance,
+          scatterY: Math.sin(angle) * scatterDistance,
+          alpha: (0.48 + brightness * 0.42) * (alpha / 255),
+          color,
+          size: 6.6 + brightness * 0.8,
+          phase: random(seed + 121) * Math.PI * 2
+        });
 
       }
 
     }
 
-    voxels.instanceMatrix.needsUpdate = true;
+    if (this.portraitGlyphs.length < 120) return false;
 
-    if (voxels.instanceColor) {
-      voxels.instanceColor.needsUpdate = true;
-    }
+    portraitCard.classList.remove('code-portrait-revealed');
+    portraitCard.classList.add('code-portrait-ready');
+    portraitCard.appendChild(canvas);
 
-    voxels.computeBoundingSphere();
+    this.portraitElement = portraitCard;
+    this.portraitCanvas = canvas;
+    this.portraitContext = context;
+    this.portraitReveal = 0;
+    this.portraitRevealTarget = 0;
+    this.portraitAnimating = false;
 
-    group.add(voxels);
-
-    this.scene.add(group);
-
-    // Store references.
-
-    this.portraitGroup = group;
-    this.voxelMesh = voxels;
-    this.mainObject = group;
-
-    this.voxelBasePositions = basePositions;
-    this.voxelCurrentPositions = currentPositions;
-    this.voxelDepthScales = depthScales;
-    this.voxelGridIndex = gridIndex;
-
-    this.voxelCount = index;
-
-    this.interactionDummy = new THREE.Object3D();
-
-    this.disposables.push(
-      geometry,
-      material
+    portraitCard.addEventListener(
+      'pointerenter',
+      this.handlePortraitPointerEnter
+    );
+    portraitCard.addEventListener(
+      'pointerleave',
+      this.handlePortraitPointerLeave
+    );
+    portraitCard.addEventListener(
+      'pointerdown',
+      this.handlePortraitPointerDown
     );
 
-    // Hide original photo.
+    this.drawPortraitCode(0);
 
-    this.portraitElement =
-      image.closest<HTMLElement>('.portrait-card') ?? undefined;
-
-    if (this.portraitElement) {
-
-      this.originalPortraitOpacity =
-        this.portraitElement.style.opacity;
-
-      this.portraitElement.style.opacity = '0';
-
-    }
-
-    this.heroVisual?.classList.add('voxel-ready');
-
-    console.log(`Created ${index} portrait voxels.`);
-
-    console.log(`Resolution: ${columns} x ${rows}`);
+    console.log(
+      'Created typographic portrait with ' +
+      this.portraitGlyphs.length +
+      ' code glyphs.'
+    );
 
     return true;
-
   }
 
-  // ==========================================
-  // POINTER INTERACTION
-  // ==========================================
-
-  private setupVoxelInteraction(
-    THREE: typeof import('three')
-  ): void {
-
-    if (!this.portraitGroup || !this.camera) {
-      return;
-    }
-
-    this.raycaster = new THREE.Raycaster();
-
-    this.pointerNdc = new THREE.Vector2();
-
-    this.interactionPlane = new THREE.Plane();
-
-    this.intersectionPoint = new THREE.Vector3();
-
-    this.pointerLocalPoint = new THREE.Vector3();
-
-    this.interactionOrigin = new THREE.Vector3();
-
-    this.interactionNormal = new THREE.Vector3();
-
-    window.addEventListener(
-      'pointermove',
-      this.handlePointerMove,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      'blur',
-      this.handlePointerLeave
-    );
-
-  }
-
-  private handlePointerMove = (
-    event: PointerEvent
-  ): void => {
-
-    if (
-      event.pointerType === 'touch' ||
-      this.scrollProgress > 0.13 ||
-      !this.portraitGroup ||
-      !this.camera ||
-      !this.raycaster ||
-      !this.pointerNdc ||
-      !this.interactionPlane ||
-      !this.intersectionPoint ||
-      !this.pointerLocalPoint ||
-      !this.interactionOrigin ||
-      !this.interactionNormal
-    ) {
-
-      this.deactivatePointer();
-
-      return;
-
-    }
-
-    this.pointerNdc.set(
-      (event.clientX / window.innerWidth) * 2 - 1,
-      -(event.clientY / window.innerHeight) * 2 + 1
-    );
-
-    this.portraitGroup.updateMatrixWorld(true);
-
-    this.interactionOrigin
-      .set(0, 0, 0)
-      .applyMatrix4(this.portraitGroup.matrixWorld);
-
-    this.interactionNormal
-      .set(0, 0, 1)
-      .transformDirection(this.portraitGroup.matrixWorld);
-
-    this.interactionPlane.setFromNormalAndCoplanarPoint(
-      this.interactionNormal,
-      this.interactionOrigin
-    );
-
-    this.raycaster.setFromCamera(
-      this.pointerNdc,
-      this.camera
-    );
-
-    const intersection =
-      this.raycaster.ray.intersectPlane(
-        this.interactionPlane,
-        this.intersectionPoint
-      );
-
-    if (!intersection) {
-
-      this.deactivatePointer();
-
-      return;
-
-    }
-
-    this.pointerLocalPoint.copy(
-      this.intersectionPoint
-    );
-
-    this.portraitGroup.worldToLocal(
-      this.pointerLocalPoint
-    );
-
-    this.pointerLocalX =
-      this.pointerLocalPoint.x;
-
-    this.pointerLocalY =
-      this.pointerLocalPoint.y;
-
-    const insidePortrait =
-
-      Math.abs(this.pointerLocalX) <=
-      this.voxelColumns * this.voxelWidth / 2 &&
-
-      Math.abs(this.pointerLocalY) <=
-      this.voxelHeight / 2;
-
-    if (!insidePortrait) {
-
-      this.deactivatePointer();
-
-      return;
-
-    }
-
-    this.pointerActive = true;
-
-    this.interactionDirty = true;
-
-    this.collectNearbyVoxels();
-
+  private handlePortraitPointerEnter = (event: PointerEvent): void => {
+    if (event.pointerType === 'touch') return;
+    this.setPortraitReveal(true);
   };
 
-  private handlePointerLeave = (): void => {
-
-    this.deactivatePointer();
-
+  private handlePortraitPointerLeave = (event: PointerEvent): void => {
+    if (event.pointerType === 'touch') return;
+    this.setPortraitReveal(false);
   };
 
-  private deactivatePointer(): void {
+  private handlePortraitPointerDown = (event: PointerEvent): void => {
+    if (event.pointerType !== 'touch') return;
+    this.setPortraitReveal(this.portraitRevealTarget < 0.5);
+  };
 
-    if (!this.pointerActive) return;
+  private setPortraitReveal(revealed: boolean): void {
 
-    this.pointerActive = false;
+    this.portraitRevealTarget = revealed ? 1 : 0;
+    this.portraitAnimating = true;
 
-    this.interactionDirty = true;
-
+    this.portraitElement?.classList.toggle(
+      'code-portrait-revealed',
+      revealed
+    );
   }
 
-  // ==========================================
-  // COLLECT NEARBY VOXELS
-  // ==========================================
+  private updatePortraitCode(deltaTime: number): void {
 
-  private collectNearbyVoxels(): void {
+    if (!this.portraitAnimating || !this.portraitContext) return;
 
-    if (
-      !this.voxelGridIndex ||
-      !this.voxelBasePositions ||
-      !this.voxelWidth
-    ) {
-      return;
+    const smoothing = 1 - Math.exp(-9.5 * deltaTime);
+    this.portraitReveal +=
+      (this.portraitRevealTarget - this.portraitReveal) * smoothing;
+
+    if (Math.abs(this.portraitRevealTarget - this.portraitReveal) < 0.0015) {
+      this.portraitReveal = this.portraitRevealTarget;
+      this.portraitAnimating = false;
     }
 
-    const radius = Math.ceil(
-      0.48 / this.voxelWidth
-    );
-
-    const centerColumn = Math.round(
-      this.pointerLocalX / this.voxelWidth +
-      (this.voxelColumns - 1) / 2
-    );
-
-    const centerRow = Math.round(
-      (this.voxelRows - 1) / 2 -
-      this.pointerLocalY / this.voxelWidth
-    );
-
-    const startColumn = Math.max(
-      0,
-      centerColumn - radius
-    );
-
-    const endColumn = Math.min(
-      this.voxelColumns - 1,
-      centerColumn + radius
-    );
-
-    const startRow = Math.max(
-      0,
-      centerRow - radius
-    );
-
-    const endRow = Math.min(
-      this.voxelRows - 1,
-      centerRow + radius
-    );
-
-    const radiusSquared = 0.48 * 0.48;
-
-    for (let row = startRow; row <= endRow; row++) {
-
-      for (
-        let column = startColumn;
-        column <= endColumn;
-        column++
-      ) {
-
-        const index =
-          this.voxelGridIndex[
-            row * this.voxelColumns + column
-          ];
-
-        if (index < 0) continue;
-
-        const offset = index * 3;
-
-        const dx =
-          this.voxelBasePositions[offset] -
-          this.pointerLocalX;
-
-        const dy =
-          this.voxelBasePositions[offset + 1] -
-          this.pointerLocalY;
-
-        if (
-          dx * dx + dy * dy <= radiusSquared
-        ) {
-
-          this.activeVoxelIndices.add(index);
-
-        }
-
-      }
-
-    }
-
+    this.drawPortraitCode(this.portraitReveal);
   }
 
-  // ==========================================
-  // UPDATE VOXELS
-  // ==========================================
+  private drawPortraitCode(progress: number): void {
 
-  private updateVoxelInteraction(
-    deltaTime: number
-  ): void {
+    const context = this.portraitContext;
+    const canvas = this.portraitCanvas;
+    if (!context || !canvas) return;
 
-    if (
-      !this.interactionDirty ||
-      !this.voxelMesh ||
-      !this.voxelBasePositions ||
-      !this.voxelCurrentPositions ||
-      !this.voxelDepthScales ||
-      !this.interactionDummy
-    ) {
-      return;
+    const eased = progress * progress * (3 - 2 * progress);
+
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.shadowColor = 'rgba(93, 255, 169, 0.78)';
+    context.shadowBlur = progress < 0.4 ? 2.2 : 0.4;
+
+    for (const glyph of this.portraitGlyphs) {
+
+      const alpha = glyph.alpha * (1 - eased);
+      if (alpha < 0.008) continue;
+
+      const drift = Math.sin(
+        this.backgroundTime * 5.5 + glyph.phase
+      ) * 2.4 * eased;
+
+      context.globalAlpha = alpha;
+      context.fillStyle = glyph.color;
+      context.font = glyph.size + 'px Consolas, monospace';
+
+      context.fillText(
+        glyph.char,
+        glyph.x + glyph.scatterX * eased + drift,
+        glyph.y + glyph.scatterY * eased
+      );
     }
 
-    const smoothing =
-      1 - Math.exp(-16 * deltaTime);
-
-    let moving = false;
-
-    const removeIndices: number[] = [];
-
-    for (const index of this.activeVoxelIndices) {
-
-      const offset = index * 3;
-
-      const baseX = this.voxelBasePositions[offset];
-
-      const baseY = this.voxelBasePositions[offset + 1];
-
-      const baseZ = this.voxelBasePositions[offset + 2];
-
-      let targetX = baseX;
-      let targetY = baseY;
-      let targetZ = baseZ;
-
-      let influenced = false;
-
-      if (this.pointerActive) {
-
-        const dx = baseX - this.pointerLocalX;
-
-        const dy = baseY - this.pointerLocalY;
-
-        const distance = Math.sqrt(
-          dx * dx + dy * dy
-        );
-
-        if (distance < this.pointerRadius) {
-
-          const influence =
-            1 - distance / this.pointerRadius;
-
-          const force =
-            influence * influence * this.pointerStrength;
-
-          if (distance > 0.0001) {
-
-            targetX += dx / distance * force;
-
-            targetY += dy / distance * force;
-
-          }
-
-          targetZ += influence * this.pointerDepth;
-
-          influenced = true;
-
-        }
-
-      }
-
-      const currentX =
-        this.voxelCurrentPositions[offset];
-
-      const currentY =
-        this.voxelCurrentPositions[offset + 1];
-
-      const currentZ =
-        this.voxelCurrentPositions[offset + 2];
-
-      const nextX =
-        currentX + (targetX - currentX) * smoothing;
-
-      const nextY =
-        currentY + (targetY - currentY) * smoothing;
-
-      const nextZ =
-        currentZ + (targetZ - currentZ) * smoothing;
-
-      this.voxelCurrentPositions[offset] = nextX;
-      this.voxelCurrentPositions[offset + 1] = nextY;
-      this.voxelCurrentPositions[offset + 2] = nextZ;
-
-      const settled =
-
-        Math.abs(targetX - nextX) < 0.0005 &&
-
-        Math.abs(targetY - nextY) < 0.0005 &&
-
-        Math.abs(targetZ - nextZ) < 0.0005;
-
-      if (!settled) {
-
-        moving = true;
-
-      } else if (!influenced) {
-
-        removeIndices.push(index);
-
-      }
-
-      this.interactionDummy.position.set(
-        nextX,
-        nextY,
-        nextZ
-      );
-
-      this.interactionDummy.scale.set(
-        this.voxelXYScale,
-        this.voxelXYScale,
-        this.voxelDepthScales[index]
-      );
-
-      this.interactionDummy.updateMatrix();
-
-      this.voxelMesh.setMatrixAt(
-        index,
-        this.interactionDummy.matrix
-      );
-
-    }
-
-    for (const index of removeIndices) {
-
-      this.activeVoxelIndices.delete(index);
-
-    }
-
-    this.voxelMesh.instanceMatrix.needsUpdate = true;
-
-    this.interactionDirty = moving;
-
+    context.globalAlpha = 1;
+    context.shadowBlur = 0;
   }
 
   // ==========================================
@@ -2589,7 +1899,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     this.animateWorld(deltaTime);
 
-    this.updateVoxelInteraction(deltaTime);
+    this.updatePortraitCode(deltaTime);
 
     if (this.cameraTarget) {
 
@@ -2625,16 +1935,6 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
         this.resize
       );
 
-      window.removeEventListener(
-        'pointermove',
-        this.handlePointerMove
-      );
-
-      window.removeEventListener(
-        'blur',
-        this.handlePointerLeave
-      );
-
       cancelAnimationFrame(
         this.animationId
       );
@@ -2643,14 +1943,26 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     if (this.portraitElement) {
 
-      this.portraitElement.style.opacity =
-        this.originalPortraitOpacity;
+      this.portraitElement.removeEventListener(
+        'pointerenter',
+        this.handlePortraitPointerEnter
+      );
+      this.portraitElement.removeEventListener(
+        'pointerleave',
+        this.handlePortraitPointerLeave
+      );
+      this.portraitElement.removeEventListener(
+        'pointerdown',
+        this.handlePortraitPointerDown
+      );
 
+      this.portraitElement.classList.remove(
+        'code-portrait-ready',
+        'code-portrait-revealed'
+      );
     }
 
-    this.heroVisual?.classList.remove(
-      'voxel-ready'
-    );
+    this.portraitCanvas?.remove();
 
     for (const resource of this.disposables) {
 
@@ -2672,19 +1984,15 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     this.cameraTarget = undefined;
 
     this.mainObject = undefined;
-    this.portraitGroup = undefined;
-    this.voxelMesh = undefined;
 
-    this.voxelBasePositions = undefined;
-    this.voxelCurrentPositions = undefined;
-    this.voxelDepthScales = undefined;
-    this.voxelGridIndex = undefined;
+    this.portraitCanvas = undefined;
+    this.portraitContext = undefined;
+    this.portraitGlyphs = [];
+    this.portraitReveal = 0;
+    this.portraitRevealTarget = 0;
+    this.portraitAnimating = false;
 
-    this.voxelCount = 0;
-
-    this.activeVoxelIndices.clear();
-
-    this.galleryScreens = [];
+    this.codeStreams = [];
     this.conveyorBoxes = [];
     this.robotArms = [];
 
@@ -2695,22 +2003,8 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     this.particlePhases = undefined;
     this.particleSpeeds = undefined;
 
-    this.raycaster = undefined;
-    this.pointerNdc = undefined;
-
-    this.interactionPlane = undefined;
-    this.intersectionPoint = undefined;
-    this.pointerLocalPoint = undefined;
-
-    this.interactionOrigin = undefined;
-    this.interactionNormal = undefined;
-    this.interactionDummy = undefined;
-
     this.portraitElement = undefined;
     this.heroVisual = undefined;
-
-    this.pointerActive = false;
-    this.interactionDirty = false;
 
     this.scrollProgress = 0;
     this.backgroundTime = 0;
