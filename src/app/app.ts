@@ -1,5 +1,13 @@
-import { Component, HostBinding, effect, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  Component,
+  HostBinding,
+  effect,
+  Inject,
+  OnDestroy,
+  PLATFORM_ID,
+  signal
+} from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { LanguageService } from './language.service';
 
@@ -9,14 +17,18 @@ import { LanguageService } from './language.service';
   standalone: false,
   styleUrl: './app.css'
 })
-export class App {
-  introVisible = true;
-  introLeaving = false;
+export class App implements OnDestroy {
+  readonly introVisible = signal(true);
+  readonly introLeaving = signal(false);
+  readonly loadingProgress = signal(0);
+
+  private progressInterval: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     public language: LanguageService,
     title: Title,
-    @Inject(DOCUMENT) private readonly document: Document
+    @Inject(DOCUMENT) private readonly document: Document,
+    @Inject(PLATFORM_ID) platformId: object
   ) {
     this.document.documentElement.classList.add('intro-active');
     this.document.body?.classList.add('intro-active');
@@ -29,24 +41,46 @@ export class App {
         ? 'عبدالله أيمن | مطور Full-Stack'
         : 'Abdallah Ayman | Full-Stack Developer');
     });
+
+    // Run the timed loader only in the browser. The server renders the same
+    // initial loader state, so hydration starts from matching markup.
+    if (isPlatformBrowser(platformId)) {
+      this.progressInterval = setInterval(() => {
+        const nextProgress = Math.min(this.loadingProgress() + 1, 100);
+        this.loadingProgress.set(nextProgress);
+
+        if (nextProgress >= 100) {
+          this.clearProgressInterval();
+          this.introLeaving.set(true);
+        }
+      }, 36);
+    }
   }
 
-  enterExperience(): void {
-    if (this.introLeaving) return;
-    this.introLeaving = true;
-  }
-
-  handleGatewayAnimationEnd(event: AnimationEvent): void {
+  handleLoaderAnimationEnd(event: AnimationEvent): void {
     if (
       event.target !== event.currentTarget ||
-      event.animationName !== 'gateway-exit'
+      event.animationName !== 'loader-gateway-exit'
     ) {
       return;
     }
 
-    this.introVisible = false;
+    this.introVisible.set(false);
     this.document.documentElement.classList.remove('intro-active');
     this.document.body?.classList.remove('intro-active');
+  }
+
+  ngOnDestroy(): void {
+    this.clearProgressInterval();
+    this.document.documentElement.classList.remove('intro-active');
+    this.document.body?.classList.remove('intro-active');
+  }
+
+  private clearProgressInterval(): void {
+    if (this.progressInterval !== null) {
+      clearInterval(this.progressInterval);
+      this.progressInterval = null;
+    }
   }
 
   @HostBinding('attr.dir')
