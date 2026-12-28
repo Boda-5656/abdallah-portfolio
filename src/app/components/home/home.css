@@ -3777,3 +3777,73 @@
     transition: none !important;
   }
 }
+
+
+/* ==========================================
+   CERTIFICATE NATURAL FORMAT / 2-UP GALLERY
+   Keep each original image ratio; enlarge the preview area.
+========================================== */
+
+.certificate-card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.certificate-thumb {
+  padding: clamp(11px, 1.4vw, 16px);
+  border-radius: 12px;
+}
+
+.certificate-thumb img {
+  width: 100%;
+  height: auto;
+  min-height: 190px;
+  max-height: 310px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f8fbf8, #e7efe9);
+}
+
+.certificate-thumb > span {
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: clamp(.62rem, .8vw, .76rem);
+}
+
+.certificate-thumb > i {
+  right: 15px;
+  bottom: 13px;
+  width: 31px;
+  height: 31px;
+}
+
+@media (max-width: 760px) {
+  .certificate-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .certificate-thumb img {
+    min-height: 150px;
+    max-height: 230px;
+    padding: 7px;
+  }
+
+  .certificate-thumb > span {
+    font-size: .58rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .certificate-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-thumb img {
+    min-height: 190px;
+    max-height: 280px;
+  }
+}
