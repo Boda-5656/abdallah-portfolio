@@ -18,7 +18,7 @@
     dir="ltr"
     class="intro-loader"
     [class.is-leaving]="introLeaving()"
-    aria-label="Loading">
+    [attr.aria-label]="language.t('Loading', 'جارٍ التحميل')">
 
     <div class="loader-code-field loader-code-left" aria-hidden="true">
       <div class="loader-code-stack">
@@ -54,14 +54,14 @@
 
     <div class="loader-center">
       <div class="loader-spinner" aria-hidden="true"></div>
-      <div class="loader-word">LOADING<span class="loader-dots">...</span></div>
+      <div class="loader-word">{{ language.t("LOADING", "جارٍ التحميل") }}<span class="loader-dots">...</span></div>
       <div
         class="loader-progress-track"
         role="progressbar"
         [attr.aria-valuenow]="loadingProgress()"
         aria-valuemin="0"
         aria-valuemax="100"
-        aria-label="Loading progress">
+        [attr.aria-label]="language.t('Loading progress', 'مستوى التحميل')">
         <span [style.width.%]="loadingProgress()"></span>
       </div>
     </div>
