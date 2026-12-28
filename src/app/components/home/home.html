@@ -63,11 +63,11 @@
               <span></span>
             </div>
 
-            <span class="terminal-window-title">PORTFOLIO / RUNTIME</span>
+            <span class="terminal-window-title">{{ language.t("PORTFOLIO / RUNTIME", "معرض الأعمال / بيئة التشغيل") }}</span>
 
             <span class="terminal-live">
               <i></i>
-              LIVE SESSION
+              {{ language.t("LIVE SESSION", "جلسة مباشرة") }}
             </span>
           </div>
 
@@ -101,28 +101,28 @@
               <div class="terminal-output-row terminal-animate" style="--terminal-delay: .18s">
                 <span class="terminal-output-index">01</span>
                 <span class="success">✓</span>
-                <span>Initializing Angular workspace</span>
-                <em>DONE</em>
+                <span>{{ language.t("Initializing Angular workspace", "تهيئة بيئة عمل Angular") }}</span>
+                <em>{{ language.t("DONE", "مكتمل") }}</em>
               </div>
 
               <div class="terminal-output-row terminal-animate" style="--terminal-delay: .48s">
                 <span class="terminal-output-index">02</span>
                 <span class="success">✓</span>
-                <span>Connecting application modules</span>
+                <span>{{ language.t("Connecting application modules", "ربط وحدات التطبيق") }}</span>
                 <em>DONE</em>
               </div>
 
               <div class="terminal-output-row terminal-animate" style="--terminal-delay: .78s">
                 <span class="terminal-output-index">03</span>
                 <span class="success">✓</span>
-                <span>Mounting Three.js experience</span>
-                <em>READY</em>
+                <span>{{ language.t("Mounting Three.js experience", "تهيئة تجربة Three.js") }}</span>
+                <em>{{ language.t("READY", "جاهز") }}</em>
               </div>
 
               <div class="terminal-output-row terminal-animate" style="--terminal-delay: 1.08s">
                 <span class="terminal-output-index">04</span>
                 <span class="success">✓</span>
-                <span>Synchronizing scroll interactions</span>
+                <span>{{ language.t("Synchronizing scroll interactions", "مزامنة تفاعلات التمرير") }}</span>
                 <em>READY</em>
               </div>
 
@@ -130,18 +130,18 @@
 
             <div class="terminal-footer">
               <div class="terminal-metric">
-                <small>FRAMEWORK</small>
+                <small>{{ language.t("FRAMEWORK", "إطار العمل") }}</small>
                 <strong>ANGULAR</strong>
               </div>
 
               <div class="terminal-metric">
-                <small>3D ENGINE</small>
+                <small>{{ language.t("3D ENGINE", "محرك ثلاثي الأبعاد") }}</small>
                 <strong>THREE.JS</strong>
               </div>
 
               <div class="terminal-build-state">
-                <span>BUILD STATE</span>
-                <strong><i></i> READY</strong>
+                <span>{{ language.t("BUILD STATE", "حالة البناء") }}</span>
+                <strong><i></i> {{ language.t("READY", "جاهز") }}</strong>
               </div>
             </div>
 
@@ -174,8 +174,8 @@
         <div class="hud-main">
           <span class="hud-bracket">[</span>
           <div>
-            <strong>3D IDENTITY</strong>
-            <small>VOXEL SYSTEM / ACTIVE</small>
+            <strong>{{ language.t("3D IDENTITY", "هوية ثلاثية الأبعاد") }}</strong>
+            <small>{{ language.t("VOXEL SYSTEM / ACTIVE", "نظام Voxel / نشط") }}</small>
           </div>
           <span class="hud-bracket">]</span>
         </div>
@@ -334,7 +334,7 @@
             </div>
 
             <div class="editor-footer">
-              <span><i class="bi bi-check-circle-fill"></i> No problems detected</span>
+              <span><i class="bi bi-check-circle-fill"></i> {{ language.t("No problems detected", "لا توجد أخطاء") }}</span>
               <span>ANGULAR / HTML</span>
             </div>
 
