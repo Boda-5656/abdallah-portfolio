@@ -2612,7 +2612,7 @@
 ========================================== */
 
 .contact-stage {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .contact-stage .stage-shell {
