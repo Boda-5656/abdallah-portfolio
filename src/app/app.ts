@@ -23,6 +23,7 @@ export class App implements OnDestroy {
   readonly loadingProgress = signal(0);
 
   private progressInterval: ReturnType<typeof setInterval> | null = null;
+  private exitTimeout: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     public language: LanguageService,
@@ -30,9 +31,6 @@ export class App implements OnDestroy {
     @Inject(DOCUMENT) private readonly document: Document,
     @Inject(PLATFORM_ID) platformId: object
   ) {
-    this.document.documentElement.classList.add('intro-active');
-    this.document.body?.classList.add('intro-active');
-
     effect(() => {
       const currentLanguage = this.language.language;
       this.document.documentElement.lang = currentLanguage;
@@ -42,8 +40,8 @@ export class App implements OnDestroy {
         : 'Abdallah Ayman | Full-Stack Developer');
     });
 
-    // Run the timed loader only in the browser. The server renders the same
-    // initial loader state, so hydration starts from matching markup.
+    // The loader is visual only. It never locks document scrolling.
+    // Start its timer in the browser so SSR and hydration begin consistently.
     if (isPlatformBrowser(platformId)) {
       this.progressInterval = setInterval(() => {
         const nextProgress = Math.min(this.loadingProgress() + 1, 100);
@@ -52,28 +50,32 @@ export class App implements OnDestroy {
         if (nextProgress >= 100) {
           this.clearProgressInterval();
           this.introLeaving.set(true);
+
+          // Fallback exit does not depend on animationend being dispatched.
+          this.exitTimeout = setTimeout(() => {
+            this.finishIntro();
+          }, 680);
         }
-      }, 36);
+      }, 32);
     }
-  }
-
-  handleLoaderAnimationEnd(event: AnimationEvent): void {
-    if (
-      event.target !== event.currentTarget ||
-      event.animationName !== 'loader-gateway-exit'
-    ) {
-      return;
-    }
-
-    this.introVisible.set(false);
-    this.document.documentElement.classList.remove('intro-active');
-    this.document.body?.classList.remove('intro-active');
   }
 
   ngOnDestroy(): void {
     this.clearProgressInterval();
-    this.document.documentElement.classList.remove('intro-active');
-    this.document.body?.classList.remove('intro-active');
+
+    if (this.exitTimeout !== null) {
+      clearTimeout(this.exitTimeout);
+      this.exitTimeout = null;
+    }
+  }
+
+  private finishIntro(): void {
+    this.introVisible.set(false);
+
+    if (this.exitTimeout !== null) {
+      clearTimeout(this.exitTimeout);
+      this.exitTimeout = null;
+    }
   }
 
   private clearProgressInterval(): void {
