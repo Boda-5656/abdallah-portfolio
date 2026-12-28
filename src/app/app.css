@@ -48,9 +48,9 @@
 
 .loader-code-field {
   position: absolute;
-  top: 7%;
-  bottom: 7%;
-  width: min(39vw, 590px);
+  top: 3%;
+  bottom: 3%;
+  width: min(45vw, 700px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -61,21 +61,21 @@
 .loader-code-left {
   left: 0;
   justify-content: flex-start;
-  padding-left: clamp(12px, 3vw, 48px);
+  padding-left: clamp(16px, 3.4vw, 58px);
   mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.88) 55%, transparent 100%);
 }
 
 .loader-code-right {
   right: 0;
   justify-content: flex-end;
-  padding-right: clamp(12px, 3vw, 48px);
+  padding-right: clamp(16px, 3.4vw, 58px);
   mask-image: linear-gradient(270deg, #000 0%, rgba(0,0,0,.88) 55%, transparent 100%);
 }
 
 .loader-code-stack {
   width: 100%;
   display: grid;
-  gap: clamp(15px, 2.2vh, 25px);
+  gap: clamp(13px, 1.8vh, 21px);
   overflow: hidden;
 }
 
@@ -88,21 +88,22 @@
   display: block;
   max-width: 100%;
   overflow: hidden;
-  color: rgba(113, 211, 151, .46);
-  font: 500 clamp(.52rem, .78vw, .78rem)/1.4 Consolas, "Courier New", monospace;
+  color: rgba(135, 255, 176, .78);
+  font: 600 clamp(.59rem, .9vw, .9rem)/1.42 Consolas, "Courier New", monospace;
+  text-shadow: 0 0 12px rgba(68, 255, 146, .24);
   white-space: nowrap;
   text-overflow: clip;
   opacity: 0;
-  animation: loader-code-type-left 2.65s steps(34, end) forwards;
-  animation-delay: calc(var(--row) * 115ms + 80ms);
+  animation: loader-code-type-left 2.85s steps(44, end) forwards;
+  animation-delay: calc(var(--row) * 65ms + 45ms);
 }
 
 .loader-code-line:nth-child(3n + 2) {
-  color: rgba(101, 255, 173, .34);
+  color: rgba(101, 255, 173, .68);
 }
 
 .loader-code-line:nth-child(3n) {
-  color: rgba(160, 215, 177, .30);
+  color: rgba(170, 255, 198, .54);
 }
 
 .loader-code-right .loader-code-line {
@@ -197,8 +198,8 @@
 
 @keyframes loader-code-type-left {
   0% { opacity: 0; clip-path: inset(0 100% 0 0); }
-  12% { opacity: .85; }
-  100% { opacity: .72; clip-path: inset(0 0 0 0); }
+  12% { opacity: .98; }
+  100% { opacity: .94; clip-path: inset(0 0 0 0); }
 }
 
 @keyframes loader-code-type-right {
@@ -224,8 +225,8 @@
   .loader-code-field {
     top: 13%;
     bottom: 13%;
-    width: 47vw;
-    opacity: .72;
+    width: 48vw;
+    opacity: .86;
   }
 
   .loader-code-stack {
@@ -233,7 +234,7 @@
   }
 
   .loader-code-line {
-    font-size: .52rem;
+    font-size: .58rem;
   }
 
   .loader-center {
