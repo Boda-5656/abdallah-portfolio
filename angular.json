@@ -26,6 +26,7 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "public",
               "src/assets",
               "src/favicon.ico"
             ],
@@ -89,6 +90,7 @@
               "zone.js/testing"
             ],
             "assets": [
+              "public",
               "src/assets",
               "src/favicon.ico"
             ],
