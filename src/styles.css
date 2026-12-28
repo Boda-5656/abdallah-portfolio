@@ -433,3 +433,64 @@ app-root[dir="rtl"] .contact-copy-note a {
   direction: ltr;
   unicode-bidi: plaintext;
 }
+
+
+/* ==========================================
+   PORTFOLIO TYPE SYSTEM
+   English: Space Grotesk + Inter
+   Arabic: IBM Plex Sans Arabic
+   Code: Consolas
+========================================== */
+:root {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Tahoma", sans-serif;
+  --font-code: Consolas, "Courier New", monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+app-root {
+  font-family: var(--font-body);
+}
+
+app-root :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+app-root[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+
+app-root[lang="ar"] :not(i):not(svg):not(code):not(pre):not(kbd):not(samp):not([class^="bi-"]):not([class*=" bi-"]) {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+app-root[lang="ar"] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+code,
+pre,
+kbd,
+samp,
+.terminal-body,
+.editor-code,
+.workflow-command,
+.loader-code-line {
+  font-family: var(--font-code);
+  letter-spacing: 0;
+}
