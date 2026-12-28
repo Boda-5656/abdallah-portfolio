@@ -512,3 +512,190 @@ app-root[lang="ar"] :is(.terminal-body, .editor-code, .workflow-command) * {
   letter-spacing: 0;
   unicode-bidi: isolate;
 }
+
+
+/* ==========================================
+   FRONT-END INTERACTIVE DEPTH STACK
+   Click either layer to bring it forward.
+========================================== */
+.frontend-lab {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+
+.frontend-focus-controls {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid rgba(101, 255, 173, .22);
+  border-radius: 999px;
+  background: rgba(3, 15, 8, .88);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.05);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+
+.frontend-focus-controls button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #91b49c;
+  background: transparent;
+  font: 700 .59rem/1 var(--font-code);
+  letter-spacing: .045em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.frontend-focus-controls button:hover,
+.frontend-focus-controls button.is-active {
+  color: #031009;
+  border-color: rgba(101,255,173,.88);
+  background: linear-gradient(135deg, #65ffad, #a8ffd0);
+  box-shadow: 0 0 22px rgba(101,255,173,.18);
+}
+
+.frontend-focus-controls button:focus-visible {
+  outline: 2px solid #caffdc;
+  outline-offset: 3px;
+}
+
+.frontend-lab .frontend-editor,
+.frontend-lab .frontend-browser {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  cursor: pointer;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 850ms cubic-bezier(.2,.78,.18,1),
+    opacity 650ms ease,
+    filter 650ms ease,
+    box-shadow 650ms ease,
+    border-color 650ms ease;
+  animation: frontend-card-float 6.4s ease-in-out infinite;
+}
+
+@keyframes frontend-card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+/* Live preview is the initial foreground layer. */
+.frontend-lab.preview-active .frontend-editor {
+  z-index: 2;
+  transform: perspective(1450px) translate3d(-15px, 25px, -105px) rotateY(-8deg) rotateX(2deg) scale(.91);
+  opacity: .78;
+  filter: blur(1.15px) brightness(.68) saturate(.78);
+  border-color: rgba(101,255,173,.13);
+  box-shadow: 0 18px 42px rgba(0,0,0,.24);
+}
+
+.frontend-lab.preview-active .frontend-browser {
+  z-index: 5;
+  transform: perspective(1450px) translate3d(0, -10px, 82px) rotateY(-1.5deg) rotateX(1deg) scale(1.035);
+  opacity: 1;
+  filter: none;
+  border-color: rgba(101,255,173,.58);
+  box-shadow: 0 38px 95px rgba(0,0,0,.52), 0 0 48px rgba(36,217,135,.15);
+}
+
+/* Clicking the code window reverses the depth order with a smooth 3D transition. */
+.frontend-lab.code-active .frontend-editor {
+  z-index: 5;
+  transform: perspective(1450px) translate3d(8px, -12px, 100px) rotateY(-1deg) rotateX(1deg) scale(1.035);
+  opacity: 1;
+  filter: none;
+  border-color: rgba(101,255,173,.62);
+  box-shadow: 0 38px 95px rgba(0,0,0,.52), 0 0 48px rgba(36,217,135,.15);
+}
+
+.frontend-lab.code-active .frontend-browser {
+  z-index: 2;
+  transform: perspective(1450px) translate3d(15px, 27px, -100px) rotateY(8deg) rotateX(2deg) scale(.91);
+  opacity: .77;
+  filter: blur(1.2px) brightness(.66) saturate(.76);
+  border-color: rgba(101,255,173,.13);
+  box-shadow: 0 18px 42px rgba(0,0,0,.24);
+}
+
+.frontend-lab .frontend-editor:focus-visible,
+.frontend-lab .frontend-browser:focus-visible {
+  outline: 2px solid #65ffad;
+  outline-offset: 5px;
+}
+
+app-root[dir="rtl"] .frontend-focus-controls {
+  right: auto;
+  left: 0;
+  direction: rtl;
+}
+
+@media (max-width: 760px) {
+  .frontend-lab {
+    perspective: 1250px;
+    padding-top: 43px;
+  }
+
+  .frontend-focus-controls {
+    top: -40px;
+    right: 0;
+    left: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .frontend-focus-controls button {
+    min-height: 32px;
+    padding-inline: 10px;
+    font-size: .53rem;
+  }
+
+  .frontend-lab.preview-active .frontend-editor {
+    transform: perspective(1100px) translate3d(-5px, 18px, -62px) rotateY(-5deg) scale(.94);
+  }
+
+  .frontend-lab.preview-active .frontend-browser {
+    transform: perspective(1100px) translate3d(0, -5px, 52px) rotateY(-1deg) scale(1.015);
+  }
+
+  .frontend-lab.code-active .frontend-editor {
+    transform: perspective(1100px) translate3d(0, -5px, 62px) rotateY(-1deg) scale(1.015);
+  }
+
+  .frontend-lab.code-active .frontend-browser {
+    transform: perspective(1100px) translate3d(5px, 18px, -60px) rotateY(5deg) scale(.94);
+  }
+}
+
+@media (max-width: 420px) {
+  .frontend-focus-controls {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .frontend-focus-controls button {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: .49rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frontend-lab .frontend-editor,
+  .frontend-lab .frontend-browser {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
