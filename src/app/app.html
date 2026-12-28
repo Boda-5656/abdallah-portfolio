@@ -18,95 +18,45 @@
     dir="ltr"
     class="intro-loader"
     [class.is-leaving]="introLeaving()"
-    (animationend)="handleLoaderAnimationEnd($event)"
-    aria-label="Portfolio loading experience">
+    aria-label="Loading">
 
-    <div class="loader-grid" aria-hidden="true"></div>
-    <div class="loader-glow loader-glow-one" aria-hidden="true"></div>
-    <div class="loader-glow loader-glow-two" aria-hidden="true"></div>
-    <div class="loader-scanline" aria-hidden="true"></div>
-
-    <header class="loader-topbar">
-      <span class="loader-brand">
-        <span class="loader-brand-mark">AA</span>
-        <span>ABDALLAH<span>.</span>DEV</span>
-      </span>
-      <span class="loader-top-status"><i></i> SYSTEM ONLINE</span>
-    </header>
-
-    <main class="loader-center">
-
-      <div class="loader-orbit-scene" aria-hidden="true">
-        <span class="loader-orbit loader-orbit-one"></span>
-        <span class="loader-orbit loader-orbit-two"></span>
-        <span class="loader-orbit loader-orbit-three"></span>
-        <span class="loader-orbit-dot orbit-dot-one"></span>
-        <span class="loader-orbit-dot orbit-dot-two"></span>
-        <span class="loader-core">
-          <span>AA</span>
-          <i></i>
-        </span>
-        <span class="loader-crosshair crosshair-one"></span>
-        <span class="loader-crosshair crosshair-two"></span>
+    <div class="loader-code-field loader-code-left" aria-hidden="true">
+      <div class="loader-code-stack">
+        <span class="loader-code-line" style="--row: 0">const scene = new THREE.Scene();</span>
+        <span class="loader-code-line" style="--row: 1">camera.position.set(0, 2, 8);</span>
+        <span class="loader-code-line" style="--row: 2">renderer.setPixelRatio(devicePixelRatio);</span>
+        <span class="loader-code-line" style="--row: 3">gsap.to(camera.position, { z: -12 });</span>
+        <span class="loader-code-line" style="--row: 4">requestAnimationFrame(render);</span>
+        <span class="loader-code-line" style="--row: 5">scene.add(lighting, particles);</span>
+        <span class="loader-code-line" style="--row: 6">const experience = init();</span>
       </div>
+    </div>
 
-      <div class="loader-code-fragment loader-code-left" aria-hidden="true">
-        <span>const portfolio =</span>
-        <b>createExperience();</b>
-        <small>// rendering the next layer</small>
+    <div class="loader-code-field loader-code-right" aria-hidden="true">
+      <div class="loader-code-stack">
+        <span class="loader-code-line" style="--row: 0">function animate(time) {</span>
+        <span class="loader-code-line" style="--row: 1">controls.update();</span>
+        <span class="loader-code-line" style="--row: 2">material.opacity = 0.85;</span>
+        <span class="loader-code-line" style="--row: 3">renderer.render(scene, camera);</span>
+        <span class="loader-code-line" style="--row: 4">timeline.play();</span>
+        <span class="loader-code-line" style="--row: 5">return requestAnimationFrame(animate);</span>
+        <span class="loader-code-line" style="--row: 6">}</span>
       </div>
+    </div>
 
-      <div class="loader-code-fragment loader-code-right" aria-hidden="true">
-        <span>THREE.Scene()</span>
-        <b>GSAP.timeline()</b>
-        <small>status: initializing</small>
+    <div class="loader-center">
+      <div class="loader-spinner" aria-hidden="true"></div>
+      <div class="loader-word">LOADING<span class="loader-dots">...</span></div>
+      <div
+        class="loader-progress-track"
+        role="progressbar"
+        [attr.aria-valuenow]="loadingProgress()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="Loading progress">
+        <span [style.width.%]="loadingProgress()"></span>
       </div>
-
-      <div class="loader-heading">
-        <span class="loader-eyebrow">PERSONAL DIGITAL UNIVERSE / 001</span>
-        <h1>{{ language.isArabic ? 'بنجهّز عالمك الرقمي' : 'CRAFTING THE EXPERIENCE' }}</h1>
-        <p>
-          {{ language.isArabic
-            ? 'تحميل المشاريع والأنظمة والتجارب التفاعلية...'
-            : 'Loading projects, systems and interactive layers...' }}
-        </p>
-      </div>
-
-      <div class="loader-progress-panel">
-        <div class="loader-progress-meta">
-          <span>{{ language.isArabic ? 'تهيئة التجربة' : 'INITIALIZING EXPERIENCE' }}</span>
-          <strong>{{ loadingProgress() }}<small>%</small></strong>
-        </div>
-
-        <div
-          class="loader-progress-track"
-          role="progressbar"
-          [attr.aria-valuenow]="loadingProgress()"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-label="Portfolio loading progress">
-          <span [style.width.%]="loadingProgress()"></span>
-        </div>
-
-        <div class="loader-progress-foot">
-          <span>
-            <i></i>
-            {{ loadingProgress() < 34
-              ? (language.isArabic ? 'تشغيل الأنظمة الأساسية' : 'BOOTING CORE SYSTEMS')
-              : loadingProgress() < 68
-                ? (language.isArabic ? 'بناء البيئة ثلاثية الأبعاد' : 'BUILDING 3D ENVIRONMENT')
-                : (language.isArabic ? 'مزامنة التجربة التفاعلية' : 'SYNCING INTERACTIVE EXPERIENCE') }}
-          </span>
-          <span>ANGULAR / THREE.JS</span>
-        </div>
-      </div>
-
-    </main>
-
-    <footer class="loader-bottomline">
-      <span>DESIGNED TO MOVE. BUILT WITH CODE.</span>
-      <span>FULL-STACK DEVELOPER <b> / </b> 2026</span>
-    </footer>
+    </div>
 
   </section>
 }
