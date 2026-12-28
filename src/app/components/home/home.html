@@ -873,70 +873,153 @@
   </section>
 
 
-  <!-- 06 / CONTACT -->
+  <!-- 06 / FINAL TRANSMISSION -->
   <section class="scene-stage content-stage contact-stage" id="contact">
 
     <div class="stage-shell">
 
       <div class="section-topline">
-        <span>06 / CONNECTION ESTABLISHED</span>
-        <span>END OF TRANSMISSION</span>
+        <span>06 / FINAL TRANSMISSION</span>
+        <span>DIRECT CHANNELS / ONLINE</span>
       </div>
 
-      <div class="contact-terminal">
+      <div class="contact-experience">
 
-        <div class="terminal-heading">
-          <div class="window-dots">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+        <div class="contact-copy">
 
-          <span>contact@abdallah.dev</span>
-          <span class="terminal-label">FINAL STAGE</span>
-        </div>
-
-        <div class="contact-body">
-
-          <span class="section-kicker">READY FOR THE NEXT BUILD?</span>
+          <span class="section-kicker">06 — THE NEXT CHAPTER STARTS HERE</span>
 
           <h2>
             Let's build<br>
-            <span class="accent-text">something great.</span>
+            <span class="accent-text">what's next.</span>
           </h2>
 
           <p>
             {{ language.isArabic
-              ? 'هل لديك فكرة أو مشروع أو فرصة تعاون؟ يسعدني التواصل وتحويل الفكرة إلى تجربة رقمية حقيقية.'
-              : 'Have a project, an idea or an opportunity? Let’s connect and turn it into something real.' }}
+              ? 'عندك فكرة أو مشروع؟ خلينا نحولها لتجربة رقمية حقيقية. اختار قناة التواصل المناسبة وابدأ المحادثة.'
+              : 'Have an idea or a project in mind? Let’s turn it into a real digital experience. Choose a channel and start the conversation.' }}
           </p>
+
+          <div class="contact-availability">
+            <span class="contact-availability-dot"></span>
+            <span>{{ language.isArabic ? 'متاح للتواصل والتعاون' : 'OPEN TO CONVERSATION & COLLABORATION' }}</span>
+            <small>STATUS / ACTIVE</small>
+          </div>
 
           <a
             href="mailto:Abdallahaiman2010@gmail.com"
-            class="action-primary contact-action">
+            class="contact-primary-action">
 
-            START A CONVERSATION
-            <i class="bi bi-arrow-up-right"></i>
+            <span class="contact-primary-icon"><i class="bi bi-send-fill"></i></span>
+
+            <span>
+              <small>{{ language.isArabic ? 'رسالة مباشرة' : 'DIRECT MESSAGE' }}</small>
+              <strong>{{ language.isArabic ? 'ابدأ المحادثة' : 'START A CONVERSATION' }}</strong>
+            </span>
+
+            <i class="bi bi-arrow-up-right contact-primary-arrow"></i>
 
           </a>
 
-          <div class="contact-links">
+          <div class="contact-copy-note">
+            <span>MAIL /</span>
+            <a href="mailto:Abdallahaiman2010@gmail.com">Abdallahaiman2010@gmail.com</a>
+          </div>
 
-            <a href="https://github.com/Boda-5656" target="_blank" rel="noopener noreferrer">
-              <i class="bi bi-github"></i>
-              GITHUB
+        </div>
+
+        <div class="contact-network">
+
+          <div class="contact-network-orbit orbit-one" aria-hidden="true"></div>
+          <div class="contact-network-orbit orbit-two" aria-hidden="true"></div>
+
+          <div class="contact-network-heading">
+            <span><i class="bi bi-diagram-3"></i> CHOOSE YOUR CHANNEL</span>
+            <small>4 CONNECTIONS</small>
+          </div>
+
+          <div class="contact-channel-grid">
+
+            <a
+              class="contact-channel github-channel"
+              href="https://github.com/Boda-5656"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <span class="channel-index">01</span>
+              <span class="channel-icon"><i class="bi bi-github"></i></span>
+
+              <span class="channel-copy">
+                <small>CODE / REPOSITORIES</small>
+                <strong>GitHub</strong>
+                <em>@Boda-5656</em>
+              </span>
+
+              <i class="bi bi-arrow-up-right channel-arrow"></i>
+
             </a>
 
-            <a href="https://www.linkedin.com/in/abdallah-ayman-4b258739a/" target="_blank" rel="noopener noreferrer">
-              <i class="bi bi-linkedin"></i>
-              LINKEDIN
+            <a
+              class="contact-channel linkedin-channel"
+              href="https://www.linkedin.com/in/abdallah-ayman-4b258739a/"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <span class="channel-index">02</span>
+              <span class="channel-icon"><i class="bi bi-linkedin"></i></span>
+
+              <span class="channel-copy">
+                <small>PROFESSIONAL NETWORK</small>
+                <strong>LinkedIn</strong>
+                <em>Abdallah Ayman</em>
+              </span>
+
+              <i class="bi bi-arrow-up-right channel-arrow"></i>
+
             </a>
 
-            <a href="mailto:Abdallahaiman2010@gmail.com">
-              <i class="bi bi-envelope"></i>
-              EMAIL
+            <a
+              class="contact-channel instagram-channel"
+              href="https://www.instagram.com/boda_alturky375/"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <span class="channel-index">03</span>
+              <span class="channel-icon"><i class="bi bi-instagram"></i></span>
+
+              <span class="channel-copy">
+                <small>PERSONAL ACCOUNT</small>
+                <strong>Instagram</strong>
+                <em>@boda_alturky375</em>
+              </span>
+
+              <i class="bi bi-arrow-up-right channel-arrow"></i>
+
             </a>
 
+            <a
+              class="contact-channel email-channel"
+              href="mailto:Abdallahaiman2010@gmail.com">
+
+              <span class="channel-index">04</span>
+              <span class="channel-icon"><i class="bi bi-envelope-at"></i></span>
+
+              <span class="channel-copy">
+                <small>DIRECT CONTACT</small>
+                <strong>Email</strong>
+                <em>Send a message</em>
+              </span>
+
+              <i class="bi bi-arrow-up-right channel-arrow"></i>
+
+            </a>
+
+          </div>
+
+          <div class="contact-network-footer">
+            <span class="network-pulse"></span>
+            <span>ALL CHANNELS READY</span>
+            <span>ENDPOINTS / 04</span>
           </div>
 
         </div>
@@ -944,14 +1027,15 @@
       </div>
 
       <footer class="universe-footer">
-        <span>ABDALLAH AYMAN</span>
-        <span>DESIGNED & BUILT WITH CODE</span>
-        <span>© 2026</span>
+        <span>ABDALLAH AYMAN <b> / </b> FULL-STACK DEVELOPER</span>
+        <span>DESIGNED TO MOVE. BUILT WITH CODE.</span>
+        <a href="#hero">BACK TO TOP <i class="bi bi-arrow-up"></i></a>
       </footer>
 
       <div class="stage-index">06 <span>/ 07</span></div>
 
     </div>
+
   </section>
 
 </main>
