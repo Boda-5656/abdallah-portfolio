@@ -1,30 +1,957 @@
-<section class="hero" id="hero">
-  <div class="hero-grid section-shell">
-    <div class="hero-copy">
-      <div class="availability"><span></span> {{ language.isArabic ? 'متاح للعمل على مشاريع جديدة' : 'Available for new projects' }}</div>
-      <p class="intro">{{ language.isArabic ? 'مرحباً، أنا' : "Hi, I'm" }}</p>
-      <h1>{{ language.isArabic ? 'عبدالله' : 'Abdallah' }}<br><em>{{ language.isArabic ? 'أيمن' : 'Ayman' }}</em></h1>
-      <p class="role"><span></span> Front-End Developer</p>
-      <p class="summary">{{ language.isArabic ? 'أحوّل الأفكار إلى تجارب رقمية أنيقة وسريعة، بواجهات عصرية تركز على التفاصيل وتجربة المستخدم.' : 'I turn ideas into polished, fast digital experiences with modern interfaces focused on detail and user experience.' }}</p>
-      <div class="hero-actions">
-        <a href="#projects" class="primary-action">{{ language.isArabic ? 'شاهد أعمالي' : 'View my work' }} <i class="bi bi-arrow-left"></i></a>
-        <a href="#contact" class="secondary-action">{{ language.isArabic ? 'تواصل معي' : 'Contact me' }}</a>
-      </div>
-      <div class="hero-stats">
-        <div><strong>+3</strong><span>{{ language.isArabic ? 'سنوات تعلم وتطوير' : 'Years learning and building' }}</span></div>
-        <div><strong>+1</strong><span>{{ language.isArabic ? 'مشروع مميز' : 'Featured project' }}</span></div>
-        <div><strong>100%</strong><span>{{ language.isArabic ? 'اهتمام بالتفاصيل' : 'Attention to detail' }}</span></div>
-      </div>
-    </div>
-    <div class="hero-visual" [attr.aria-label]="language.isArabic ? 'صورة عبدالله أيمن' : 'Portrait of Abdallah Ayman'">
-      <div class="green-orbit orbit-one"></div>
-      <div class="green-orbit orbit-two"></div>
-      <div class="portrait-card">
-        <img src="assets/Profile Photo/IMG_20260523_095405_761.webp" [alt]="language.isArabic ? 'عبدالله أيمن' : 'Abdallah Ayman'">
-      </div>
-      <div class="floating-card code-card"><i class="bi bi-code-slash"></i><div><strong>Clean Code</strong><span>Modern & scalable</span></div></div>
-      <div class="floating-card design-card"><i class="bi bi-palette2"></i><div><strong>UI/UX</strong><span>Pixel perfect</span></div></div>
-    </div>
-  </div>
-</section>
+<main class="developer-universe">
 
+  <!-- 00 / HERO -->
+  <section class="scene-stage hero-stage" id="hero">
+
+    <!-- Three.js uses this image to generate the voxel portrait -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="portrait-card">
+        <img
+          src="assets/Profile Photo/png.png"
+          alt=""
+          loading="eager"
+          decoding="async">
+      </div>
+    </div>
+
+    <div class="hero-shell">
+
+      <div class="hero-copy">
+
+        <div class="system-label">
+          <span class="system-dot"></span>
+          <span>DEVELOPER ENVIRONMENT</span>
+          <span class="system-version">v2.0.26</span>
+        </div>
+
+        <p class="hero-eyebrow">HELLO, WORLD. I'M</p>
+
+        <h1 class="hero-title">
+          ABDALLAH
+          <span>AYMAN<span class="typing-cursor">_</span></span>
+        </h1>
+
+        <div class="hero-role">
+          <span class="role-line"></span>
+          FULL-STACK DEVELOPER
+        </div>
+
+        <p class="hero-description">
+          {{ language.isArabic
+            ? 'أبني تجارب رقمية متكاملة، من واجهات المستخدم التفاعلية إلى الأنظمة الخلفية وقواعد البيانات.'
+            : 'Building complete digital experiences, from interactive interfaces to backend systems and data architecture.' }}
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="action-primary">
+            {{ language.isArabic ? 'استكشف مشاريعي' : 'EXPLORE PROJECTS' }}
+            <i class="bi bi-arrow-down-right"></i>
+          </a>
+
+          <a href="#contact" class="action-secondary">
+            {{ language.isArabic ? 'تواصل معي' : 'CONTACT ME' }}
+          </a>
+        </div>
+
+        <!-- Terminal -->
+        <div class="terminal-window hero-terminal">
+
+          <div class="terminal-heading">
+            <div class="window-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span>abdallah@developer:~</span>
+            <span class="terminal-label">TERMINAL</span>
+          </div>
+
+          <div class="terminal-body">
+
+            <div class="terminal-row terminal-animate">
+              <span class="prompt">$</span>
+              <span>npm run initialize</span>
+            </div>
+
+            <div class="terminal-row terminal-animate">
+              <span class="success">✓</span>
+              <span>Loading developer environment...</span>
+            </div>
+
+            <div class="terminal-row terminal-animate">
+              <span class="success">✓</span>
+              <span>Connecting frontend and backend...</span>
+            </div>
+
+            <div class="terminal-row terminal-animate">
+              <span class="success">✓</span>
+              <span>Preparing digital experience...</span>
+            </div>
+
+            <div class="terminal-row terminal-ready terminal-animate">
+              <span class="prompt">$</span>
+              <span>SYSTEM READY</span>
+              <span class="terminal-caret"></span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/Boda-5656" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github"></i>
+            GITHUB
+          </a>
+
+          <a href="https://www.linkedin.com/in/abdallah-ayman-4b258739a/" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-linkedin"></i>
+            LINKEDIN
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Minimal HUD: does not cover the portrait -->
+      <div class="hero-hud">
+        <div class="hud-top">
+          <span class="hud-dot"></span>
+          CHARACTER_RENDER
+          <span>01</span>
+        </div>
+
+        <div class="hud-main">
+          <span class="hud-bracket">[</span>
+          <div>
+            <strong>3D IDENTITY</strong>
+            <small>VOXEL SYSTEM / ACTIVE</small>
+          </div>
+          <span class="hud-bracket">]</span>
+        </div>
+
+        <div class="hud-bottom">
+          <span>ANGULAR</span>
+          <span>THREE.JS</span>
+          <span>GSAP</span>
+        </div>
+      </div>
+
+      <div class="hero-coordinate">31°12' N / 29°55' E</div>
+
+    </div>
+
+    <div class="scroll-indicator">
+      <span>SCROLL TO EXPLORE</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </section>
+
+
+  <!-- 01 / FRONT-END -->
+  <section class="scene-stage content-stage frontend-stage" id="frontend">
+
+    <div class="stage-shell">
+
+      <div class="section-topline">
+        <span>01 / FRONT-END ENGINEERING</span>
+        <span>INTERFACE LAYER</span>
+      </div>
+
+      <div class="frontend-layout">
+
+        <div class="section-copy frontend-copy">
+
+          <span class="section-kicker">01 — DESIGN MEETS ENGINEERING</span>
+
+          <h2>
+            Interfaces<br>
+            <span class="accent-text">come alive.</span>
+          </h2>
+
+          <p>
+            Transforming ideas into responsive, interactive and polished digital experiences.
+            Every detail matters — from the first pixel to the final interaction.
+          </p>
+
+          <div class="technology-tags">
+            <span>ANGULAR</span>
+            <span>TYPESCRIPT</span>
+            <span>JAVASCRIPT</span>
+            <span>HTML</span>
+            <span>CSS</span>
+          </div>
+
+          <div class="frontend-capabilities">
+
+            <div class="frontend-capability">
+              <span class="capability-icon"><i class="bi bi-grid-1x2"></i></span>
+              <span>
+                <strong>COMPONENT-DRIVEN</strong>
+                <small>Reusable UI architecture</small>
+              </span>
+            </div>
+
+            <div class="frontend-capability">
+              <span class="capability-icon"><i class="bi bi-phone"></i></span>
+              <span>
+                <strong>RESPONSIVE DESIGN</strong>
+                <small>Every screen, every device</small>
+              </span>
+            </div>
+
+            <div class="frontend-capability">
+              <span class="capability-icon"><i class="bi bi-magic"></i></span>
+              <span>
+                <strong>INTERACTION & MOTION</strong>
+                <small>Meaningful animated details</small>
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="frontend-lab">
+
+          <!-- Code editor -->
+          <div class="frontend-editor editor-window">
+
+            <div class="editor-heading">
+              <div class="window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span>experience.component.html</span>
+
+              <span class="editor-language">HTML</span>
+            </div>
+
+            <div class="frontend-code-body">
+
+              <div class="frontend-code-line">
+                <span class="line-number">01</span>
+                <span class="code-green">&lt;section</span>
+                <span class="code-blue">class</span>=
+                <span class="code-yellow">"experience"</span><span class="code-green">&gt;</span>
+              </div>
+
+              <div class="frontend-code-line indent">
+                <span class="line-number">02</span>
+                <span class="code-green">&lt;div</span>
+                <span class="code-blue">class</span>=
+                <span class="code-yellow">"container"</span><span class="code-green">&gt;</span>
+              </div>
+
+              <div class="frontend-code-line double-indent">
+                <span class="line-number">03</span>
+                <span class="code-green">&lt;h1&gt;</span>
+                <span class="code-white">Build something</span>
+              </div>
+
+              <div class="frontend-code-line double-indent">
+                <span class="line-number">04</span>
+                <span class="code-white">      extraordinary.</span>
+                <span class="code-green">&lt;/h1&gt;</span>
+              </div>
+
+              <div class="frontend-code-line double-indent">
+                <span class="line-number">05</span>
+                <span class="code-green">&lt;app-projects</span>
+                <span class="code-blue">[items]</span>=
+                <span class="code-yellow">"projects"</span><span class="code-green">&gt;</span>
+              </div>
+
+              <div class="frontend-code-line double-indent">
+                <span class="line-number">06</span>
+                <span class="code-green">&lt;/app-projects&gt;</span>
+              </div>
+
+              <div class="frontend-code-line indent">
+                <span class="line-number">07</span>
+                <span class="code-green">&lt;/div&gt;</span>
+              </div>
+
+              <div class="frontend-code-line">
+                <span class="line-number">08</span>
+                <span class="code-green">&lt;/section&gt;</span>
+                <span class="typing-cursor">_</span>
+              </div>
+
+            </div>
+
+            <div class="editor-footer">
+              <span><i class="bi bi-check-circle-fill"></i> No problems detected</span>
+              <span>ANGULAR / HTML</span>
+            </div>
+
+          </div>
+
+
+          <!-- Live browser preview -->
+          <div class="frontend-browser">
+
+            <div class="browser-toolbar">
+
+              <div class="window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="browser-address">
+                <i class="bi bi-lock-fill"></i>
+                preview.local / experience
+              </div>
+
+              <i class="bi bi-arrow-clockwise browser-refresh"></i>
+
+            </div>
+
+            <div class="browser-page">
+
+              <div class="browser-navigation">
+                <strong>STUDIO<span>.</span></strong>
+
+                <div>
+                  <span>WORK</span>
+                  <span>ABOUT</span>
+                  <span>CONTACT</span>
+                </div>
+
+                <span class="browser-menu"><i class="bi bi-list"></i></span>
+              </div>
+
+              <div class="browser-hero">
+
+                <span class="browser-eyebrow">DESIGN / ENGINEERING</span>
+
+                <h3>
+                  Build your<br>
+                  <span>next idea.</span>
+                </h3>
+
+                <p>
+                  Digital experiences made with purpose, detail and code.
+                </p>
+
+                <span class="browser-cta">
+                  EXPLORE EXPERIENCE
+                  <i class="bi bi-arrow-up-right"></i>
+                </span>
+
+              </div>
+
+              <div class="browser-bottom">
+
+                <div class="browser-bottom-card">
+                  <i class="bi bi-lightning-charge"></i>
+                  <span>FAST</span>
+                </div>
+
+                <div class="browser-bottom-card">
+                  <i class="bi bi-bounding-box"></i>
+                  <span>PRECISE</span>
+                </div>
+
+                <div class="browser-bottom-card">
+                  <i class="bi bi-stars"></i>
+                  <span>MODERN</span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="frontend-floating-tag">
+            <span class="frontend-tag-symbol">&lt;/&gt;</span>
+
+            <span>
+              <strong>LIVE PREVIEW</strong>
+              <small>CODE → EXPERIENCE</small>
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="stage-index">01 <span>/ 07</span></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 02 / BACK-END -->
+  <section class="scene-stage content-stage backend-stage" id="backend">
+
+    <div class="stage-shell">
+
+      <div class="section-topline">
+        <span>02 / BACK-END ENGINEERING</span>
+        <span>SERVER LAYER</span>
+      </div>
+
+      <div class="content-grid">
+
+        <div class="section-copy">
+          <span class="section-kicker">02 — LOGIC & SYSTEMS</span>
+
+          <h2>
+            Beyond the<br>
+            <span class="accent-text">interface.</span>
+          </h2>
+
+          <p>
+            Building APIs, handling application logic and connecting interfaces to reliable backend services.
+          </p>
+
+          <div class="technology-tags">
+            <span>C#</span>
+            <span>ASP.NET CORE</span>
+            <span>REST API</span>
+            <span>ENTITY FRAMEWORK</span>
+          </div>
+
+          <div class="mini-stat">
+            <span class="mini-stat-icon"><i class="bi bi-server"></i></span>
+            <span>
+              <strong>SERVER SIDE LOGIC</strong>
+              <small>POWERING THE APPLICATION</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="visual-column backend-visual">
+
+          <div class="editor-window">
+
+            <div class="editor-heading">
+              <div class="window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>ProductsController.cs</span>
+              <span class="editor-language">C#</span>
+            </div>
+
+            <div class="editor-code backend-code">
+
+              <div class="code-row">
+                <span class="line-number">01</span>
+                <span class="code-purple">[ApiController]</span>
+              </div>
+
+              <div class="code-row">
+                <span class="line-number">02</span>
+                <span class="code-purple">public class</span>
+                <span class="code-blue"> ProductsController</span>
+              </div>
+
+              <div class="code-row indent">
+                <span class="line-number">03</span>
+                <span class="code-purple">public async Task</span>
+              </div>
+
+              <div class="code-row indent">
+                <span class="line-number">04</span>
+                <span class="code-blue">GetProducts()</span>
+              </div>
+
+              <div class="code-row indent double-indent">
+                <span class="line-number">05</span>
+                <span class="code-purple">return</span>
+                <span class="code-yellow"> Ok(products);</span>
+              </div>
+
+              <div class="code-row">
+                <span class="line-number">06</span>
+                <span class="code-green">&#125;</span>
+              </div>
+
+            </div>
+
+            <div class="api-response">
+              <span class="response-status">200 OK</span>
+              <span>REQUEST SUCCESSFUL</span>
+              <span class="response-dot"></span>
+            </div>
+
+          </div>
+
+          <div class="api-flow">
+            <span class="api-flow-line"></span>
+            <span class="api-node"><i class="bi bi-arrow-left-right"></i> REST API</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="stage-index">02 <span>/ 07</span></div>
+
+    </div>
+  </section>
+
+
+  <!-- 03 / PROJECTS -->
+  <section class="scene-stage content-stage projects-stage" id="projects">
+
+    <div class="stage-shell">
+
+      <div class="section-topline">
+        <span>03 / SELECTED BUILDS</span>
+        <span>PROJECT SHOWCASE</span>
+      </div>
+
+      <div class="projects-heading">
+        <div>
+          <span class="section-kicker">03 — REAL APPLICATIONS</span>
+          <h2>
+            Ideas into<br>
+            <span class="accent-text">experiences.</span>
+          </h2>
+        </div>
+
+        <p>
+          A selection of applications, experiments and digital products built with modern web technologies.
+        </p>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card coffee-project">
+
+          <div class="project-image">
+            <img src="assets/coffe 2.jpg" alt="Coffee shop web application" loading="lazy">
+            <span class="image-overlay"></span>
+            <span class="project-number">PROJECT_001</span>
+            <span class="project-status">LIVE</span>
+          </div>
+
+          <div class="project-content">
+            <div class="project-meta">ANGULAR / WEB APPLICATION</div>
+
+            <h3>Coffee Shop</h3>
+
+            <p>
+              A responsive coffee shop experience with a modern interface and clear user journey.
+            </p>
+
+            <div class="technology-tags">
+              <span>ANGULAR</span>
+              <span>HTML</span>
+              <span>CSS</span>
+            </div>
+
+            <a
+              href="https://coffee-shop-kappa-three.vercel.app/home"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link">
+
+              EXPLORE PROJECT
+              <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+          </div>
+
+        </article>
+
+
+        <article class="project-card portfolio-project">
+
+          <div class="project-preview">
+
+            <div class="preview-topbar">
+              <div class="window-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>my-portfolio / localhost</span>
+            </div>
+
+            <div class="preview-layout">
+              <div class="preview-sidebar">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="preview-main">
+                <div class="preview-heading"></div>
+                <div class="preview-subheading"></div>
+
+                <div class="preview-cards">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="preview-code">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+            <span class="project-number">PROJECT_002</span>
+            <span class="project-status building">IN DEVELOPMENT</span>
+
+          </div>
+
+          <div class="project-content">
+            <div class="project-meta">THREE.JS / INTERACTIVE EXPERIENCE</div>
+
+            <h3>3D Developer Portfolio</h3>
+
+            <p>
+              A cinematic digital environment combining 3D scenes, interactive code visuals and scroll-driven camera movement.
+            </p>
+
+            <div class="technology-tags">
+              <span>THREE.JS</span>
+              <span>GSAP</span>
+              <span>ANGULAR</span>
+            </div>
+
+            <span class="project-link project-link-muted">
+              CURRENT BUILD
+              <i class="bi bi-code-slash"></i>
+            </span>
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="stage-index">03 <span>/ 07</span></div>
+
+    </div>
+  </section>
+
+
+  <!-- 04 / WORKFLOW -->
+  <section class="scene-stage content-stage workflow-stage" id="workflow">
+
+    <div class="stage-shell">
+
+      <div class="section-topline">
+        <span>04 / DEVELOPMENT WORKFLOW</span>
+        <span>ENGINEERING PROCESS</span>
+      </div>
+
+      <div class="section-copy workflow-heading">
+        <span class="section-kicker">04 — FROM IDEA TO PRODUCT</span>
+
+        <h2>
+          Design. Build.<br>
+          <span class="accent-text">Deploy.</span>
+        </h2>
+
+        <p>
+          A clear development process that transforms an idea into a working digital experience.
+        </p>
+      </div>
+
+      <div class="workflow-track">
+
+        <article class="workflow-card">
+          <span class="workflow-number">01</span>
+          <div class="workflow-icon"><i class="bi bi-pencil-square"></i></div>
+          <h3>DESIGN</h3>
+          <p>Understand the idea, plan the structure and define the experience.</p>
+          <span class="workflow-command">$ create-layout</span>
+        </article>
+
+        <div class="workflow-arrow"><i class="bi bi-arrow-right"></i></div>
+
+        <article class="workflow-card">
+          <span class="workflow-number">02</span>
+          <div class="workflow-icon"><i class="bi bi-code-slash"></i></div>
+          <h3>DEVELOP</h3>
+          <p>Build the interface, implement logic and connect application services.</p>
+          <span class="workflow-command">$ npm run build</span>
+        </article>
+
+        <div class="workflow-arrow"><i class="bi bi-arrow-right"></i></div>
+
+        <article class="workflow-card">
+          <span class="workflow-number">03</span>
+          <div class="workflow-icon"><i class="bi bi-rocket-takeoff"></i></div>
+          <h3>DEPLOY</h3>
+          <p>Test, optimize and prepare the final application for users.</p>
+          <span class="workflow-command">$ deploy-app</span>
+        </article>
+
+      </div>
+
+      <div class="workflow-footer">
+        <span class="workflow-pulse"></span>
+        DEVELOPMENT PIPELINE / READY
+      </div>
+
+      <div class="stage-index">04 <span>/ 07</span></div>
+
+    </div>
+  </section>
+
+
+  <!-- 05 / ARCHITECTURE -->
+  <section class="scene-stage content-stage architecture-stage" id="architecture">
+
+    <div class="stage-shell">
+
+      <div class="section-topline">
+        <span>05 / APPLICATION ARCHITECTURE</span>
+        <span>CONNECTED SYSTEMS</span>
+      </div>
+
+      <div class="section-copy architecture-heading">
+        <span class="section-kicker">05 — EVERYTHING CONNECTED</span>
+
+        <h2>
+          One system.<br>
+          <span class="accent-text">Multiple layers.</span>
+        </h2>
+
+        <p>
+          Understanding how frontend, APIs, backend logic and data work together as one application.
+        </p>
+      </div>
+
+      <div class="architecture-flow">
+
+        <div class="architecture-node">
+          <div class="architecture-icon"><i class="bi bi-display"></i></div>
+          <strong>FRONT-END</strong>
+          <small>Angular / TypeScript</small>
+          <span class="node-index">01</span>
+        </div>
+
+        <div class="architecture-connector">
+          <span></span>
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="architecture-node">
+          <div class="architecture-icon"><i class="bi bi-diagram-3"></i></div>
+          <strong>REST API</strong>
+          <small>HTTP / JSON</small>
+          <span class="node-index">02</span>
+        </div>
+
+        <div class="architecture-connector">
+          <span></span>
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="architecture-node">
+          <div class="architecture-icon"><i class="bi bi-server"></i></div>
+          <strong>BACK-END</strong>
+          <small>C# / ASP.NET Core</small>
+          <span class="node-index">03</span>
+        </div>
+
+        <div class="architecture-connector">
+          <span></span>
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="architecture-node">
+          <div class="architecture-icon"><i class="bi bi-database"></i></div>
+          <strong>DATABASE</strong>
+          <small>SQL / Data</small>
+          <span class="node-index">04</span>
+        </div>
+
+      </div>
+
+      <div class="architecture-status">
+        <span class="workflow-pulse"></span>
+        DATA FLOW — CONNECTED
+      </div>
+
+      <div class="certificate-gallery">
+
+        <div class="certificate-gallery-heading">
+          <span>LEARNING & CERTIFICATIONS</span>
+          <small>04 / CERTIFICATES</small>
+        </div>
+
+        <div class="certificate-card-grid">
+
+          <a
+            class="certificate-thumb"
+            href="assets/certificate-BT-DA-CS-AS-AN-4-045.png"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="assets/certificate-BT-DA-CS-AS-AN-4-045.png"
+              alt="C Sharp certificate"
+              loading="lazy"
+              decoding="async">
+
+            <span>C#</span>
+            <i class="bi bi-arrow-up-right"></i>
+
+          </a>
+
+
+          <a
+            class="certificate-thumb"
+            href="assets/certificate-BT-DA-CS-AS-AN-4-045%20(1).png"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="assets/certificate-BT-DA-CS-AS-AN-4-045%20(1).png"
+              alt="ASP.NET Core API certificate"
+              loading="lazy"
+              decoding="async">
+
+            <span>ASP.NET CORE API</span>
+            <i class="bi bi-arrow-up-right"></i>
+
+          </a>
+
+
+          <a
+            class="certificate-thumb"
+            href="assets/certificate-BT-DA-CS-AS-AN-4-045%20(2).png"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="assets/certificate-BT-DA-CS-AS-AN-4-045%20(2).png"
+              alt="Angular certificate"
+              loading="lazy"
+              decoding="async">
+
+            <span>ANGULAR</span>
+            <i class="bi bi-arrow-up-right"></i>
+
+          </a>
+
+
+          <a
+            class="certificate-thumb"
+            href="assets/certificate-BT-DA-CS-AS-AN-4-045%20(3).png"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="assets/certificate-BT-DA-CS-AS-AN-4-045%20(3).png"
+              alt="Database certificate"
+              loading="lazy"
+              decoding="async">
+
+            <span>DATABASE</span>
+            <i class="bi bi-arrow-up-right"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="stage-index">05 <span>/ 07</span></div>
+
+    </div>
+  </section>
+
+
+  <!-- 06 / CONTACT -->
+  <section class="scene-stage content-stage contact-stage" id="contact">
+
+    <div class="stage-shell">
+
+      <div class="section-topline">
+        <span>06 / CONNECTION ESTABLISHED</span>
+        <span>END OF TRANSMISSION</span>
+      </div>
+
+      <div class="contact-terminal">
+
+        <div class="terminal-heading">
+          <div class="window-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <span>contact@abdallah.dev</span>
+          <span class="terminal-label">FINAL STAGE</span>
+        </div>
+
+        <div class="contact-body">
+
+          <span class="section-kicker">READY FOR THE NEXT BUILD?</span>
+
+          <h2>
+            Let's build<br>
+            <span class="accent-text">something great.</span>
+          </h2>
+
+          <p>
+            {{ language.isArabic
+              ? 'هل لديك فكرة أو مشروع أو فرصة تعاون؟ يسعدني التواصل وتحويل الفكرة إلى تجربة رقمية حقيقية.'
+              : 'Have a project, an idea or an opportunity? Let’s connect and turn it into something real.' }}
+          </p>
+
+          <a
+            href="mailto:Abdallahaiman2010@gmail.com"
+            class="action-primary contact-action">
+
+            START A CONVERSATION
+            <i class="bi bi-arrow-up-right"></i>
+
+          </a>
+
+          <div class="contact-links">
+
+            <a href="https://github.com/Boda-5656" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github"></i>
+              GITHUB
+            </a>
+
+            <a href="https://www.linkedin.com/in/abdallah-ayman-4b258739a/" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-linkedin"></i>
+              LINKEDIN
+            </a>
+
+            <a href="mailto:Abdallahaiman2010@gmail.com">
+              <i class="bi bi-envelope"></i>
+              EMAIL
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <footer class="universe-footer">
+        <span>ABDALLAH AYMAN</span>
+        <span>DESIGNED & BUILT WITH CODE</span>
+        <span>© 2026</span>
+      </footer>
+
+      <div class="stage-index">06 <span>/ 07</span></div>
+
+    </div>
+  </section>
+
+</main>

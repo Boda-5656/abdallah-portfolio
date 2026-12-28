@@ -1,5 +1,6 @@
 :host {
   display: block;
+  position: relative;
   min-height: 100vh;
-  background: #fff;
+  background: transparent;
 }

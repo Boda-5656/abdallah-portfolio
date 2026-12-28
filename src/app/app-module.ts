@@ -11,6 +11,7 @@ import { Projects } from './components/projects/projects';
 import { ContactUs } from './components/contact-us/contact-us';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Certificates } from './components/certificates/certificates';
+import { ThreeScene } from './components/three-scene/three-scene';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { Certificates } from './components/certificates/certificates';
     Skills,
     Projects,
     ContactUs,
-    Certificates
+    Certificates,
+    ThreeScene
   ],
   imports: [
     BrowserModule,

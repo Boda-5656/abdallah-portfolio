@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { LanguageService } from '../../language.service';
 
@@ -8,5 +9,9 @@ import { LanguageService } from '../../language.service';
   styleUrl: './home.css'
 })
 export class Home {
-  constructor(public language: LanguageService) {}
+
+  constructor(
+    public language: LanguageService
+  ) {}
+
 }

@@ -1,26 +1,64 @@
 <nav class="portfolio-nav">
   <div class="nav-shell">
-    <a class="brand" href="#hero">
-      <span class="brand-mark">A</span>
-      <span>{{ language.isArabic ? 'عبدالله' : 'Abdallah' }} <strong>{{ language.isArabic ? 'أيمن' : 'Ayman' }}</strong></span>
+
+    <a class="brand" href="#hero" (click)="closeMenu()">
+      <span class="brand-mark">AA</span>
+
+      <span class="brand-copy">
+        <strong>ABDALLAH</strong>
+        <small>FULL-STACK DEVELOPER</small>
+      </span>
     </a>
-    <div class="nav-tools">
-      <button class="language-toggle" type="button" (click)="toggleLanguage()" [attr.aria-label]="language.isArabic ? 'Switch to English' : 'التبديل إلى العربية'">
-        {{ language.isArabic ? 'English' : 'العربية' }}
-      </button>
-      <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-controls="portfolioMenu" [attr.aria-label]="language.isArabic ? 'القائمة' : 'Menu'">
-        <i class="bi" [class.bi-list]="!menuOpen" [class.bi-x-lg]="menuOpen"></i>
-      </button>
-    </div>
-    <div class="nav-links-wrap" [class.is-open]="menuOpen" id="portfolioMenu">
+
+    <div
+      class="nav-links-wrap"
+      [class.is-open]="menuOpen"
+      id="portfolioMenu">
+
       <div class="nav-links">
-        <a href="#hero" (click)="closeMenu()">{{ language.isArabic ? 'الرئيسية' : 'Home' }}</a>
-        <a href="#about" (click)="closeMenu()">{{ language.isArabic ? 'نبذة عني' : 'About' }}</a>
-        <a href="#skills" (click)="closeMenu()">{{ language.isArabic ? 'المهارات' : 'Skills' }}</a>
-        <a href="#certificates" (click)="closeMenu()">{{ language.isArabic ? 'الشهادات' : 'Certificates' }}</a>
-        <a href="#projects" (click)="closeMenu()">{{ language.isArabic ? 'الأعمال' : 'Projects' }}</a>
-        <a href="#contact" class="nav-cta" (click)="closeMenu()">{{ language.isArabic ? 'تواصل معي' : 'Contact me' }} <i class="bi bi-arrow-left-short"></i></a>
+        <a href="#hero" (click)="closeMenu()">Home</a>
+        <a href="#frontend" (click)="closeMenu()">Front-End</a>
+        <a href="#backend" (click)="closeMenu()">Back-End</a>
+        <a href="#projects" (click)="closeMenu()">Projects</a>
+        <a href="#architecture" (click)="closeMenu()">Architecture</a>
+        <a href="#contact" (click)="closeMenu()">Contact</a>
       </div>
+
     </div>
+
+    <div class="nav-tools">
+
+      <span class="nav-status">
+        <span></span>
+        AVAILABLE
+      </span>
+
+      <button
+        class="language-toggle"
+        type="button"
+        (click)="toggleLanguage()">
+
+        {{ language.isArabic ? 'EN' : 'AR' }}
+
+      </button>
+
+      <button
+        class="menu-button"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen"
+        aria-controls="portfolioMenu"
+        aria-label="Toggle navigation">
+
+        <i
+          class="bi"
+          [class.bi-list]="!menuOpen"
+          [class.bi-x-lg]="menuOpen">
+        </i>
+
+      </button>
+
+    </div>
+
   </div>
 </nav>
