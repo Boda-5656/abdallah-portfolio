@@ -734,20 +734,28 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     const context = stream.context;
     const canvas = stream.canvas;
+    const writesFromRight = stream.side > 0;
+    const textX = writesFromRight ? 878 : 82;
+    const lineNumberX = writesFromRight ? 924 : 38;
+    const railX = writesFromRight ? 934 : 24;
 
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.textAlign = 'left';
+    context.textAlign = writesFromRight ? 'right' : 'left';
     context.textBaseline = 'middle';
 
-    // A small live-source label, without a solid panel behind the code.
+    // Matching alignment makes the left and right code blocks type toward the center.
     context.shadowColor = 'rgba(54, 255, 145, 0.58)';
     context.shadowBlur = 7;
     context.fillStyle = 'rgba(117, 255, 177, 0.88)';
     context.font = '15px Consolas, monospace';
-    context.fillText('LIVE SOURCE  /  TYPESCRIPT', 34, 30);
+    context.fillText(
+      'LIVE SOURCE  /  TYPESCRIPT',
+      writesFromRight ? 926 : 34,
+      30
+    );
 
     context.fillStyle = 'rgba(76, 255, 151, 0.48)';
-    context.fillRect(24, 58, 2, 270);
+    context.fillRect(railX, 58, 2, 270);
 
     let remaining = visibleCharacters;
 
@@ -762,7 +770,11 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       context.shadowBlur = 5;
       context.fillStyle = 'rgba(83, 216, 139, 0.54)';
       context.font = '16px Consolas, monospace';
-      context.fillText(String(index + 1).padStart(2, '0'), 38, y);
+      context.fillText(
+        String(index + 1).padStart(2, '0'),
+        lineNumberX,
+        y
+      );
 
       if (typedLength > 0) {
 
@@ -772,16 +784,20 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
         context.font = '21px Consolas, monospace';
         const typedText = line.slice(0, typedLength);
-        context.fillText(typedText, 82, y);
+        context.fillText(typedText, textX, y);
 
         const isTypingThisLine =
           typedLength < line.length &&
           remaining <= line.length;
 
         if (isTypingThisLine) {
-          const cursorX = 82 + context.measureText(typedText).width;
+          const textWidth = context.measureText(typedText).width;
+          const cursorX = writesFromRight
+            ? textX - textWidth - 3
+            : textX + textWidth + 3;
+
           context.globalAlpha = 0.72 + Math.sin(stream.elapsed * 8) * 0.28;
-          context.fillRect(cursorX + 3, y - 12, 2, 24);
+          context.fillRect(cursorX, y - 12, 2, 24);
           context.globalAlpha = 1;
         }
       }
