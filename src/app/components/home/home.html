@@ -263,10 +263,38 @@
         </div>
 
 
-        <div class="frontend-lab">
+        <div
+          class="frontend-lab"
+          [class.code-active]="frontendFocus === 'code'"
+          [class.preview-active]="frontendFocus === 'preview'">
+
+          <div class="frontend-focus-controls" role="group"
+            [attr.aria-label]="language.t('Choose foreground panel', 'اختر اللوحة الأمامية')">
+            <button type="button"
+              [class.is-active]="frontendFocus === 'code'"
+              [attr.aria-pressed]="frontendFocus === 'code'"
+              (click)="setFrontendFocus('code')">
+              <i class="bi bi-code-slash" aria-hidden="true"></i>
+              {{ language.t("CODE", "الكود") }}
+            </button>
+            <button type="button"
+              [class.is-active]="frontendFocus === 'preview'"
+              [attr.aria-pressed]="frontendFocus === 'preview'"
+              (click)="setFrontendFocus('preview')">
+              <i class="bi bi-window" aria-hidden="true"></i>
+              {{ language.t("BUILD YOUR NEXT IDEA", "ابنِ فكرتك القادمة") }}
+            </button>
+          </div>
 
           <!-- Code editor -->
-          <div class="frontend-editor editor-window">
+          <div class="frontend-editor editor-window"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="language.t('Bring code editor forward', 'إظهار محرر الكود في المقدمة')"
+            [attr.aria-pressed]="frontendFocus === 'code'"
+            (click)="setFrontendFocus('code')"
+            (keydown.enter)="setFrontendFocus('code')"
+            (keydown.space)="setFrontendFocus('code'); $event.preventDefault()">
 
             <div class="editor-heading">
               <div class="window-dots">
@@ -342,7 +370,14 @@
 
 
           <!-- Live browser preview -->
-          <div class="frontend-browser">
+          <div class="frontend-browser"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="language.t('Bring live preview forward', 'إظهار المعاينة في المقدمة')"
+            [attr.aria-pressed]="frontendFocus === 'preview'"
+            (click)="setFrontendFocus('preview')"
+            (keydown.enter)="setFrontendFocus('preview')"
+            (keydown.space)="setFrontendFocus('preview'); $event.preventDefault()">
 
             <div class="browser-toolbar">
 
