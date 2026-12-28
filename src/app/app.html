@@ -1,7 +1,139 @@
-<app-three-scene></app-three-scene>
+<div
+  class="site-experience"
+  [class.is-locked]="introVisible"
+  [attr.inert]="introVisible ? '' : null">
 
-<div class="site-ambient" aria-hidden="true"></div>
+  <app-three-scene></app-three-scene>
 
-<app-navbar></app-navbar>
+  <div class="site-ambient" aria-hidden="true"></div>
 
-<app-home></app-home>
+  <app-navbar></app-navbar>
+
+  <app-home></app-home>
+
+</div>
+
+@if (introVisible) {
+  <section
+    class="intro-gateway"
+    [class.is-leaving]="introLeaving"
+    (animationend)="handleGatewayAnimationEnd($event)"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Portfolio access gateway">
+
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-glow intro-glow-one" aria-hidden="true"></div>
+    <div class="intro-glow intro-glow-two" aria-hidden="true"></div>
+
+    <div class="intro-topbar">
+      <span class="intro-brand">
+        <span class="intro-brand-mark">AA</span>
+        <span>ABDALLAH<span class="intro-brand-dot">.</span>DEV</span>
+      </span>
+
+      <span class="intro-secure">
+        <i class="bi bi-shield-lock-fill"></i>
+        SECURE EXPERIENCE GATEWAY
+      </span>
+    </div>
+
+    <div class="intro-card">
+
+      <div class="intro-identity-panel">
+        <div class="intro-orbit-system" aria-hidden="true">
+          <span class="intro-orbit intro-orbit-a"></span>
+          <span class="intro-orbit intro-orbit-b"></span>
+          <span class="intro-orbit intro-orbit-c"></span>
+          <span class="intro-orbit-core">AA</span>
+          <span class="intro-orbit-node"></span>
+        </div>
+
+        <span class="intro-overline">DIGITAL IDENTITY / 001</span>
+
+        <h1>ABDALLAH<br><span>AYMAN</span></h1>
+
+        <p>FULL-STACK DEVELOPER</p>
+
+        <div class="intro-identity-foot">
+          <span>PERSONAL PORTFOLIO</span>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+
+      <div class="intro-console-panel">
+        <div class="intro-console-heading">
+          <span><i class="bi bi-terminal"></i> ACCESS CONSOLE</span>
+          <span class="intro-console-live"><i></i> LIVE</span>
+        </div>
+
+        <div class="intro-console-title">
+          <span class="intro-overline">AUTHENTICATION SEQUENCE</span>
+          <h2>{{ language.isArabic ? 'أهلاً بك في عالمي الرقمي' : 'Welcome to my digital world.' }}</h2>
+          <p>
+            {{ language.isArabic
+              ? 'جلسة واحدة لاستكشاف الكود، المشاريع، والتجارب التفاعلية.'
+              : 'One session to explore the code, projects and interactive experiences.' }}
+          </p>
+        </div>
+
+        <div class="intro-check-list">
+          <div class="intro-check-row">
+            <span class="intro-check-number">01</span>
+            <span>{{ language.isArabic ? 'الهوية الرقمية' : 'DIGITAL IDENTITY' }}</span>
+            <strong><i class="bi bi-check2"></i> VERIFIED</strong>
+          </div>
+
+          <div class="intro-check-row">
+            <span class="intro-check-number">02</span>
+            <span>{{ language.isArabic ? 'محرك التجربة' : 'EXPERIENCE ENGINE' }}</span>
+            <strong><i class="bi bi-check2"></i> READY</strong>
+          </div>
+
+          <div class="intro-check-row">
+            <span class="intro-check-number">03</span>
+            <span>{{ language.isArabic ? 'المشاريع والتقنيات' : 'PROJECTS & TECHNOLOGIES' }}</span>
+            <strong><i class="bi bi-check2"></i> LOADED</strong>
+          </div>
+        </div>
+
+        <div class="intro-session-state">
+          <span>{{ language.isArabic ? 'حالة الجلسة' : 'SESSION STATUS' }}</span>
+          <strong [class.is-starting]="introLeaving">
+            {{ introLeaving
+              ? (language.isArabic ? 'جاري فتح التجربة...' : 'HANDSHAKE COMPLETE')
+              : (language.isArabic ? 'في انتظارك' : 'AWAITING INPUT') }}
+          </strong>
+        </div>
+
+        <button
+          type="button"
+          class="intro-enter-button"
+          (click)="enterExperience()"
+          [disabled]="introLeaving">
+
+          <span class="intro-enter-icon"><i class="bi bi-fingerprint"></i></span>
+
+          <span class="intro-enter-copy">
+            <small>{{ language.isArabic ? 'ابدأ التجربة' : 'START SESSION' }}</small>
+            <strong>{{ language.isArabic ? 'ادخل إلى الموقع' : 'INITIALIZE EXPERIENCE' }}</strong>
+          </span>
+
+          <i class="bi bi-arrow-up-right intro-enter-arrow"></i>
+        </button>
+
+        <span class="intro-console-hint">
+          {{ language.isArabic ? 'لا تحتاج إلى كلمة مرور — دي بوابة دخول للتجربة فقط.' : 'NO PASSWORD REQUIRED — THIS IS AN INTERACTIVE PORTFOLIO GATE.' }}
+        </span>
+      </div>
+
+    </div>
+
+    <div class="intro-bottomline">
+      <span><i class="bi bi-cpu"></i> ANGULAR / THREE.JS / GSAP</span>
+      <span>DESIGNED TO BE EXPLORED <b>→</b></span>
+      <span>CAIRO / EGYPT</span>
+    </div>
+
+  </section>
+}
