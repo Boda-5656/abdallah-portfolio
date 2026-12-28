@@ -341,3 +341,95 @@ img {
     min-height: 0;
   }
 }
+
+
+/* ==========================================
+   PORTFOLIO LANGUAGE DIRECTION
+   Arabic content mirrors the reading flow while code stays LTR.
+========================================== */
+app-root[dir="rtl"] .developer-universe {
+  direction: rtl;
+}
+
+app-root[dir="rtl"] .hero-visual {
+  right: auto;
+  left: -2%;
+}
+
+app-root[dir="rtl"] .hero-hud {
+  right: auto;
+  left: 2%;
+}
+
+app-root[dir="rtl"] .hero-coordinate {
+  right: auto;
+  left: 3%;
+}
+
+app-root[dir="rtl"] .hero-stage::before {
+  background:
+    linear-gradient(270deg, rgba(4, 8, 6, 0.96) 0%, rgba(4, 8, 6, 0.84) 37%, rgba(4, 8, 6, 0.1) 74%, rgba(4, 8, 6, 0.16) 100%),
+    radial-gradient(ellipse at 25% 48%, rgba(23, 170, 92, 0.09), transparent 45%);
+}
+
+app-root[dir="rtl"] .hero-copy,
+app-root[dir="rtl"] .section-copy,
+app-root[dir="rtl"] .projects-heading,
+app-root[dir="rtl"] .project-content,
+app-root[dir="rtl"] .contact-copy,
+app-root[dir="rtl"] .section-topline,
+app-root[dir="rtl"] .workflow-footer,
+app-root[dir="rtl"] .architecture-status,
+app-root[dir="rtl"] .certificate-gallery-heading,
+app-root[dir="rtl"] .contact-network-heading,
+app-root[dir="rtl"] .contact-network-footer,
+app-root[dir="rtl"] .universe-footer {
+  direction: rtl;
+  text-align: right;
+}
+
+app-root[dir="rtl"] .hero-terminal,
+app-root[dir="rtl"] .editor-window,
+app-root[dir="rtl"] .editor-code,
+app-root[dir="rtl"] .terminal-body,
+app-root[dir="rtl"] .terminal-tabs,
+app-root[dir="rtl"] .terminal-chrome,
+app-root[dir="rtl"] .workflow-command {
+  direction: ltr;
+  text-align: left;
+}
+
+app-root[dir="rtl"] .frontend-capability,
+app-root[dir="rtl"] .mini-stat,
+app-root[dir="rtl"] .contact-channel,
+app-root[dir="rtl"] .contact-primary-action {
+  direction: rtl;
+  text-align: right;
+}
+
+app-root[dir="rtl"] .section-copy h2,
+app-root[dir="rtl"] .projects-heading h2,
+app-root[dir="rtl"] .contact-copy h2 {
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
+app-root[dir="rtl"] .action-primary,
+app-root[dir="rtl"] .action-secondary {
+  letter-spacing: 0;
+}
+
+app-root[dir="rtl"] .workflow-arrow i,
+app-root[dir="rtl"] .architecture-connector i {
+  transform: rotate(180deg);
+}
+
+app-root[dir="rtl"] .hero-coordinate {
+  direction: ltr;
+}
+
+app-root[dir="rtl"] .contact-channel em,
+app-root[dir="rtl"] .contact-copy-note a {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
