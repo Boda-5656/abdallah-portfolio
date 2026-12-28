@@ -22,13 +22,17 @@
 
     <div class="loader-code-field loader-code-left" aria-hidden="true">
       <div class="loader-code-stack">
-        <span class="loader-code-line" style="--row: 0">const scene = new THREE.Scene();</span>
-        <span class="loader-code-line" style="--row: 1">camera.position.set(0, 2, 8);</span>
-        <span class="loader-code-line" style="--row: 2">renderer.setPixelRatio(devicePixelRatio);</span>
-        <span class="loader-code-line" style="--row: 3">gsap.to(camera.position, &#123; z: -12 &#125;);</span>
-        <span class="loader-code-line" style="--row: 4">requestAnimationFrame(render);</span>
+        <span class="loader-code-line" style="--row: 0">import &#123; Component &#125; from '@angular/core';</span>
+        <span class="loader-code-line" style="--row: 1">const scene = new THREE.Scene();</span>
+        <span class="loader-code-line" style="--row: 2">camera.position.set(0, 2, 8);</span>
+        <span class="loader-code-line" style="--row: 3">renderer.setPixelRatio(devicePixelRatio);</span>
+        <span class="loader-code-line" style="--row: 4">const timeline = gsap.timeline();</span>
         <span class="loader-code-line" style="--row: 5">scene.add(lighting, particles);</span>
-        <span class="loader-code-line" style="--row: 6">const experience = init();</span>
+        <span class="loader-code-line" style="--row: 6">await initializeExperience();</span>
+        <span class="loader-code-line" style="--row: 7">ScrollTrigger.refresh();</span>
+        <span class="loader-code-line" style="--row: 8">renderer.compileAsync(scene, camera);</span>
+        <span class="loader-code-line" style="--row: 9">const interfaceReady = true;</span>
+        <span class="loader-code-line" style="--row: 10">requestAnimationFrame(render);</span>
       </div>
     </div>
 
@@ -36,11 +40,15 @@
       <div class="loader-code-stack">
         <span class="loader-code-line" style="--row: 0">function animate(time) &#123;</span>
         <span class="loader-code-line" style="--row: 1">controls.update();</span>
-        <span class="loader-code-line" style="--row: 2">material.opacity = 0.85;</span>
+        <span class="loader-code-line" style="--row: 2">material.opacity = 0.95;</span>
         <span class="loader-code-line" style="--row: 3">renderer.render(scene, camera);</span>
         <span class="loader-code-line" style="--row: 4">timeline.play();</span>
-        <span class="loader-code-line" style="--row: 5">return requestAnimationFrame(animate);</span>
-        <span class="loader-code-line" style="--row: 6">&#125;</span>
+        <span class="loader-code-line" style="--row: 5">camera.lookAt(target);</span>
+        <span class="loader-code-line" style="--row: 6">particles.update(deltaTime);</span>
+        <span class="loader-code-line" style="--row: 7">controls.enableDamping = true;</span>
+        <span class="loader-code-line" style="--row: 8">await loadProjectAssets();</span>
+        <span class="loader-code-line" style="--row: 9">return requestAnimationFrame(animate);</span>
+        <span class="loader-code-line" style="--row: 10">&#125;</span>
       </div>
     </div>
 
