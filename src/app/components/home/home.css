@@ -3602,7 +3602,7 @@
   border-bottom: 1px solid rgba(101, 255, 173, .10);
 }
 
-.terminal-output-row {
+.terminal-output-row.terminal-animate {
   animation-delay: var(--terminal-delay, .2s);
   min-width: 0;
   display: grid;
