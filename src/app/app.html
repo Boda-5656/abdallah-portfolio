@@ -18,43 +18,87 @@
     dir="ltr"
     class="intro-loader"
     [class.is-leaving]="introLeaving()"
-    [attr.aria-label]="language.t('Loading', 'جارٍ التحميل')">
+    [attr.aria-label]="language.t('Loading experience', 'جارٍ تحميل التجربة')">
 
-    <div class="loader-code-field loader-code-left" aria-hidden="true">
-      <div class="loader-code-stack">
-        <span class="loader-code-line" style="--row: 0">import &#123; Component &#125; from '@angular/core';</span>
-        <span class="loader-code-line" style="--row: 1">const scene = new THREE.Scene();</span>
-        <span class="loader-code-line" style="--row: 2">camera.position.set(0, 2, 8);</span>
-        <span class="loader-code-line" style="--row: 3">renderer.setPixelRatio(devicePixelRatio);</span>
-        <span class="loader-code-line" style="--row: 4">const timeline = gsap.timeline();</span>
-        <span class="loader-code-line" style="--row: 5">scene.add(lighting, particles);</span>
-        <span class="loader-code-line" style="--row: 6">await initializeExperience();</span>
-        <span class="loader-code-line" style="--row: 7">ScrollTrigger.refresh();</span>
-        <span class="loader-code-line" style="--row: 8">renderer.compileAsync(scene, camera);</span>
-        <span class="loader-code-line" style="--row: 9">const interfaceReady = true;</span>
-        <span class="loader-code-line" style="--row: 10">requestAnimationFrame(render);</span>
+    <div class="loader-code-field" aria-hidden="true">
+      <div class="loader-code-stack loader-code-stack-1">
+        <span class="loader-code-line" style="--row:0; --column:0">import &#123; Component, signal &#125; from '@angular/core';</span>
+        <span class="loader-code-line" style="--row:1; --column:0">const scene = new THREE.Scene();</span>
+        <span class="loader-code-line" style="--row:2; --column:0">const camera = new THREE.PerspectiveCamera(50, aspect, 0.1, 1000);</span>
+        <span class="loader-code-line" style="--row:3; --column:0">renderer.setPixelRatio(Math.min(devicePixelRatio, 2));</span>
+        <span class="loader-code-line" style="--row:4; --column:0">const timeline = gsap.timeline(&#123; defaults: &#123; ease: 'power3.out' &#125; &#125;);</span>
+        <span class="loader-code-line" style="--row:5; --column:0">scene.add(ambientLight, keyLight, particles);</span>
+        <span class="loader-code-line" style="--row:6; --column:0">await initializeExperience();</span>
+        <span class="loader-code-line" style="--row:7; --column:0">ScrollTrigger.refresh();</span>
+        <span class="loader-code-line" style="--row:8; --column:0">renderer.compileAsync(scene, camera);</span>
+        <span class="loader-code-line" style="--row:9; --column:0">const interfaceReady = true;</span>
+        <span class="loader-code-line" style="--row:10; --column:0">requestAnimationFrame(render);</span>
+        <span class="loader-code-line" style="--row:11; --column:0">const geometry = new THREE.BufferGeometry();</span>
+        <span class="loader-code-line" style="--row:12; --column:0">material.transparent = true;</span>
+        <span class="loader-code-line" style="--row:13; --column:0">camera.lookAt(target.position);</span>
+        <span class="loader-code-line" style="--row:14; --column:0">const progress = Math.min(loadStep / totalSteps, 1);</span>
+        <span class="loader-code-line" style="--row:15; --column:0">timeline.fromTo(portal.scale, &#123; x: 0.6 &#125;, &#123; x: 1 &#125;);</span>
       </div>
-    </div>
-
-    <div class="loader-code-field loader-code-right" aria-hidden="true">
-      <div class="loader-code-stack">
-        <span class="loader-code-line" style="--row: 0">function animate(time) &#123;</span>
-        <span class="loader-code-line" style="--row: 1">controls.update();</span>
-        <span class="loader-code-line" style="--row: 2">material.opacity = 0.95;</span>
-        <span class="loader-code-line" style="--row: 3">renderer.render(scene, camera);</span>
-        <span class="loader-code-line" style="--row: 4">timeline.play();</span>
-        <span class="loader-code-line" style="--row: 5">camera.lookAt(target);</span>
-        <span class="loader-code-line" style="--row: 6">particles.update(deltaTime);</span>
-        <span class="loader-code-line" style="--row: 7">controls.enableDamping = true;</span>
-        <span class="loader-code-line" style="--row: 8">await loadProjectAssets();</span>
-        <span class="loader-code-line" style="--row: 9">return requestAnimationFrame(animate);</span>
-        <span class="loader-code-line" style="--row: 10">&#125;</span>
+      <div class="loader-code-stack loader-code-stack-2">
+        <span class="loader-code-line" style="--row:0; --column:1">interface ExperienceConfig &#123;</span>
+        <span class="loader-code-line" style="--row:1; --column:1">  theme: 'emerald';</span>
+        <span class="loader-code-line" style="--row:2; --column:1">  renderer: 'WebGL';</span>
+        <span class="loader-code-line" style="--row:3; --column:1">  motion: 'cinematic';</span>
+        <span class="loader-code-line" style="--row:4; --column:1">&#125;</span>
+        <span class="loader-code-line" style="--row:5; --column:1">const app = await bootstrapApplication(App);</span>
+        <span class="loader-code-line" style="--row:6; --column:1">function createParticles(count: number) &#123;</span>
+        <span class="loader-code-line" style="--row:7; --column:1">  return new Float32Array(count * 3);</span>
+        <span class="loader-code-line" style="--row:8; --column:1">&#125;</span>
+        <span class="loader-code-line" style="--row:9; --column:1">const route = inject(Router);</span>
+        <span class="loader-code-line" style="--row:10; --column:1">const language = signal<'en' | 'ar'>('en');</span>
+        <span class="loader-code-line" style="--row:11; --column:1">gsap.registerPlugin(ScrollTrigger);</span>
+        <span class="loader-code-line" style="--row:12; --column:1">const smooth = 1 - Math.exp(-delta * 8);</span>
+        <span class="loader-code-line" style="--row:13; --column:1">mesh.rotation.y += deltaTime * 0.16;</span>
+        <span class="loader-code-line" style="--row:14; --column:1">await Promise.all(assetPromises);</span>
+        <span class="loader-code-line" style="--row:15; --column:1">renderer.render(scene, camera);</span>
+        <span class="loader-code-line" style="--row:16; --column:1">console.info('Experience initialized');</span>
+      </div>
+      <div class="loader-code-stack loader-code-stack-3">
+        <span class="loader-code-line" style="--row:0; --column:2">async function bootExperience() &#123;</span>
+        <span class="loader-code-line" style="--row:1; --column:2">  const assets = await preloadAssets();</span>
+        <span class="loader-code-line" style="--row:2; --column:2">  const scene = await createScene(assets);</span>
+        <span class="loader-code-line" style="--row:3; --column:2">  const ui = await mountInterface(scene);</span>
+        <span class="loader-code-line" style="--row:4; --column:2">  return ui.start();</span>
+        <span class="loader-code-line" style="--row:5; --column:2">&#125;</span>
+        <span class="loader-code-line" style="--row:6; --column:2">const server = createServer(config);</span>
+        <span class="loader-code-line" style="--row:7; --column:2">const api = new ApiClient(environment.apiUrl);</span>
+        <span class="loader-code-line" style="--row:8; --column:2">const projects = await api.getProjects();</span>
+        <span class="loader-code-line" style="--row:9; --column:2">const state = computed(() => store.snapshot());</span>
+        <span class="loader-code-line" style="--row:10; --column:2">const frame = requestAnimationFrame(animate);</span>
+        <span class="loader-code-line" style="--row:11; --column:2">shader.uniforms.uTime.value = elapsed;</span>
+        <span class="loader-code-line" style="--row:12; --column:2">controls.enableDamping = true;</span>
+        <span class="loader-code-line" style="--row:13; --column:2">await document.fonts.ready;</span>
+        <span class="loader-code-line" style="--row:14; --column:2">console.log('Ready for interaction');</span>
       </div>
     </div>
 
     <div class="loader-center">
-      <div class="loader-spinner" aria-hidden="true"></div>
-      <div class="loader-word">{{ language.t("LOADING", "جارٍ التحميل") }}<span class="loader-dots">...</span></div>
+      <div class="loader-eyebrow">
+        {{ language.t('PORTFOLIO / DIGITAL EXPERIENCE', 'معرض الأعمال / تجربة رقمية') }}
+      </div>
+
+      <div class="loader-portal" aria-hidden="true">
+        <span class="loader-portal-ring loader-portal-ring-one"></span>
+        <span class="loader-portal-ring loader-portal-ring-two"></span>
+        <span class="loader-portal-ring loader-portal-ring-three"></span>
+        <span class="loader-portal-orbit"></span>
+        <span class="loader-portal-core"></span>
+        <img class="loader-logo" src="favicon.ico" alt="">
+      </div>
+
+      <div class="loader-brand-name">ABDALLAH AYMAN</div>
+      <div class="loader-brand-role">FULL-STACK DEVELOPER</div>
+
+      <div class="loader-status">
+        <span>{{ language.t('BUILDING YOUR EXPERIENCE', 'جارٍ تجهيز التجربة') }}</span>
+        <strong>{{ loadingProgress() }}%</strong>
+      </div>
+
       <div
         class="loader-progress-track"
         role="progressbar"
@@ -64,7 +108,10 @@
         [attr.aria-label]="language.t('Loading progress', 'مستوى التحميل')">
         <span [style.width.%]="loadingProgress()"></span>
       </div>
-    </div>
 
+      <div class="loader-footer">
+        <span>DESIGN</span><i></i><span>CODE</span><i></i><span>EXPERIENCE</span>
+      </div>
+    </div>
   </section>
 }
