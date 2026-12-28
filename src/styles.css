@@ -176,8 +176,3 @@ img {
   }
 }
 
-
-html.intro-active,
-body.intro-active {
-  overflow: hidden !important;
-}
