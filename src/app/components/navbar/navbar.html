@@ -6,7 +6,7 @@
 
       <span class="brand-copy">
         <strong>ABDALLAH</strong>
-        <small>FULL-STACK DEVELOPER</small>
+        <small>{{ language.t("FULL-STACK DEVELOPER", "مطور Full-Stack") }}</small>
       </span>
     </a>
 
@@ -16,12 +16,12 @@
       id="portfolioMenu">
 
       <div class="nav-links">
-        <a href="#hero" (click)="closeMenu()">Home</a>
-        <a href="#frontend" (click)="closeMenu()">Front-End</a>
-        <a href="#backend" (click)="closeMenu()">Back-End</a>
-        <a href="#projects" (click)="closeMenu()">Projects</a>
-        <a href="#architecture" (click)="closeMenu()">Architecture</a>
-        <a href="#contact" (click)="closeMenu()">Contact</a>
+        <a href="#hero" (click)="closeMenu()">{{ language.t("Home", "الرئيسية") }}</a>
+        <a href="#frontend" (click)="closeMenu()">{{ language.t("Front-End", "الواجهات الأمامية") }}</a>
+        <a href="#backend" (click)="closeMenu()">{{ language.t("Back-End", "الأنظمة الخلفية") }}</a>
+        <a href="#projects" (click)="closeMenu()">{{ language.t("Projects", "المشاريع") }}</a>
+        <a href="#architecture" (click)="closeMenu()">{{ language.t("Architecture", "بنية التطبيق") }}</a>
+        <a href="#contact" (click)="closeMenu()">{{ language.t("Contact", "تواصل") }}</a>
       </div>
 
     </div>
@@ -30,13 +30,14 @@
 
       <span class="nav-status">
         <span></span>
-        AVAILABLE
+        {{ language.t("AVAILABLE", "متاح للعمل") }}
       </span>
 
       <button
         class="language-toggle"
         type="button"
-        (click)="toggleLanguage()">
+        (click)="toggleLanguage()"
+        [attr.aria-label]="language.isArabic ? 'Switch to English' : 'التبديل إلى العربية'">
 
         {{ language.isArabic ? 'EN' : 'AR' }}
 
@@ -48,7 +49,7 @@
         (click)="toggleMenu()"
         [attr.aria-expanded]="menuOpen"
         aria-controls="portfolioMenu"
-        aria-label="Toggle navigation">
+        [attr.aria-label]="language.t('Toggle navigation', 'فتح قائمة التنقل')">
 
         <i
           class="bi"
