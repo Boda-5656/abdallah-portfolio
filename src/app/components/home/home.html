@@ -53,48 +53,100 @@
           </a>
         </div>
 
-        <!-- Terminal -->
+        <!-- Interactive developer terminal -->
         <div class="terminal-window hero-terminal">
 
-          <div class="terminal-heading">
+          <div class="terminal-chrome">
             <div class="window-dots">
               <span></span>
               <span></span>
               <span></span>
             </div>
-            <span>abdallah@developer:~</span>
-            <span class="terminal-label">TERMINAL</span>
+
+            <span class="terminal-window-title">PORTFOLIO / RUNTIME</span>
+
+            <span class="terminal-live">
+              <i></i>
+              LIVE SESSION
+            </span>
+          </div>
+
+          <div class="terminal-tabs">
+            <span class="terminal-tab active">
+              <i class="bi bi-terminal"></i>
+              terminal
+            </span>
+            <span class="terminal-tab">
+              <i class="bi bi-file-earmark-code"></i>
+              app.ts
+            </span>
+            <span class="terminal-tab">
+              <i class="bi bi-box"></i>
+              scene.ts
+            </span>
+            <span class="terminal-tab-end">LOCAL / 3000</span>
           </div>
 
           <div class="terminal-body">
 
-            <div class="terminal-row terminal-animate">
-              <span class="prompt">$</span>
-              <span>npm run initialize</span>
+            <div class="terminal-command-line">
+              <span class="prompt">❯</span>
+              <strong>npm run dev</strong>
+              <span class="terminal-command-caret"></span>
+              <small>--open</small>
             </div>
 
-            <div class="terminal-row terminal-animate">
-              <span class="success">✓</span>
-              <span>Loading developer environment...</span>
+            <div class="terminal-output">
+
+              <div class="terminal-output-row terminal-animate" style="--terminal-delay: .18s">
+                <span class="terminal-output-index">01</span>
+                <span class="success">✓</span>
+                <span>Initializing Angular workspace</span>
+                <em>DONE</em>
+              </div>
+
+              <div class="terminal-output-row terminal-animate" style="--terminal-delay: .48s">
+                <span class="terminal-output-index">02</span>
+                <span class="success">✓</span>
+                <span>Connecting application modules</span>
+                <em>DONE</em>
+              </div>
+
+              <div class="terminal-output-row terminal-animate" style="--terminal-delay: .78s">
+                <span class="terminal-output-index">03</span>
+                <span class="success">✓</span>
+                <span>Mounting Three.js experience</span>
+                <em>READY</em>
+              </div>
+
+              <div class="terminal-output-row terminal-animate" style="--terminal-delay: 1.08s">
+                <span class="terminal-output-index">04</span>
+                <span class="success">✓</span>
+                <span>Synchronizing scroll interactions</span>
+                <em>READY</em>
+              </div>
+
             </div>
 
-            <div class="terminal-row terminal-animate">
-              <span class="success">✓</span>
-              <span>Connecting frontend and backend...</span>
-            </div>
+            <div class="terminal-footer">
+              <div class="terminal-metric">
+                <small>FRAMEWORK</small>
+                <strong>ANGULAR</strong>
+              </div>
 
-            <div class="terminal-row terminal-animate">
-              <span class="success">✓</span>
-              <span>Preparing digital experience...</span>
-            </div>
+              <div class="terminal-metric">
+                <small>3D ENGINE</small>
+                <strong>THREE.JS</strong>
+              </div>
 
-            <div class="terminal-row terminal-ready terminal-animate">
-              <span class="prompt">$</span>
-              <span>SYSTEM READY</span>
-              <span class="terminal-caret"></span>
+              <div class="terminal-build-state">
+                <span>BUILD STATE</span>
+                <strong><i></i> READY</strong>
+              </div>
             </div>
 
           </div>
+
         </div>
 
         <div class="hero-socials">
