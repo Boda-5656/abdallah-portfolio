@@ -204,8 +204,8 @@
 
 @keyframes loader-code-type-right {
   0% { opacity: 0; clip-path: inset(0 0 0 100%); }
-  12% { opacity: .85; }
-  100% { opacity: .72; clip-path: inset(0 0 0 0); }
+  12% { opacity: .98; }
+  100% { opacity: .94; clip-path: inset(0 0 0 0); }
 }
 
 @keyframes loader-center-exit {
