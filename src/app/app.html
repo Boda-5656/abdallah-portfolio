@@ -25,7 +25,7 @@
         <span class="loader-code-line" style="--row: 0">const scene = new THREE.Scene();</span>
         <span class="loader-code-line" style="--row: 1">camera.position.set(0, 2, 8);</span>
         <span class="loader-code-line" style="--row: 2">renderer.setPixelRatio(devicePixelRatio);</span>
-        <span class="loader-code-line" style="--row: 3">gsap.to(camera.position, { z: -12 });</span>
+        <span class="loader-code-line" style="--row: 3">gsap.to(camera.position, &#123; z: -12 &#125;);</span>
         <span class="loader-code-line" style="--row: 4">requestAnimationFrame(render);</span>
         <span class="loader-code-line" style="--row: 5">scene.add(lighting, particles);</span>
         <span class="loader-code-line" style="--row: 6">const experience = init();</span>
@@ -34,13 +34,13 @@
 
     <div class="loader-code-field loader-code-right" aria-hidden="true">
       <div class="loader-code-stack">
-        <span class="loader-code-line" style="--row: 0">function animate(time) {</span>
+        <span class="loader-code-line" style="--row: 0">function animate(time) &#123;</span>
         <span class="loader-code-line" style="--row: 1">controls.update();</span>
         <span class="loader-code-line" style="--row: 2">material.opacity = 0.85;</span>
         <span class="loader-code-line" style="--row: 3">renderer.render(scene, camera);</span>
         <span class="loader-code-line" style="--row: 4">timeline.play();</span>
         <span class="loader-code-line" style="--row: 5">return requestAnimationFrame(animate);</span>
-        <span class="loader-code-line" style="--row: 6">}</span>
+        <span class="loader-code-line" style="--row: 6">&#125;</span>
       </div>
     </div>
 
