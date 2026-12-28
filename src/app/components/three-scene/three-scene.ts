@@ -2463,6 +2463,17 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       false
     );
 
+    // Keep the particle-built interfaces inside the camera frame on narrow screens.
+    const aspect = width / height;
+    const morphWidthScale = Math.max(
+      0.34,
+      Math.min(1, (aspect / (16 / 9)) * 1.32)
+    );
+
+    this.codeMorphScenes.forEach(morphScene => {
+      morphScene.points.scale.x = morphWidthScale;
+    });
+
   };
 
   // ==========================================
