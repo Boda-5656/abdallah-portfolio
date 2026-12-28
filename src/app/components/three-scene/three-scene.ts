@@ -753,7 +753,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     if (!this.scene) return;
 
-    const particleCount = 480;
+    const particleCount = 900;
 
     const random = (value: number): number => {
       const number = Math.sin(value * 127.1) * 43758.5453;
@@ -971,7 +971,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
       const material = new THREE.PointsMaterial({
         color: sceneIndex === 1 ? 0x7dffc0 : 0x68ffad,
-        size: 0.052,
+        size: 0.056,
         transparent: true,
         opacity: 0,
         blending: THREE.AdditiveBlending,
