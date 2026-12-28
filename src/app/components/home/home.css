@@ -83,10 +83,17 @@
   height: min(520px, 72vh);
 
   overflow: hidden;
-  opacity: 0;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
 
-  border: 0;
-  background: transparent;
+  border: 1px solid rgba(101, 255, 173, 0.16);
+  border-radius: 7px;
+  background: rgba(4, 14, 8, 0.24);
+
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.34),
+    0 0 48px rgba(36, 217, 135, 0.08);
 }
 
 .hero-visual .portrait-card img {
@@ -95,13 +102,27 @@
   height: 100%;
 
   object-fit: cover;
-  opacity: 0;
+  opacity: 1;
+
+  filter: none;
+  transition:
+    filter 720ms cubic-bezier(0.2, 0.75, 0.2, 1),
+    transform 720ms cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
-.hero-visual.voxel-ready .portrait-card {
-  opacity: 0;
-  transform: scale(0.96);
-  pointer-events: none;
+.hero-visual .portrait-card.code-portrait-ready img {
+  filter: brightness(0.16) saturate(0.38) contrast(1.22);
+  transform: scale(1.025);
+}
+
+.hero-visual .portrait-card.code-portrait-revealed img {
+  filter: brightness(1) saturate(1) contrast(1.02);
+  transform: scale(1);
+}
+
+.hero-visual .portrait-card:focus-visible {
+  outline: 2px solid #65ffad;
+  outline-offset: 5px;
 }
 
 /* ==========================================
