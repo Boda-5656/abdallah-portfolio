@@ -18,7 +18,7 @@
     dir="ltr"
     class="intro-loader"
     [class.is-leaving]="introLeaving()"
-    [attr.aria-label]="language.t('Loading experience', 'جارٍ تحميل التجربة')">
+    [attr.aria-label]="(language.isArabic ? 'جارٍ تحميل التجربة' : 'Loading experience')">
 
     <div class="loader-code-field" aria-hidden="true">
       <div class="loader-code-stack loader-code-stack-1">
@@ -79,7 +79,7 @@
 
     <div class="loader-center">
       <div class="loader-eyebrow">
-        {{ language.t('PORTFOLIO / DIGITAL EXPERIENCE', 'معرض الأعمال / تجربة رقمية') }}
+        {{ (language.isArabic ? 'معرض الأعمال / تجربة رقمية' : 'PORTFOLIO / DIGITAL EXPERIENCE') }}
       </div>
 
       <div class="loader-portal" aria-hidden="true">
@@ -95,7 +95,7 @@
       <div class="loader-brand-role">FULL-STACK DEVELOPER</div>
 
       <div class="loader-status">
-        <span>{{ language.t('BUILDING YOUR EXPERIENCE', 'جارٍ تجهيز التجربة') }}</span>
+        <span>{{ (language.isArabic ? 'جارٍ تجهيز التجربة' : 'BUILDING YOUR EXPERIENCE') }}</span>
         <strong>{{ loadingProgress() }}%</strong>
       </div>
 
@@ -105,7 +105,7 @@
         [attr.aria-valuenow]="loadingProgress()"
         aria-valuemin="0"
         aria-valuemax="100"
-        [attr.aria-label]="language.t('Loading progress', 'مستوى التحميل')">
+        [attr.aria-label]="(language.isArabic ? 'مستوى التحميل' : 'Loading progress')">
         <span [style.width.%]="loadingProgress()"></span>
       </div>
 
