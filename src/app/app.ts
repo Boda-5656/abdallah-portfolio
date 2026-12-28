@@ -38,6 +38,11 @@ export class App implements OnDestroy {
       title.setTitle(currentLanguage === 'ar'
         ? 'عبدالله أيمن | مطور Full-Stack'
         : 'Abdallah Ayman | Full-Stack Developer');
+
+      const description = this.document.querySelector('meta[name="description"]');
+      description?.setAttribute('content', currentLanguage === 'ar'
+        ? 'عبدالله أيمن، مطور Full-Stack يبني واجهات تفاعلية وأنظمة خلفية وتجارب رقمية متكاملة.'
+        : 'Abdallah Ayman — Full-Stack Developer building interactive interfaces, backend systems, and complete digital experiences.');
     });
 
     // The loader is visual only. It never locks document scrolling.
