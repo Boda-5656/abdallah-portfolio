@@ -29,6 +29,17 @@ type CodeTypingStream = {
   lastVisibleCharacters: number;
 };
 
+type CodeMorphScene = {
+  points: THREE_TYPES.Points;
+  positionAttribute: THREE_TYPES.BufferAttribute;
+  material: THREE_TYPES.PointsMaterial;
+  fromPositions: Float32Array;
+  toPositions: Float32Array;
+  sectionIndex: number;
+  baseZ: number;
+  phase: number;
+};
+
 @Component({
   selector: 'app-three-scene',
   standalone: false,
@@ -93,6 +104,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
   // ==========================================
 
   private codeStreams: CodeTypingStream[] = [];
+  private codeMorphScenes: CodeMorphScene[] = [];
 
   private conveyorBoxes: THREE_TYPES.Mesh[] = [];
   private robotArms: THREE_TYPES.Group[] = [];
@@ -233,6 +245,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       this.createWorldGrids(THREE);
       this.createHeroDecorations(THREE);
       this.createCodeStreams(THREE);
+      this.createCodeTransformationWorld(THREE);
       this.createFactoryWorld(THREE);
       this.createCityWorld(THREE);
       this.createContactWorld(THREE);
@@ -292,19 +305,22 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
             target: { x: 0.55, y: 0, z: 0 }
           },
 
+          // Front-End: move into the holographic interface station.
           {
-            camera: { x: 0, y: 0.2, z: -11 },
+            camera: { x: -0.25, y: 0.15, z: -5 },
+            target: { x: 0, y: 0, z: -12 }
+          },
+
+          // Back-End: travel deeper into the connected server network.
+          {
+            camera: { x: 0.25, y: 0.18, z: -13 },
             target: { x: 0, y: 0, z: -20 }
           },
 
+          // Projects: reveal the three-card particle gallery.
           {
-            camera: { x: 0, y: 0.2, z: -11 },
-            target: { x: 0, y: 0, z: -20 }
-          },
-
-          {
-            camera: { x: 0, y: 0.2, z: -11 },
-            target: { x: 0, y: 0, z: -20 }
+            camera: { x: 0, y: 0.15, z: -21 },
+            target: { x: 0, y: 0, z: -28 }
           },
 
           {
@@ -726,6 +742,345 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     }
 
   }
+
+  // ==========================================
+  // CODE PARTICLE TRANSFORMATION WORLD
+  // ==========================================
+
+  private createCodeTransformationWorld(
+    THREE: typeof import('three')
+  ): void {
+
+    if (!this.scene) return;
+
+    const particleCount = 480;
+
+    const random = (value: number): number => {
+      const number = Math.sin(value * 127.1) * 43758.5453;
+      return number - Math.floor(number);
+    };
+
+    type Segment = [number, number, number, number];
+
+    const addRect = (
+      segments: Segment[],
+      x: number,
+      y: number,
+      width: number,
+      height: number
+    ): void => {
+      const left = x - width / 2;
+      const right = x + width / 2;
+      const bottom = y - height / 2;
+      const top = y + height / 2;
+
+      segments.push(
+        [left, bottom, right, bottom],
+        [right, bottom, right, top],
+        [right, top, left, top],
+        [left, top, left, bottom]
+      );
+    };
+
+    const addCircle = (
+      segments: Segment[],
+      x: number,
+      y: number,
+      radius: number,
+      steps = 18
+    ): void => {
+      for (let step = 0; step < steps; step++) {
+        const firstAngle = (step / steps) * Math.PI * 2;
+        const secondAngle = ((step + 1) / steps) * Math.PI * 2;
+
+        segments.push([
+          x + Math.cos(firstAngle) * radius,
+          y + Math.sin(firstAngle) * radius,
+          x + Math.cos(secondAngle) * radius,
+          y + Math.sin(secondAngle) * radius
+        ]);
+      }
+    };
+
+    const addLine = (
+      segments: Segment[],
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number
+    ): void => {
+      segments.push([x1, y1, x2, y2]);
+    };
+
+    const createCodePositions = (seed: number): Float32Array => {
+      const positions = new Float32Array(particleCount * 3);
+      const lineLengths = [1, 0.72, 0.9, 0.62, 0.84, 0.76, 0.48, 0.92, 0.58, 0.8];
+
+      for (let index = 0; index < particleCount; index++) {
+        const offset = index * 3;
+        const row = index % lineLengths.length;
+        const column = Math.floor(index / lineLengths.length);
+        const lineWidth = 5.6 * lineLengths[row];
+        const xRatio = random(index + seed * 17 + 2);
+        const yJitter = (random(index + seed * 29 + 4) - 0.5) * 0.055;
+
+        positions[offset] = -2.8 + xRatio * lineWidth;
+        positions[offset + 1] = 1.78 - row * 0.39 + yJitter;
+        positions[offset + 2] =
+          (random(index + seed * 41 + column) - 0.5) * 0.2;
+      }
+
+      return positions;
+    };
+
+    const createShapePositions = (
+      segments: Segment[],
+      seed: number
+    ): Float32Array => {
+      const positions = new Float32Array(particleCount * 3);
+      const segmentCount = Math.max(1, segments.length);
+      const pointsPerSegment = Math.ceil(particleCount / segmentCount);
+
+      for (let index = 0; index < particleCount; index++) {
+        const offset = index * 3;
+        const segmentIndex = index % segmentCount;
+        const pass = Math.floor(index / segmentCount);
+        const segment = segments[segmentIndex];
+        const progress = Math.min(
+          1,
+          (pass + random(index + seed * 13) * 0.28) /
+            Math.max(1, pointsPerSegment - 1)
+        );
+
+        const jitter = (random(index + seed * 23) - 0.5) * 0.025;
+
+        positions[offset] =
+          segment[0] + (segment[2] - segment[0]) * progress + jitter;
+        positions[offset + 1] =
+          segment[1] + (segment[3] - segment[1]) * progress + jitter;
+        positions[offset + 2] =
+          (random(index + seed * 37) - 0.5) * 0.22;
+      }
+
+      return positions;
+    };
+
+    // 01 — Front-End: a browser frame, navigation, hero content and UI cards.
+    const frontendSegments: Segment[] = [];
+    addRect(frontendSegments, 0, 0, 6.5, 3.75);
+    addLine(frontendSegments, -3.25, 1.37, 3.25, 1.37);
+    addCircle(frontendSegments, -2.88, 1.62, 0.075, 12);
+    addCircle(frontendSegments, -2.63, 1.62, 0.075, 12);
+    addCircle(frontendSegments, -2.38, 1.62, 0.075, 12);
+    addLine(frontendSegments, 1.55, 1.62, 2.85, 1.62);
+    addLine(frontendSegments, -2.45, 0.75, 0.45, 0.75);
+    addLine(frontendSegments, -2.45, 0.48, -0.15, 0.48);
+    addLine(frontendSegments, -2.45, 0.21, 0.85, 0.21);
+    addRect(frontendSegments, -1.82, -0.42, 1.28, 0.4);
+    addRect(frontendSegments, -0.08, -0.42, 1.28, 0.4);
+    addLine(frontendSegments, -2.45, -1.08, -1.25, -1.08);
+    addLine(frontendSegments, -0.65, -1.08, 0.55, -1.08);
+    addLine(frontendSegments, 1.2, -1.08, 2.45, -1.08);
+    addRect(frontendSegments, 2.35, 0.2, 1.15, 0.36);
+    addLine(frontendSegments, 1.83, -0.55, 2.82, -0.55);
+    addLine(frontendSegments, 1.83, -0.78, 2.62, -0.78);
+    addLine(frontendSegments, -2.45, -1.45, 2.45, -1.45);
+
+    // 02 — Back-End: API hub linked to service and database nodes.
+    const backendSegments: Segment[] = [];
+    addRect(backendSegments, 0, 0, 1.65, 1.62);
+    addLine(backendSegments, -0.62, 0.38, 0.62, 0.38);
+    addLine(backendSegments, -0.62, 0.08, 0.62, 0.08);
+    addLine(backendSegments, -0.62, -0.22, 0.38, -0.22);
+
+    const backendNodes = [
+      [-2.35, 1.45],
+      [0, 1.75],
+      [2.35, 1.45],
+      [-2.55, -0.2],
+      [2.55, -0.2],
+      [-1.75, -1.55],
+      [0, -1.72],
+      [1.75, -1.55]
+    ];
+
+    backendNodes.forEach((node, index) => {
+      const nodeX = node[0];
+      const nodeY = node[1];
+      addCircle(backendSegments, nodeX, nodeY, index % 2 === 0 ? 0.28 : 0.22, 16);
+
+      const edgeX = Math.sign(nodeX) * 0.82;
+      const edgeY = Math.sign(nodeY) * 0.72;
+      addLine(backendSegments, edgeX, edgeY, nodeX, nodeY);
+      addLine(
+        backendSegments,
+        nodeX + Math.sign(-nodeX) * 0.34,
+        nodeY,
+        nodeX + Math.sign(-nodeX) * 0.54,
+        nodeY
+      );
+    });
+
+    addLine(backendSegments, -1.55, 1.45, -1.55, 0.92);
+    addLine(backendSegments, 1.55, 1.45, 1.55, 0.92);
+    addLine(backendSegments, -1.75, -1.55, -1.75, -1.02);
+    addLine(backendSegments, 1.75, -1.55, 1.75, -1.02);
+
+    // 03 — Projects: three floating project cards with preview regions.
+    const projectSegments: Segment[] = [];
+    const projectCenters = [-2.12, 0, 2.12];
+
+    projectCenters.forEach((center, index) => {
+      addRect(projectSegments, center, 0, 1.78, 2.9);
+      addRect(projectSegments, center, 0.58, 1.42, 1.18);
+      addLine(projectSegments, center - 0.6, -0.38, center + 0.58, -0.38);
+      addLine(projectSegments, center - 0.6, -0.62, center + 0.26, -0.62);
+      addLine(projectSegments, center - 0.6, -0.95, center + 0.6, -0.95);
+      addCircle(projectSegments, center - 0.62, 1.2, 0.045, 8);
+      addCircle(projectSegments, center - 0.43, 1.2, 0.045, 8);
+
+      if (index === 0) {
+        addLine(projectSegments, center - 0.42, 0.62, center + 0.55, 0.62);
+        addLine(projectSegments, center - 0.42, 0.32, center + 0.28, 0.32);
+      } else if (index === 1) {
+        addLine(projectSegments, center - 0.48, 0.68, center + 0.48, 0.68);
+        addLine(projectSegments, center - 0.48, 0.38, center + 0.48, 0.38);
+      } else {
+        addLine(projectSegments, center - 0.52, 0.56, center + 0.52, 0.56);
+        addLine(projectSegments, center - 0.52, 0.22, center + 0.12, 0.22);
+      }
+    });
+
+    const scenes = [
+      { sectionIndex: 1, baseZ: -12, phase: 0.4, target: createShapePositions(frontendSegments, 7) },
+      { sectionIndex: 2, baseZ: -20, phase: 1.8, target: createShapePositions(backendSegments, 13) },
+      { sectionIndex: 3, baseZ: -28, phase: 3.1, target: createShapePositions(projectSegments, 19) }
+    ];
+
+    scenes.forEach((sceneConfig, sceneIndex) => {
+      const fromPositions = createCodePositions(sceneIndex + 5);
+      const currentPositions = fromPositions.slice();
+
+      const geometry = new THREE.BufferGeometry();
+      const positionAttribute = new THREE.Float32BufferAttribute(
+        currentPositions,
+        3
+      );
+      positionAttribute.setUsage(THREE.DynamicDrawUsage);
+      geometry.setAttribute('position', positionAttribute);
+
+      const material = new THREE.PointsMaterial({
+        color: sceneIndex === 1 ? 0x7dffc0 : 0x68ffad,
+        size: 0.052,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        depthTest: true,
+        sizeAttenuation: true,
+        toneMapped: false
+      });
+
+      const points = new THREE.Points(geometry, material);
+      points.position.set(0, 0, sceneConfig.baseZ);
+      points.renderOrder = 2;
+      points.frustumCulled = false;
+      this.scene!.add(points);
+
+      this.codeMorphScenes.push({
+        points,
+        positionAttribute,
+        material,
+        fromPositions,
+        toPositions: sceneConfig.target,
+        sectionIndex: sceneConfig.sectionIndex,
+        baseZ: sceneConfig.baseZ,
+        phase: sceneConfig.phase
+      });
+
+      this.disposables.push(geometry, material);
+    });
+
+  }
+
+  private animateCodeTransformations(): void {
+
+    if (!this.codeMorphScenes.length) return;
+
+    const clamp = (value: number): number =>
+      Math.max(0, Math.min(1, value));
+
+    const smoothStep = (value: number): number =>
+      value * value * (3 - 2 * value);
+
+    // The camera timeline has six equal travel segments: hero -> contact.
+    const journeyPosition = this.scrollProgress * 6;
+
+    for (const morphScene of this.codeMorphScenes) {
+
+      const morphProgress = smoothStep(clamp(
+        (journeyPosition - (morphScene.sectionIndex - 0.76)) / 0.92
+      ));
+
+      const distance = Math.abs(
+        journeyPosition - morphScene.sectionIndex
+      );
+
+      const visibility = clamp(1 - distance / 1.45);
+      const pulse = 0.91 +
+        Math.sin(this.backgroundTime * 1.25 + morphScene.phase) * 0.09;
+
+      morphScene.material.opacity = visibility * 0.76 * pulse;
+      morphScene.points.visible = visibility > 0.012;
+
+      morphScene.points.position.y =
+        Math.sin(this.backgroundTime * 0.38 + morphScene.phase) * 0.045;
+
+      morphScene.points.position.x =
+        Math.sin(this.backgroundTime * 0.29 + morphScene.phase) * 0.035;
+
+      morphScene.points.rotation.y =
+        Math.sin(this.backgroundTime * 0.32 + morphScene.phase) * 0.045 +
+        (journeyPosition - morphScene.sectionIndex) * 0.008;
+
+      morphScene.points.rotation.x =
+        Math.cos(this.backgroundTime * 0.24 + morphScene.phase) * 0.018;
+
+      const positions = morphScene.positionAttribute.array as Float32Array;
+      const swirl = Math.sin(morphProgress * Math.PI) * 0.085;
+
+      for (let index = 0; index < positions.length; index += 3) {
+        const particleIndex = index / 3;
+        const particlePhase =
+          particleIndex * 0.137 + morphScene.phase;
+
+        const drift =
+          Math.sin(this.backgroundTime * 1.35 + particlePhase) *
+          0.018 *
+          visibility;
+
+        positions[index] =
+          morphScene.fromPositions[index] * (1 - morphProgress) +
+          morphScene.toPositions[index] * morphProgress +
+          Math.cos(particlePhase) * swirl;
+
+        positions[index + 1] =
+          morphScene.fromPositions[index + 1] * (1 - morphProgress) +
+          morphScene.toPositions[index + 1] * morphProgress +
+          Math.sin(particlePhase) * swirl +
+          drift;
+
+        positions[index + 2] =
+          morphScene.fromPositions[index + 2] * (1 - morphProgress) +
+          morphScene.toPositions[index + 2] * morphProgress +
+          Math.cos(this.backgroundTime + particlePhase) * 0.022 * visibility;
+      }
+
+      morphScene.positionAttribute.needsUpdate = true;
+    }
+  }
+
+  // ==========================================
 
   private drawTypingCode(
     stream: CodeTypingStream,
@@ -1499,6 +1854,9 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     this.backgroundTime += deltaTime;
 
+    // Morph code particles into each section's 3D visual as the camera travels.
+    this.animateCodeTransformations();
+
     // Keep source snippets anchored at both sides; reveal them character by character.
     for (const stream of this.codeStreams) {
 
@@ -2157,6 +2515,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     this.portraitAnimating = false;
 
     this.codeStreams = [];
+    this.codeMorphScenes = [];
     this.conveyorBoxes = [];
     this.robotArms = [];
 
