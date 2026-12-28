@@ -76,8 +76,19 @@
   pointer-events: none;
 }
 
+/* Let pointer events pass through the transparent hero layout box to the portrait. */
+.hero-shell {
+  pointer-events: none;
+}
+
+.hero-copy {
+  pointer-events: auto;
+}
+
 .hero-visual .portrait-card {
   position: relative;
+  z-index: 5;
+  touch-action: manipulation;
 
   width: min(410px, 68%);
   height: min(520px, 72vh);
@@ -111,7 +122,7 @@
 }
 
 .hero-visual .portrait-card.code-portrait-ready img {
-  filter: brightness(0.16) saturate(0.38) contrast(1.22);
+  filter: brightness(0.22) saturate(0.5) contrast(1.18);
   transform: scale(1.025);
 }
 
