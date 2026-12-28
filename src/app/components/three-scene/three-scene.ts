@@ -12,6 +12,23 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import type * as THREE_TYPES from 'three';
 
+type CodeTypingStream = {
+  sprite: THREE_TYPES.Sprite;
+  texture: THREE_TYPES.CanvasTexture;
+  canvas: HTMLCanvasElement;
+  context: CanvasRenderingContext2D;
+  lines: string[];
+  side: number;
+  baseX: number;
+  baseY: number;
+  phase: number;
+  baseOpacity: number;
+  typingSpeed: number;
+  elapsed: number;
+  totalCharacters: number;
+  lastVisibleCharacters: number;
+};
+
 @Component({
   selector: 'app-three-scene',
   standalone: false,
@@ -75,14 +92,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
   // ENVIRONMENTS
   // ==========================================
 
-  private codeStreams: Array<{
-    sprite: THREE_TYPES.Sprite;
-    direction: number;
-    speed: number;
-    baseY: number;
-    phase: number;
-    baseOpacity: number;
-  }> = [];
+  private codeStreams: CodeTypingStream[] = [];
 
   private conveyorBoxes: THREE_TYPES.Mesh[] = [];
   private robotArms: THREE_TYPES.Group[] = [];
@@ -517,146 +527,270 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     if (!this.scene) return;
 
-    const snippets = [
+    // Each pair is anchored to a different side of the camera path.
+    // The code is typed in place instead of travelling across the screen.
+    const snippets: string[][] = [
       [
-        'const experience = new Experience();',
-        'await renderer.initialize();',
-        'camera.position.set(0, 2, 8);'
+        'const scene = new THREE.Scene();',
+        'const camera = new PerspectiveCamera(42);',
+        'renderer.setPixelRatio(devicePixelRatio);',
+        'scene.add(createExperience());',
+        'await renderer.compileAsync(scene, camera);',
+        'requestAnimationFrame(render);'
       ],
       [
         'interface DeveloperProfile {',
         '  name: string;',
-        '  skills: Technology[];'
+        '  role: "Full-Stack Developer";',
+        '  skills: Technology[];',
+        '  projects: Project[];',
+        '}'
       ],
       [
         'async function loadProjects() {',
-        '  return await api.get("/projects");',
+        '  const response = await fetch("/api");',
+        '  if (!response.ok) throw new Error();',
+        '  return response.json();',
         '}'
       ],
       [
         'class PortfolioEngine extends Scene {',
-        '  render(frame: number): void;',
+        '  private camera: PerspectiveCamera;',
+        '  initialize(renderer: WebGLRenderer) {',
+        '    renderer.setAnimationLoop(this.render);',
+        '  }',
         '}'
       ],
       [
-        'const response = await fetch("/api/profile");',
-        'if (response.ok) await response.json();',
-        'return { status: "ready" };'
+        'const experience = {',
+        '  design: "precise",',
+        '  technology: "modern",',
+        '  performance: "optimized",',
+        '  status: "building";',
+        '};'
       ],
       [
-        'function buildExperience(data: Data) {',
-        '  return createInterface(data);',
+        'function connectSystems(data: Data) {',
+        '  const result = validate(data);',
+        '  return transform(result);',
+        '}'
+      ],
+      [
+        'export class ProjectsService {',
+        '  constructor(private http: HttpClient) {}',
+        '  getAll() {',
+        '    return this.http.get<Project[]>("/api/projects");',
+        '  }',
+        '}'
+      ],
+      [
+        'const animation = gsap.timeline({',
+        '  scrollTrigger: {',
+        '    trigger: ".scene-stage",',
+        '    scrub: 1,',
+        '    invalidateOnRefresh: true',
+        '  }',
+        '});'
+      ],
+      [
+        'type AppState = {',
+        '  ready: boolean;',
+        '  activeSection: number;',
+        '  reducedMotion: boolean;',
+        '};',
+        'const state: AppState = createState();'
+      ],
+      [
+        'async function initializeApp() {',
+        '  await loadConfiguration();',
+        '  await connectServices();',
+        '  await renderInterface();',
+        '  return { ready: true };',
+        '}'
+      ],
+      [
+        'const pipeline = [',
+        '  analyzeIdea,',
+        '  designInterface,',
+        '  buildFeatures,',
+        '  testApplication,',
+        '  deployProject',
+        '];'
+      ],
+      [
+        'function renderFrame(time: number) {',
+        '  updateCamera(time);',
+        '  updateParticles(time);',
+        '  renderer.render(scene, camera);',
         '}'
       ]
     ];
 
-    const textures = snippets.map((lines) => {
+    const depthBands = [
+      -3.2,
+      -16.8,
+      -30.4,
+      -44,
+      -57.6,
+      -71.2
+    ];
 
-      const canvas = document.createElement('canvas');
-      canvas.width = 1120;
-      canvas.height = 210;
-
-      const context = canvas.getContext('2d');
-      if (!context) {
-        throw new Error('Unable to create background code texture.');
-      }
-
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.textBaseline = 'middle';
-
-      context.fillStyle = 'rgba(100, 255, 174, 0.34)';
-      context.fillRect(22, 22, 3, 164);
-
-      lines.forEach((line, lineIndex) => {
-
-        const y = 48 + lineIndex * 58;
-
-        context.fillStyle = 'rgba(116, 255, 185, 0.42)';
-        context.font = '17px Consolas, monospace';
-        context.fillText('0' + (lineIndex + 1), 42, y);
-
-        context.fillStyle = lineIndex === 0
-          ? 'rgba(174, 255, 206, 0.95)'
-          : 'rgba(101, 226, 157, 0.82)';
-
-        context.font = (lineIndex === 0 ? '24px' : '21px') + ' Consolas, monospace';
-        context.fillText(line, 92, y);
-
-      });
-
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.needsUpdate = true;
-      return texture;
-
-    });
-
-    this.disposables.push(...textures);
+    const yLanes = [
+      1.28,
+      -1.22,
+      0.26,
+      1.12,
+      -1.08,
+      0.12
+    ];
 
     const random = (value: number): number => {
       const number = Math.sin(value * 127.1) * 43758.5453;
       return number - Math.floor(number);
     };
 
-    const depthBands = [
-      -3, -10, -17, -24, -31, -38,
-      -45, -52, -59, -66, -73, -80, -87
-    ];
+    for (let index = 0; index < snippets.length; index++) {
 
-    for (let i = 0; i < 30; i++) {
+      const pairIndex = Math.floor(index / 2);
+      const side = index % 2 === 0 ? -1 : 1;
+      const lines = snippets[index];
 
-      const direction = i % 2 === 0 ? 1 : -1;
-      const band = i % depthBands.length;
-      const lane = Math.floor(i / depthBands.length);
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 360;
 
-      const yBase = (lane % 3 - 1) * 1.45 +
-        (random(i + 41) - 0.5) * 0.8;
+      const context = canvas.getContext('2d');
+      if (!context) continue;
 
-      const z = depthBands[band] + (random(i + 17) - 0.5) * 2.2;
-      const texture = textures[i % textures.length];
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.minFilter = THREE.LinearFilter;
+      texture.magFilter = THREE.LinearFilter;
 
       const material = new THREE.SpriteMaterial({
-
         map: texture,
         transparent: true,
-        opacity: 0.12 + random(i + 71) * 0.09,
+        opacity: 0.84,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         depthTest: true,
         toneMapped: false
-
       });
 
       const sprite = new THREE.Sprite(material);
-      const width = 5.4 + random(i + 11) * 2.9;
-      sprite.scale.set(width, width * 0.1875, 1);
+      const baseX = side * 2.55;
 
       sprite.position.set(
-        direction > 0
-          ? -9.4 + random(i + 101) * 3.2
-          : 9.4 - random(i + 101) * 3.2,
-        yBase,
-        z
+        baseX + side * 0.48,
+        yLanes[pairIndex],
+        depthBands[pairIndex]
       );
 
+      sprite.scale.set(4.6, 1.725, 1);
       sprite.renderOrder = -2;
+
       this.scene.add(sprite);
 
-      this.codeStreams.push({
+      const totalCharacters = lines.reduce(
+        (total, line) => total + line.length,
+        0
+      );
 
+      const stream: CodeTypingStream = {
         sprite,
-        direction,
-        speed: 0.48 + random(i + 211) * 0.72,
-        baseY: yBase,
-        phase: random(i + 301) * Math.PI * 2,
-        baseOpacity: material.opacity
+        texture,
+        canvas,
+        context,
+        lines,
+        side,
+        baseX,
+        baseY: yLanes[pairIndex],
+        phase: random(index + 31) * Math.PI * 2,
+        baseOpacity: 0.78 + random(index + 71) * 0.12,
+        typingSpeed: 34 + random(index + 111) * 8,
+        elapsed: 1.2 + (index % 3) * 0.62,
+        totalCharacters,
+        lastVisibleCharacters: -1
+      };
 
-      });
+      this.codeStreams.push(stream);
+      this.disposables.push(texture, material);
 
-      this.disposables.push(material);
+      const initialCharacters = Math.min(
+        totalCharacters,
+        Math.floor(stream.elapsed * stream.typingSpeed)
+      );
 
+      this.drawTypingCode(stream, initialCharacters);
+      stream.lastVisibleCharacters = initialCharacters;
     }
 
+  }
+
+  private drawTypingCode(
+    stream: CodeTypingStream,
+    visibleCharacters: number
+  ): void {
+
+    const context = stream.context;
+    const canvas = stream.canvas;
+
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.textAlign = 'left';
+    context.textBaseline = 'middle';
+
+    // A small live-source label, without a solid panel behind the code.
+    context.shadowColor = 'rgba(54, 255, 145, 0.58)';
+    context.shadowBlur = 7;
+    context.fillStyle = 'rgba(117, 255, 177, 0.88)';
+    context.font = '15px Consolas, monospace';
+    context.fillText('LIVE SOURCE  /  TYPESCRIPT', 34, 30);
+
+    context.fillStyle = 'rgba(76, 255, 151, 0.48)';
+    context.fillRect(24, 58, 2, 270);
+
+    let remaining = visibleCharacters;
+
+    stream.lines.forEach((line, index) => {
+
+      const y = 82 + index * 43;
+      const typedLength = Math.min(
+        line.length,
+        Math.max(0, remaining)
+      );
+
+      context.shadowBlur = 5;
+      context.fillStyle = 'rgba(83, 216, 139, 0.54)';
+      context.font = '16px Consolas, monospace';
+      context.fillText(String(index + 1).padStart(2, '0'), 38, y);
+
+      if (typedLength > 0) {
+
+        context.fillStyle = index === 0
+          ? 'rgba(181, 255, 207, 0.98)'
+          : 'rgba(105, 255, 164, 0.94)';
+
+        context.font = '21px Consolas, monospace';
+        const typedText = line.slice(0, typedLength);
+        context.fillText(typedText, 82, y);
+
+        const isTypingThisLine =
+          typedLength < line.length &&
+          remaining <= line.length;
+
+        if (isTypingThisLine) {
+          const cursorX = 82 + context.measureText(typedText).width;
+          context.globalAlpha = 0.72 + Math.sin(stream.elapsed * 8) * 0.28;
+          context.fillRect(cursorX + 3, y - 12, 2, 24);
+          context.globalAlpha = 1;
+        }
+      }
+
+      remaining -= line.length;
+    });
+
+    context.shadowBlur = 0;
+    stream.texture.needsUpdate = true;
   }
 
   // ==========================================
@@ -1349,25 +1483,39 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
     this.backgroundTime += deltaTime;
 
-    // Code fragments travel in opposite directions and at different depths.
+    // Keep source snippets anchored at both sides; reveal them character by character.
     for (const stream of this.codeStreams) {
 
-      stream.sprite.position.x +=
-        stream.direction * stream.speed * deltaTime;
+      stream.elapsed += deltaTime;
 
-      if (stream.direction > 0 && stream.sprite.position.x > 11.2) {
-        stream.sprite.position.x = -11.2;
-      } else if (stream.direction < 0 && stream.sprite.position.x < -11.2) {
-        stream.sprite.position.x = 11.2;
-      }
+      const typingDuration =
+        stream.totalCharacters / stream.typingSpeed;
+
+      const cycleDuration = typingDuration + 4.2;
+      const cycleTime = stream.elapsed % cycleDuration;
+      const entryProgress = Math.min(1, cycleTime / 0.95);
+
+      stream.sprite.position.x =
+        stream.baseX +
+        stream.side * (1 - entryProgress) * 0.48;
 
       stream.sprite.position.y =
         stream.baseY +
-        Math.sin(this.backgroundTime * 0.58 + stream.phase) * 0.12;
+        Math.sin(this.backgroundTime * 0.48 + stream.phase) * 0.045;
+
+      const visibleCharacters = Math.min(
+        stream.totalCharacters,
+        Math.floor(cycleTime * stream.typingSpeed)
+      );
+
+      if (visibleCharacters !== stream.lastVisibleCharacters) {
+        this.drawTypingCode(stream, visibleCharacters);
+        stream.lastVisibleCharacters = visibleCharacters;
+      }
 
       stream.sprite.material.opacity =
         stream.baseOpacity *
-        (0.84 + Math.sin(this.backgroundTime * 0.7 + stream.phase) * 0.16);
+        (0.94 + Math.sin(this.backgroundTime * 0.55 + stream.phase) * 0.06);
     }
 
     // Conveyor boxes.
