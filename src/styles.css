@@ -494,3 +494,21 @@ samp,
   font-family: var(--font-code);
   letter-spacing: 0;
 }
+
+
+/* Keep developer code blocks LTR and monospace even in Arabic mode. */
+app-root[lang="ar"] :is(
+  .loader-code-line,
+  .terminal-body,
+  .editor-code,
+  .workflow-command,
+  .terminal-tabs,
+  .terminal-chrome
+),
+app-root[lang="ar"] :is(.terminal-body, .editor-code, .workflow-command) * {
+  font-family: var(--font-code);
+  direction: ltr;
+  text-align: left;
+  letter-spacing: 0;
+  unicode-bidi: isolate;
+}
