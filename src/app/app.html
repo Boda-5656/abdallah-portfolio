@@ -15,6 +15,7 @@
 
 @if (introVisible) {
   <section
+    dir="ltr"
     class="intro-gateway"
     [class.is-leaving]="introLeaving"
     (animationend)="handleGatewayAnimationEnd($event)"
@@ -69,8 +70,8 @@
 
         <div class="intro-console-title">
           <span class="intro-overline">AUTHENTICATION SEQUENCE</span>
-          <h2>{{ language.isArabic ? 'أهلاً بك في عالمي الرقمي' : 'Welcome to my digital world.' }}</h2>
-          <p>
+          <h2 dir="auto">{{ language.isArabic ? 'أهلاً بك في عالمي الرقمي' : 'Welcome to my digital world.' }}</h2>
+          <p dir="auto">
             {{ language.isArabic
               ? 'جلسة واحدة لاستكشاف الكود، المشاريع، والتجارب التفاعلية.'
               : 'One session to explore the code, projects and interactive experiences.' }}
@@ -114,7 +115,7 @@
 
           <span class="intro-enter-icon"><i class="bi bi-fingerprint"></i></span>
 
-          <span class="intro-enter-copy">
+          <span class="intro-enter-copy" dir="auto">
             <small>{{ language.isArabic ? 'ابدأ التجربة' : 'START SESSION' }}</small>
             <strong>{{ language.isArabic ? 'ادخل إلى الموقع' : 'INITIALIZE EXPERIENCE' }}</strong>
           </span>
@@ -122,7 +123,7 @@
           <i class="bi bi-arrow-up-right intro-enter-arrow"></i>
         </button>
 
-        <span class="intro-console-hint">
+        <span class="intro-console-hint" dir="auto">
           {{ language.isArabic ? 'لا تحتاج إلى كلمة مرور — دي بوابة دخول للتجربة فقط.' : 'NO PASSWORD REQUIRED — THIS IS AN INTERACTIVE PORTFOLIO GATE.' }}
         </span>
       </div>
