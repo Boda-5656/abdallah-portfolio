@@ -10,6 +10,12 @@ import { LanguageService } from '../../language.service';
 })
 export class Home {
 
+  frontendFocus: 'code' | 'preview' = 'preview';
+
+  setFrontendFocus(view: 'code' | 'preview'): void {
+    this.frontendFocus = view;
+  }
+
   constructor(
     public language: LanguageService
   ) {}
