@@ -670,7 +670,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       const material = new THREE.SpriteMaterial({
         map: texture,
         transparent: true,
-        opacity: 0.84,
+        opacity: 0.98,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         depthTest: true,
@@ -686,7 +686,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
         depthBands[pairIndex]
       );
 
-      sprite.scale.set(4.6, 1.725, 1);
+      sprite.scale.set(5.0, 1.875, 1);
       sprite.renderOrder = -2;
 
       this.scene.add(sprite);
@@ -706,7 +706,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
         baseX,
         baseY: yLanes[pairIndex],
         phase: random(index + 31) * Math.PI * 2,
-        baseOpacity: 0.78 + random(index + 71) * 0.12,
+        baseOpacity: 0.94 + random(index + 71) * 0.06,
         typingSpeed: 34 + random(index + 111) * 8,
         elapsed: 1.2 + (index % 3) * 0.62,
         totalCharacters,
@@ -744,9 +744,9 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     context.textBaseline = 'middle';
 
     // Matching alignment makes the left and right code blocks type toward the center.
-    context.shadowColor = 'rgba(54, 255, 145, 0.58)';
-    context.shadowBlur = 7;
-    context.fillStyle = 'rgba(117, 255, 177, 0.88)';
+    context.shadowColor = 'rgba(72, 255, 150, 0.84)';
+    context.shadowBlur = 10;
+    context.fillStyle = 'rgba(143, 255, 190, 0.98)';
     context.font = '15px Consolas, monospace';
     context.fillText(
       'LIVE SOURCE  /  TYPESCRIPT',
@@ -754,7 +754,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       30
     );
 
-    context.fillStyle = 'rgba(76, 255, 151, 0.48)';
+    context.fillStyle = 'rgba(93, 255, 158, 0.72)';
     context.fillRect(railX, 58, 2, 270);
 
     let remaining = visibleCharacters;
@@ -768,7 +768,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       );
 
       context.shadowBlur = 5;
-      context.fillStyle = 'rgba(83, 216, 139, 0.54)';
+      context.fillStyle = 'rgba(112, 255, 163, 0.78)';
       context.font = '16px Consolas, monospace';
       context.fillText(
         String(index + 1).padStart(2, '0'),
@@ -779,10 +779,10 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       if (typedLength > 0) {
 
         context.fillStyle = index === 0
-          ? 'rgba(181, 255, 207, 0.98)'
-          : 'rgba(105, 255, 164, 0.94)';
+          ? 'rgba(202, 255, 218, 1)'
+          : 'rgba(132, 255, 180, 0.99)';
 
-        context.font = '21px Consolas, monospace';
+        context.font = '22px Consolas, monospace';
         const typedText = line.slice(0, typedLength);
         context.fillText(typedText, textX, y);
 
@@ -1531,7 +1531,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
       stream.sprite.material.opacity =
         stream.baseOpacity *
-        (0.94 + Math.sin(this.backgroundTime * 0.55 + stream.phase) * 0.06);
+        (0.97 + Math.sin(this.backgroundTime * 0.55 + stream.phase) * 0.03);
     }
 
     // Conveyor boxes.
