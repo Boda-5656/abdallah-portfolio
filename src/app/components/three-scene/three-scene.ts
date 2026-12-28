@@ -340,6 +340,51 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
         ];
 
+        const sectionIds = [
+          'hero',
+          'frontend',
+          'backend',
+          'projects',
+          'workflow',
+          'architecture',
+          'contact'
+        ];
+
+        const totalScroll = Math.max(
+          1,
+          ScrollTrigger.maxScroll(window)
+        );
+
+        const stagePositions = stages.map((_, index) => {
+          if (index === 0) return 0;
+
+          const section = document.getElementById(sectionIds[index]);
+          const absoluteTop = section
+            ? section.getBoundingClientRect().top + window.scrollY
+            : totalScroll * index / (stages.length - 1);
+
+          const desiredPosition = (absoluteTop / totalScroll) * 6;
+          const latestAllowed = 6 - (stages.length - 1 - index) * 0.02;
+
+          return Math.min(
+            latestAllowed,
+            Math.max(0, desiredPosition)
+          );
+        });
+
+        // Keep stage anchors ordered even on unusually short layouts.
+        for (let index = 1; index < stagePositions.length; index++) {
+          stagePositions[index] = Math.max(
+            stagePositions[index],
+            stagePositions[index - 1] + 0.02
+          );
+        }
+
+        // Morph scenes use the same measured scroll anchors as the camera.
+        this.codeMorphScenes.forEach((morphScene, index) => {
+          morphScene.sectionIndex = stagePositions[index + 1];
+        });
+
         const timeline = gsap.timeline({
 
           scrollTrigger: {
@@ -363,13 +408,17 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
 
         for (let i = 1; i < stages.length; i++) {
 
-          const position = i - 1;
+          const position = stagePositions[i - 1];
+          const duration = Math.max(
+            0.02,
+            stagePositions[i] - stagePositions[i - 1]
+          );
 
           timeline.to(
             this.camera!.position,
             {
               ...stages[i].camera,
-              duration: 1,
+              duration,
               ease: 'none'
             },
             position
@@ -379,12 +428,40 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
             this.cameraTarget!,
             {
               ...stages[i].target,
-              duration: 1,
+              duration,
               ease: 'none'
             },
             position
           );
 
+        }
+
+        // Hold the final camera position through any remaining document scroll.
+        const finalHoldDuration = Math.max(
+          0,
+          6 - stagePositions[stagePositions.length - 1]
+        );
+
+        if (finalHoldDuration > 0) {
+          timeline.to(
+            this.camera!.position,
+            {
+              ...stages[stages.length - 1].camera,
+              duration: finalHoldDuration,
+              ease: 'none'
+            },
+            stagePositions[stagePositions.length - 1]
+          );
+
+          timeline.to(
+            this.cameraTarget!,
+            {
+              ...stages[stages.length - 1].target,
+              duration: finalHoldDuration,
+              ease: 'none'
+            },
+            stagePositions[stagePositions.length - 1]
+          );
         }
 
 
@@ -1013,7 +1090,7 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     const smoothStep = (value: number): number =>
       value * value * (3 - 2 * value);
 
-    // The camera timeline has six equal travel segments: hero -> contact.
+    // The camera journey uses measured section anchors along a six-unit timeline.
     const journeyPosition = this.scrollProgress * 6;
 
     for (const morphScene of this.codeMorphScenes) {
