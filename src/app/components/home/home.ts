@@ -9,6 +9,15 @@ import { LanguageService } from '../../language.service';
 })
 export class Home {
   frontendFocus: 'code' | 'preview' = 'preview';
+  activeArchitectureLayer = 0;
+  readonly architectureLayers = [
+    { title: 'FRONT-END', titleAr: 'الواجهة الأمامية', detail: 'Renders the interface, handles user input and communicates with the API.', detailAr: 'تعرض الواجهة وتتلقى تفاعل المستخدم وتتواصل مع واجهة API.' },
+    { title: 'REST API', titleAr: 'واجهة REST API', detail: 'Defines the HTTP endpoints and the contract between client and server.', detailAr: 'تحدد مسارات HTTP وطريقة تبادل البيانات بين العميل والخادم.' },
+    { title: 'BACK-END', titleAr: 'الواجهة الخلفية', detail: 'Validates requests, applies business rules and coordinates application services.', detailAr: 'تتحقق من الطلبات وتطبق قواعد العمل وتنسق خدمات التطبيق.' },
+    { title: 'DATABASE', titleAr: 'قاعدة البيانات', detail: 'Stores and retrieves structured application data when requested by the server.', detailAr: 'تخزن بيانات التطبيق المنظمة وتسترجعها عند طلب الخادم.' }
+  ];
+  selectArchitectureLayer(index: number): void { if (index >= 0 && index < this.architectureLayers.length) this.activeArchitectureLayer = index; }
+  get activeArchitecture() { return this.architectureLayers[this.activeArchitectureLayer]; }
 
   readonly certificates = [
     {
