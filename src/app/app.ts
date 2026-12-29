@@ -56,10 +56,11 @@ export class App implements OnDestroy {
           this.clearProgressInterval();
           this.introLeaving.set(true);
 
-          // Fallback exit does not depend on animationend being dispatched.
+          // Fade the identity first, then let the two doors open fully.
+          // Door animation: 460ms lead-in + 920ms movement.
           this.exitTimeout = setTimeout(() => {
             this.finishIntro();
-          }, 680);
+          }, 1440);
         }
       }, 32);
     }
