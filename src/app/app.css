@@ -632,23 +632,26 @@
   box-shadow: 0 0 8px #65ffad, 0 0 19px rgba(101,255,173,.8);
 }
 
+.loader-orbit-dot-one,
+.loader-orbit-dot-two,
+.loader-orbit-dot-three {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+}
+
 .loader-orbit-dot-one {
-  top: 9%;
-  left: 26%;
   animation: loader-dot-orbit-one 7s linear infinite;
 }
 
 .loader-orbit-dot-two {
-  right: 8%;
-  top: 54%;
   width: 5px;
   height: 5px;
   animation: loader-dot-orbit-two 9s linear infinite;
 }
 
 .loader-orbit-dot-three {
-  bottom: 12%;
-  left: 36%;
   width: 4px;
   height: 4px;
   animation: loader-dot-orbit-three 8s linear infinite;
@@ -739,15 +742,18 @@
 }
 
 @keyframes loader-dot-orbit-one {
-  to { transform: rotate(360deg) translateX(108px) rotate(-360deg); }
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(108px); }
+  to { transform: translate(-50%, -50%) rotate(360deg) translateX(108px); }
 }
 
 @keyframes loader-dot-orbit-two {
-  to { transform: rotate(-360deg) translateX(116px) rotate(360deg); }
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(116px); }
+  to { transform: translate(-50%, -50%) rotate(-360deg) translateX(116px); }
 }
 
 @keyframes loader-dot-orbit-three {
-  to { transform: rotate(360deg) translateX(92px) rotate(-360deg); }
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(92px); }
+  to { transform: translate(-50%, -50%) rotate(360deg) translateX(92px); }
 }
 
 @media (max-width: 760px) {
