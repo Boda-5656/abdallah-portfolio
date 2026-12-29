@@ -16,7 +16,7 @@ export class Home {
       title: 'C#',
       category: 'PROGRAMMING LANGUAGE',
       categoryAr: 'لغة برمجة',
-      icon: 'bi-code-slash',
+      icon: 'bi bi-code-slash',
       src: 'assets/certificate-BT-DA-CS-AS-AN-4-045.png',
       alt: 'C Sharp course completion certificate',
       altAr: 'شهادة إتمام دورة C Sharp'
@@ -26,7 +26,7 @@ export class Home {
       title: 'ASP.NET Core API',
       category: 'BACK-END / API DEVELOPMENT',
       categoryAr: 'تطوير الأنظمة الخلفية وواجهات API',
-      icon: 'bi-diagram-3',
+      icon: 'bi bi-diagram-3',
       src: 'assets/certificate-BT-DA-CS-AS-AN-4-045%20(1).png',
       alt: 'ASP.NET Core API course completion certificate',
       altAr: 'شهادة إتمام دورة ASP.NET Core API'
@@ -36,7 +36,7 @@ export class Home {
       title: 'Angular',
       category: 'FRONT-END FRAMEWORK',
       categoryAr: 'إطار عمل للواجهات الأمامية',
-      icon: 'bi-window',
+      icon: 'bi bi-window',
       src: 'assets/certificate-BT-DA-CS-AS-AN-4-045%20(2).png',
       alt: 'Angular project completion certificate',
       altAr: 'شهادة إتمام مشروع Angular'
@@ -46,7 +46,7 @@ export class Home {
       title: 'Database',
       category: 'DATA MANAGEMENT',
       categoryAr: 'إدارة البيانات',
-      icon: 'bi-database',
+      icon: 'bi bi-database',
       src: 'assets/certificate-BT-DA-CS-AS-AN-4-045%20(3).png',
       alt: 'Database course completion certificate',
       altAr: 'شهادة إتمام دورة قواعد البيانات'
