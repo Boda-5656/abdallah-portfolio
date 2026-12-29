@@ -878,12 +878,11 @@
               <span class="credential-live-state"><i></i> {{ language.isArabic ? 'الأصل متاح' : 'ORIGINAL AVAILABLE' }}</span>
             </div>
 
-            <a
+            <button
+              type="button"
               class="credential-image-link"
-              [href]="activeCertificate.src"
-              target="_blank"
-              rel="noopener noreferrer"
-              [attr.aria-label]="language.isArabic ? 'فتح الشهادة بحجمها الأصلي: ' + activeCertificate.title : 'Open original certificate: ' + activeCertificate.title">
+              (click)="openCertificateLightbox()"
+              [attr.aria-label]="language.isArabic ? 'تكبير الشهادة: ' + activeCertificate.title : 'Enlarge certificate: ' + activeCertificate.title">
               <span class="credential-image-glow" aria-hidden="true"></span>
               <img
                 class="credential-document"
@@ -893,22 +892,21 @@
                 decoding="async">
               <span class="credential-open-hint">
                 <i class="bi bi-arrows-fullscreen"></i>
-                {{ language.isArabic ? 'اضغط لعرض الحجم الكامل' : 'CLICK TO VIEW FULL SIZE' }}
+                {{ language.isArabic ? 'اضغط للعرض المكبّر' : 'OPEN FULLSCREEN PREVIEW' }}
               </span>
-            </a>
+            </button>
 
             <div class="credential-preview-caption">
               <div>
                 <span>{{ language.isArabic ? 'الشهادة المختارة' : 'SELECTED RECORD' }} / 0{{ activeCertificateIndex + 1 }}</span>
                 <strong>{{ activeCertificate.title }}</strong>
               </div>
-              <a
-                [href]="activeCertificate.src"
-                target="_blank"
-                rel="noopener noreferrer"
-                [attr.aria-label]="language.isArabic ? 'فتح الشهادة الأصلية' : 'Open original certificate'">
-                <i class="bi bi-arrow-up-right"></i>
-              </a>
+              <button
+                type="button"
+                (click)="openCertificateLightbox()"
+                [attr.aria-label]="language.isArabic ? 'تكبير الشهادة' : 'Open certificate fullscreen'">
+                <i class="bi bi-arrows-fullscreen"></i>
+              </button>
             </div>
           </div>
 
@@ -926,7 +924,7 @@
                 [attr.aria-pressed]="activeCertificateIndex === index"
                 (click)="selectCertificate(index)">
                 <span class="credential-index-number">0{{ index + 1 }}</span>
-                <span class="credential-index-icon"><i [class]="certificate.icon"></i></span>
+                <span class="credential-index-icon"><img [src]="certificate.src" [alt]="language.isArabic ? certificate.altAr : certificate.alt" loading="lazy"></span>
                 <span class="credential-index-copy">
                   <strong>{{ certificate.title }}</strong>
                   <small>{{ language.isArabic ? certificate.categoryAr : certificate.category }}</small>
@@ -994,6 +992,10 @@
           <div class="contact-copy-note">
             <span>{{ language.t("MAIL /", "البريد /") }}</span>
             <a href="mailto:Abdallahaiman2010@gmail.com">Abdallahaiman2010@gmail.com</a>
+            <button type="button" class="copy-email-button" (click)="copyEmail()">
+              <i class="bi" [class.bi-check2]="emailCopied" [class.bi-copy]="!emailCopied"></i>
+              {{ emailCopied ? language.t("COPIED", "تم النسخ") : language.t("COPY", "نسخ") }}
+            </button>
           </div>
 
         </div>
@@ -1091,4 +1093,28 @@
 
   </section>
 
+  @if (certificateLightboxOpen) {
+    <div class="credential-lightbox" (click)="closeCertificateLightbox()">
+      <section
+        class="credential-lightbox-dialog"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="language.isArabic ? 'معاينة الشهادة' : 'Certificate preview'"
+        (click)="$event.stopPropagation()">
+        <div class="credential-lightbox-toolbar">
+          <span>{{ activeCertificate.title }} <small>/ 0{{ activeCertificateIndex + 1 }} OF 04</small></span>
+          <button type="button" (click)="closeCertificateLightbox()" [attr.aria-label]="language.isArabic ? 'إغلاق' : 'Close preview'"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="credential-lightbox-stage">
+          <button type="button" class="credential-lightbox-nav" (click)="showPreviousCertificate()" [attr.aria-label]="language.isArabic ? 'الشهادة السابقة' : 'Previous certificate'"><i class="bi bi-chevron-left"></i></button>
+          <img class="credential-lightbox-image" [src]="activeCertificate.src" [alt]="language.isArabic ? activeCertificate.altAr : activeCertificate.alt">
+          <button type="button" class="credential-lightbox-nav" (click)="showNextCertificate()" [attr.aria-label]="language.isArabic ? 'الشهادة التالية' : 'Next certificate'"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="credential-lightbox-footer">
+          <span>{{ language.isArabic ? activeCertificate.categoryAr : activeCertificate.category }}</span>
+          <span>{{ language.isArabic ? 'اضغط خارج المعاينة أو Escape للإغلاق' : 'Click outside or press Escape to close' }}</span>
+        </div>
+      </section>
+    </div>
+  }
 </main>
