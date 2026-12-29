@@ -1,12 +1,19 @@
 <nav class="portfolio-nav">
   <div class="nav-shell">
 
-    <a class="brand" href="#hero" (click)="closeMenu()">
-      <img class="brand-logo" src="/assets/Profile%20Photo/My_Logo.png" alt="A — Abdallah brand mark" width="96" height="96" decoding="async">
+    <a class="brand" href="#hero" (click)="closeMenu()" aria-label="Abdallah Ayman — Full-Stack Developer">
+      <span class="brand-symbol-wrap" aria-hidden="true">
+        <span class="brand-symbol-aura"></span>
+        <img class="brand-logo" src="/assets/Profile%20Photo/My_Logo.png" alt="" width="96" height="96" decoding="async">
+      </span>
 
       <span class="brand-copy">
-        <strong class="brand-name-with-mark">BDALLAH</strong>
-        <small>{{ language.t("FULL-STACK DEVELOPER", "مطور Full-Stack") }}</small>
+        <strong class="brand-name-with-mark">BDALLAH<span class="brand-name-dot">.</span></strong>
+        <span class="brand-subline">
+          <span class="brand-surname">AYMAN</span>
+          <i aria-hidden="true"></i>
+          <small>{{ language.t("FULL-STACK DEVELOPER", "مطور Full-Stack") }}</small>
+        </span>
       </span>
     </a>
 
@@ -27,7 +34,6 @@
     </div>
 
     <div class="nav-tools">
-
       <span class="nav-status">
         <span></span>
         {{ language.t("AVAILABLE", "متاح للعمل") }}
@@ -38,9 +44,7 @@
         type="button"
         (click)="toggleLanguage()"
         [attr.aria-label]="language.isArabic ? 'Switch to English' : 'التبديل إلى العربية'">
-
         {{ language.isArabic ? 'EN' : 'AR' }}
-
       </button>
 
       <button
@@ -50,15 +54,12 @@
         [attr.aria-expanded]="menuOpen"
         aria-controls="portfolioMenu"
         [attr.aria-label]="language.t('Toggle navigation', 'فتح قائمة التنقل')">
-
         <i
           class="bi"
           [class.bi-list]="!menuOpen"
           [class.bi-x-lg]="menuOpen">
         </i>
-
       </button>
-
     </div>
 
   </div>
