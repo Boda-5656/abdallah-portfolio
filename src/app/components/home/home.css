@@ -3927,6 +3927,6 @@
 
 /* Render code-example braces with CSS so Angular never parses them as ICU text. */
 .code-brace-open::before,
-.json-brace-open::before { content: "\\007B"; }
+.json-brace-open::before { content: "\007B"; }
 .code-brace-close::before,
-.json-brace-close::before { content: "\\007D"; }
+.json-brace-close::before { content: "\007D"; }
