@@ -1375,3 +1375,6 @@ app-root[dir="rtl"] .frontend-focus-controls {
   .credential-lightbox-footer{align-items:flex-start;flex-direction:column;gap:6px}
 }
 @media(prefers-reduced-motion:reduce) { .credential-lightbox,.credential-lightbox-nav,.credential-preview-caption>button{animation:none!important;transition:none!important} }
+
+/* Keyboard focus states for accessible interactive controls */
+.credential-image-link:focus-visible,.credential-index-item:focus-visible,.credential-preview-caption>button:focus-visible,.credential-lightbox button:focus-visible,.copy-email-button:focus-visible { outline:2px solid #65ffad;outline-offset:3px; }
