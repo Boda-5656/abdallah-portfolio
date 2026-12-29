@@ -817,3 +817,385 @@
     animation: none !important;
   }
 }
+
+
+/* ==========================================
+   DIGITAL SPOTLIGHT LOADER
+   The original logo is the hero. No rings/orbits.
+========================================== */
+.intro-loader {
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(24, 151, 83, .24), transparent 34%),
+    linear-gradient(118deg, #010503 0%, #06120b 48%, #020704 100%);
+}
+
+.intro-loader::after {
+  inset: -20%;
+  opacity: .32;
+  background: linear-gradient(112deg,
+    transparent 35%,
+    rgba(74, 255, 155, .08) 47%,
+    rgba(194, 255, 216, .12) 50%,
+    rgba(74, 255, 155, .06) 53%,
+    transparent 65%);
+  filter: blur(35px);
+  animation: loader-spotlight-drift 8s ease-in-out infinite alternate;
+}
+
+.loader-center {
+  width: min(680px, 96vw);
+  gap: 12px;
+  padding: 0 18px 10px;
+}
+
+.loader-eyebrow {
+  margin-bottom: 1px;
+  color: rgba(190, 255, 211, .78);
+  font-size: .68rem;
+  letter-spacing: .27em;
+}
+
+.loader-mark-stage {
+  position: relative;
+  isolation: isolate;
+  width: clamp(300px, 36vw, 430px);
+  height: clamp(270px, 31vw, 370px);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1px;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  animation: loader-stage-arrive 1.1s cubic-bezier(.2,.8,.2,1) both,
+             loader-stage-float 5.2s ease-in-out 1.1s infinite;
+}
+
+.loader-stage-backlight {
+  position: absolute;
+  z-index: -2;
+  inset: 8% 12%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(112, 255, 173, .28), rgba(24, 140, 76, .11) 38%, transparent 72%);
+  filter: blur(35px);
+  animation: loader-backlight-breathe 3.4s ease-in-out infinite;
+}
+
+.loader-stage-beam {
+  position: absolute;
+  z-index: -1;
+  top: 7%;
+  bottom: 7%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(154,255,190,.62), transparent);
+  box-shadow: 0 0 18px rgba(101,255,173,.26);
+  opacity: .7;
+}
+
+.loader-stage-beam-one {
+  left: 25%;
+  transform: rotate(13deg);
+  animation: loader-beam-flicker 3.8s ease-in-out infinite;
+}
+
+.loader-stage-beam-two {
+  right: 25%;
+  transform: rotate(-13deg);
+  animation: loader-beam-flicker 4.6s ease-in-out .4s infinite reverse;
+}
+
+.loader-stage-side-line {
+  position: absolute;
+  top: 50%;
+  width: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(157,255,192,.8));
+  box-shadow: 0 0 12px rgba(101,255,173,.5);
+  opacity: .75;
+}
+
+.loader-stage-side-line-left {
+  left: 0;
+  transform-origin: left;
+  animation: loader-line-pulse 2.7s ease-in-out infinite;
+}
+
+.loader-stage-side-line-right {
+  right: 0;
+  transform: scaleX(-1);
+  animation: loader-line-pulse 2.7s ease-in-out .8s infinite;
+}
+
+.loader-stage-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: rgba(143, 255, 187, .78);
+  border-style: solid;
+  filter: drop-shadow(0 0 7px rgba(101,255,173,.48));
+  opacity: .78;
+}
+
+.loader-stage-corner-tl {
+  top: 13%;
+  left: 14%;
+  border-width: 1px 0 0 1px;
+  animation: loader-corner-in 700ms ease-out both;
+}
+
+.loader-stage-corner-tr {
+  top: 13%;
+  right: 14%;
+  border-width: 1px 1px 0 0;
+  animation: loader-corner-in 700ms 100ms ease-out both;
+}
+
+.loader-stage-corner-bl {
+  bottom: 13%;
+  left: 14%;
+  border-width: 0 0 1px 1px;
+  animation: loader-corner-in 700ms 200ms ease-out both;
+}
+
+.loader-stage-corner-br {
+  right: 14%;
+  bottom: 13%;
+  border-width: 0 1px 1px 0;
+  animation: loader-corner-in 700ms 300ms ease-out both;
+}
+
+.loader-stage-logo {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  height: 78%;
+  display: grid;
+  place-items: center;
+  transform: translateZ(26px);
+}
+
+.loader-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  filter:
+    drop-shadow(0 0 12px rgba(101, 255, 173, .72))
+    drop-shadow(0 0 32px rgba(36, 217, 135, .42))
+    drop-shadow(0 18px 28px rgba(0, 0, 0, .5));
+  animation: loader-logo-reveal 1.15s cubic-bezier(.16,1,.3,1) both,
+             loader-logo-breathe 3.6s ease-in-out 1.2s infinite;
+}
+
+.loader-stage-scan {
+  position: absolute;
+  z-index: 3;
+  left: 17%;
+  right: 17%;
+  top: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216,255,229,.95), transparent);
+  box-shadow: 0 0 16px 2px rgba(101,255,173,.55);
+  opacity: 0;
+  animation: loader-stage-scan 3.8s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+
+.loader-stage-micro-labels {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 4%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(164, 230, 185, .58);
+  font: 600 .48rem/1 var(--font-code);
+  letter-spacing: .12em;
+}
+
+.loader-brand-name {
+  margin-top: -1px;
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  letter-spacing: .2em;
+  text-shadow: 0 0 24px rgba(101,255,173,.2);
+}
+
+.loader-brand-role {
+  color: #a0edbb;
+  font-size: .7rem;
+  letter-spacing: .34em;
+}
+
+.loader-brand-caption {
+  margin-top: 2px;
+  color: rgba(177, 224, 192, .6);
+  font-size: .56rem;
+}
+
+.loader-status {
+  width: min(440px, 78vw);
+  margin-top: 12px;
+}
+
+.loader-progress-track {
+  width: min(440px, 78vw);
+  height: 3px;
+}
+
+.intro-loader.is-leaving .loader-mark-stage {
+  animation: loader-stage-exit 480ms ease-in both;
+}
+
+@keyframes loader-spotlight-drift {
+  from { transform: translateX(-4%) skewX(-8deg); }
+  to { transform: translateX(4%) skewX(8deg); }
+}
+
+@keyframes loader-stage-arrive {
+  from { opacity: 0; transform: translateY(20px) scale(.9); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes loader-stage-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes loader-backlight-breathe {
+  0%, 100% { opacity: .56; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes loader-beam-flicker {
+  0%, 100% { opacity: .24; }
+  50% { opacity: .9; }
+}
+
+@keyframes loader-line-pulse {
+  0%, 100% { opacity: .25; transform: scaleX(.55); }
+  50% { opacity: .9; transform: scaleX(1); }
+}
+
+@keyframes loader-corner-in {
+  from { opacity: 0; scale: .7; }
+  to { opacity: .78; scale: 1; }
+}
+
+@keyframes loader-logo-reveal {
+  from { opacity: 0; transform: scale(.72) translateY(10px); filter: blur(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); filter: drop-shadow(0 0 12px rgba(101,255,173,.72)) drop-shadow(0 0 32px rgba(36,217,135,.42)); }
+}
+
+@keyframes loader-logo-breathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 12px rgba(101,255,173,.62)) drop-shadow(0 0 30px rgba(36,217,135,.38));
+  }
+  50% {
+    transform: translateY(-3px) scale(1.025);
+    filter: drop-shadow(0 0 19px rgba(157,255,197,.86)) drop-shadow(0 0 42px rgba(36,217,135,.5));
+  }
+}
+
+@keyframes loader-stage-scan {
+  0% { top: 17%; opacity: 0; }
+  12% { opacity: .8; }
+  82% { opacity: .55; }
+  100% { top: 83%; opacity: 0; }
+}
+
+@keyframes loader-stage-exit {
+  to { opacity: 0; transform: scale(.9) translateY(-12px); filter: blur(12px); }
+}
+
+@media (max-width: 760px) {
+  .loader-center {
+    width: min(520px, 98vw);
+    gap: 9px;
+    padding-inline: 10px;
+  }
+
+  .loader-mark-stage {
+    width: min(86vw, 360px);
+    height: min(78vw, 320px);
+  }
+
+  .loader-stage-logo {
+    width: 82%;
+    height: 82%;
+  }
+
+  .loader-stage-corner {
+    width: 26px;
+    height: 26px;
+  }
+
+  .loader-stage-micro-labels {
+    font-size: .42rem;
+  }
+
+  .loader-brand-name {
+    font-size: 1.24rem;
+    letter-spacing: .15em;
+  }
+
+  .loader-brand-role {
+    font-size: .61rem;
+    letter-spacing: .25em;
+  }
+
+  .loader-brand-caption {
+    font-size: .48rem;
+  }
+
+  .loader-status,
+  .loader-progress-track {
+    width: min(360px, 84vw);
+  }
+}
+
+@media (max-width: 420px) {
+  .loader-mark-stage {
+    width: 88vw;
+    height: 76vw;
+    max-height: 292px;
+  }
+
+  .loader-stage-logo {
+    width: 84%;
+    height: 84%;
+  }
+
+  .loader-stage-corner {
+    width: 21px;
+    height: 21px;
+  }
+
+  .loader-stage-side-line {
+    width: 11%;
+  }
+
+  .loader-stage-micro-labels {
+    left: 12%;
+    right: 12%;
+    font-size: .36rem;
+    letter-spacing: .08em;
+  }
+
+  .loader-brand-name {
+    font-size: 1.08rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-mark-stage,
+  .loader-stage-backlight,
+  .loader-stage-beam,
+  .loader-stage-side-line,
+  .loader-stage-corner,
+  .loader-logo,
+  .loader-stage-scan {
+    animation: none !important;
+  }
+}
