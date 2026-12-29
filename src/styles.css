@@ -1378,3 +1378,945 @@ app-root[dir="rtl"] .frontend-focus-controls {
 
 /* Keyboard focus states for accessible interactive controls */
 .credential-image-link:focus-visible,.credential-index-item:focus-visible,.credential-preview-caption>button:focus-visible,.credential-lightbox button:focus-visible,.copy-email-button:focus-visible { outline:2px solid #65ffad;outline-offset:3px; }
+
+
+/* =========================================================
+   MOBILE-FIRST PORTFOLIO PASS — TABLET, PHONE & SMALL PHONE
+   These global overrides keep component styles under budget.
+========================================================= */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .developer-universe .stage-shell,
+  .developer-universe .hero-shell {
+    width: calc(100% - 44px);
+  }
+
+  .developer-universe .hero-title {
+    font-size: clamp(3.25rem, 6.2vw, 5.5rem);
+  }
+
+  .developer-universe .content-grid {
+    gap: 25px;
+  }
+
+  .developer-universe .frontend-layout {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: 22px;
+  }
+
+  .developer-universe .frontend-lab,
+  .developer-universe .visual-column,
+  .developer-universe .project-card,
+  .developer-universe .contact-network {
+    min-width: 0;
+  }
+
+  .developer-universe .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .developer-universe .contact-experience {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 22px;
+  }
+
+  .developer-universe .credential-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  .developer-universe {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .developer-universe .scene-stage {
+    min-height: auto;
+    padding: 94px 0 66px;
+    scroll-margin-top: 76px;
+  }
+
+  .developer-universe .stage-shell,
+  .developer-universe .hero-shell {
+    width: calc(100% - 36px);
+    max-width: 620px;
+  }
+
+  /* Mobile hero: portrait first, then a clear readable introduction. */
+  .developer-universe .hero-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 21px;
+    min-height: auto;
+    padding: 96px 0 52px;
+  }
+
+  .developer-universe .hero-stage::before {
+    background:
+      linear-gradient(180deg, rgba(4, 8, 6, .25), rgba(4, 8, 6, .55) 31%, #040806 82%),
+      radial-gradient(ellipse at 50% 18%, rgba(23, 170, 92, .18), transparent 55%);
+  }
+
+  .developer-universe .hero-visual {
+    position: relative;
+    inset: auto;
+    order: 0;
+    width: 100%;
+    height: clamp(238px, 68vw, 330px);
+    min-height: 0;
+    margin: 0;
+    place-items: center;
+  }
+
+  .developer-universe .hero-visual .portrait-card {
+    width: min(72vw, 268px);
+    height: 100%;
+    max-height: 330px;
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    border-color: rgba(101, 255, 173, .25);
+    box-shadow: 0 24px 75px rgba(0, 0, 0, .42), 0 0 38px rgba(36, 217, 135, .12);
+  }
+
+  .developer-universe .hero-visual .portrait-card img {
+    object-position: center 24%;
+  }
+
+  .developer-universe .hero-shell {
+    order: 1;
+    min-height: 0;
+    display: block;
+    align-items: initial;
+  }
+
+  .developer-universe .hero-copy {
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .developer-universe .system-label {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 auto 20px;
+    padding: 8px 10px;
+    font-size: .52rem;
+    letter-spacing: .07em;
+  }
+
+  .developer-universe .hero-eyebrow {
+    margin-bottom: 9px;
+    font-size: .66rem;
+    letter-spacing: .15em;
+  }
+
+  .developer-universe .hero-title {
+    justify-items: center;
+    font-size: clamp(2.65rem, 12.4vw, 4.25rem);
+    line-height: .94;
+    letter-spacing: -.075em;
+    overflow-wrap: anywhere;
+  }
+
+  .developer-universe .hero-role {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+    font-size: .63rem;
+    letter-spacing: .1em;
+  }
+
+  .developer-universe .role-line {
+    width: 24px;
+  }
+
+  .developer-universe .hero-description {
+    max-width: 470px;
+    margin: 14px auto 0;
+    font-size: .84rem;
+    line-height: 1.85;
+  }
+
+  .developer-universe .hero-actions {
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .developer-universe .hero-actions a {
+    flex: 1 1 145px;
+    min-width: 0;
+    min-height: 46px;
+    padding-inline: 11px;
+    font-size: .58rem;
+  }
+
+  .developer-universe .hero-socials {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 19px;
+    margin-top: 18px;
+  }
+
+  .developer-universe .hero-hud,
+  .developer-universe .hero-coordinate,
+  .developer-universe .scroll-indicator {
+    display: none;
+  }
+
+  /* Keep the terminal readable without forcing the viewport wider. */
+  .developer-universe .hero-terminal {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 22px;
+    transform: none;
+    border-radius: 12px;
+  }
+
+  .developer-universe .terminal-chrome {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .developer-universe .terminal-window-title {
+    min-width: 0;
+    overflow: hidden;
+    font-size: .48rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .developer-universe .terminal-live {
+    flex: 0 0 auto;
+    font-size: .43rem;
+  }
+
+  .developer-universe .terminal-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .developer-universe .terminal-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .developer-universe .terminal-tab {
+    flex: 0 0 auto;
+    padding-inline: 8px;
+    font-size: .49rem;
+  }
+
+  .developer-universe .terminal-tab-end {
+    display: none;
+  }
+
+  .developer-universe .terminal-body {
+    gap: 9px;
+    padding: 12px 10px;
+    font-size: .57rem;
+  }
+
+  .developer-universe .terminal-output-row {
+    min-width: 0;
+    gap: 6px;
+    font-size: .51rem;
+  }
+
+  .developer-universe .terminal-output-row > span:nth-child(3) {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+  }
+
+  .developer-universe .terminal-output-row em {
+    flex: 0 0 auto;
+    font-size: .43rem;
+  }
+
+  .developer-universe .terminal-footer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .developer-universe .terminal-metric,
+  .developer-universe .terminal-build-state {
+    min-width: 0;
+  }
+
+  .developer-universe .terminal-metric small,
+  .developer-universe .terminal-build-state > span {
+    font-size: .39rem;
+    letter-spacing: .04em;
+  }
+
+  .developer-universe .terminal-metric strong,
+  .developer-universe .terminal-build-state strong {
+    font-size: .55rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Shared section rhythm and typography. */
+  .developer-universe .section-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px 12px;
+    margin-bottom: 25px;
+    font-size: .48rem;
+    letter-spacing: .045em;
+  }
+
+  .developer-universe .content-grid,
+  .developer-universe .frontend-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .developer-universe .content-grid > *,
+  .developer-universe .frontend-layout > *,
+  .developer-universe .visual-column,
+  .developer-universe .section-copy {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .developer-universe .section-copy h2,
+  .developer-universe .contact-copy h2,
+  .developer-universe .contact-body h2 {
+    font-size: clamp(2.35rem, 10.6vw, 3.8rem);
+    line-height: .98;
+    overflow-wrap: anywhere;
+  }
+
+  .developer-universe .section-copy > p,
+  .developer-universe .contact-copy > p,
+  .developer-universe .contact-body > p {
+    margin-top: 14px;
+    font-size: .84rem;
+    line-height: 1.8;
+  }
+
+  .developer-universe .mini-stat {
+    margin-top: 17px;
+  }
+
+  /* Layered front-end concept remains layered, but fits narrow screens. */
+  .developer-universe .frontend-lab {
+    width: 100%;
+    min-height: 420px;
+    margin-top: 10px;
+    padding-top: 42px;
+    perspective: 1100px;
+  }
+
+  .developer-universe .frontend-focus-controls {
+    top: -37px;
+    right: 0;
+    left: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  .developer-universe .frontend-focus-controls button {
+    min-height: 36px;
+    padding-inline: 9px;
+    font-size: .51rem;
+  }
+
+  .developer-universe .frontend-editor {
+    width: 96%;
+    max-width: 100%;
+  }
+
+  .developer-universe .frontend-code-body,
+  .developer-universe .editor-code {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-inline: 10px;
+    font-size: .55rem;
+  }
+
+  .developer-universe .frontend-browser {
+    width: 86%;
+    min-width: 0;
+    min-height: 245px;
+  }
+
+  .developer-universe .browser-page {
+    min-height: 210px;
+  }
+
+  .developer-universe .browser-navigation > div {
+    gap: 6px;
+  }
+
+  .developer-universe .browser-navigation > div span {
+    font-size: .38rem;
+  }
+
+  .developer-universe .frontend-floating-tag {
+    right: -2px;
+    max-width: 42%;
+    transform: scale(.86);
+    transform-origin: right center;
+  }
+
+  .developer-universe .frontend-label {
+    right: 4px;
+    bottom: -18px;
+  }
+
+  .developer-universe .backend-code {
+    min-height: 205px;
+  }
+
+  .developer-universe .backend-proof-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .developer-universe .backend-proof-panel pre {
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: .63rem;
+  }
+
+  /* Project cards and delivery stages. */
+  .developer-universe .projects-heading {
+    display: block;
+  }
+
+  .developer-universe .projects-heading > p {
+    margin-top: 13px;
+    font-size: .84rem;
+    line-height: 1.8;
+  }
+
+  .developer-universe .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .developer-universe .project-card {
+    min-width: 0;
+    border-radius: 12px;
+  }
+
+  .developer-universe .project-image,
+  .developer-universe .project-preview {
+    height: clamp(185px, 54vw, 245px);
+  }
+
+  .developer-universe .project-content {
+    padding: 17px;
+  }
+
+  .developer-universe .project-content > p {
+    font-size: .82rem;
+    line-height: 1.75;
+  }
+
+  .developer-universe .project-actions {
+    gap: 8px 14px;
+  }
+
+  .developer-universe .workflow-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .developer-universe .workflow-card {
+    min-height: 0;
+    padding: 20px 17px;
+    border-radius: 11px;
+  }
+
+  .developer-universe .workflow-card p {
+    min-height: 0;
+    font-size: .82rem;
+    line-height: 1.7;
+  }
+
+  .developer-universe .workflow-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .developer-universe .architecture-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .developer-universe .architecture-node,
+  .developer-universe .architecture-node:nth-child(5),
+  .developer-universe .architecture-node:nth-child(7) {
+    grid-column: auto;
+    width: 100%;
+    min-height: 108px;
+    padding: 14px 12px;
+    border-radius: 11px;
+  }
+
+  .developer-universe .architecture-connector {
+    display: flex;
+    min-height: 23px;
+    transform: rotate(90deg);
+  }
+
+  .developer-universe .architecture-connector:nth-child(4) {
+    display: flex;
+  }
+
+  .developer-universe .architecture-layer-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 14px;
+  }
+
+  /* Certificates and preview are deliberately thumb-friendly. */
+  .developer-universe .credential-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .developer-universe .credential-heading h2 {
+    font-size: clamp(2.15rem, 9.5vw, 3rem);
+  }
+
+  .developer-universe .credential-total {
+    width: 100%;
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px solid rgba(101, 255, 173, .16);
+  }
+
+  .developer-universe .credential-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .developer-universe .credential-image-link {
+    width: 100%;
+    min-height: 290px;
+    padding: 17px 12px 32px;
+  }
+
+  .developer-universe .credential-document {
+    max-width: 100%;
+    max-height: min(300px, 56vw);
+  }
+
+  .developer-universe .credential-index {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .developer-universe .credential-index-item {
+    min-width: 0;
+    min-height: 66px;
+    grid-template-columns: 22px 36px minmax(0, 1fr) 15px;
+    gap: 7px;
+    padding-inline: 6px;
+  }
+
+  .developer-universe .credential-index-copy {
+    min-width: 0;
+  }
+
+  .developer-universe .credential-index-copy strong,
+  .developer-universe .credential-index-copy small {
+    overflow-wrap: anywhere;
+  }
+
+  .developer-universe .certificate-gallery {
+    margin-top: 22px;
+    padding: 14px;
+  }
+
+  .developer-universe .certificate-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .developer-universe .certificate-thumb {
+    min-width: 0;
+    padding: 7px;
+  }
+
+  .developer-universe .certificate-thumb img {
+    width: 100%;
+    height: clamp(128px, 34vw, 190px);
+    min-height: 0;
+    max-height: 190px;
+    padding: 6px;
+  }
+
+  .developer-universe .certificate-thumb > span {
+    min-width: 0;
+    font-size: .53rem;
+    overflow-wrap: anywhere;
+  }
+
+  .developer-universe .credential-lightbox {
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .developer-universe .credential-lightbox-dialog {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 13px;
+  }
+
+  .developer-universe .credential-lightbox-stage {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 5px;
+    padding: 12px 6px;
+  }
+
+  .developer-universe .credential-lightbox-image {
+    max-width: 100%;
+    max-height: calc(94dvh - 176px);
+  }
+
+  .developer-universe .credential-lightbox-nav {
+    width: 31px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .developer-universe .credential-lightbox-toolbar,
+  .developer-universe .credential-lightbox-footer {
+    gap: 8px;
+    padding: 11px 12px;
+    font-size: .52rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Contact links become full-width, generous touch targets. */
+  .developer-universe .contact-experience {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 0;
+  }
+
+  .developer-universe .contact-copy h2 {
+    font-size: clamp(2.45rem, 10.8vw, 4rem);
+  }
+
+  .developer-universe .contact-network {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .developer-universe .contact-channel-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .developer-universe .contact-channel {
+    min-height: 82px;
+    grid-template-columns: 22px 40px minmax(0, 1fr) 16px;
+    gap: 9px;
+    padding: 11px 10px;
+  }
+
+  .developer-universe .channel-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .developer-universe .channel-copy {
+    min-width: 0;
+  }
+
+  .developer-universe .channel-copy small,
+  .developer-universe .channel-copy strong,
+  .developer-universe .channel-copy em {
+    overflow-wrap: anywhere;
+  }
+
+  .developer-universe .channel-copy small {
+    font-size: .46rem;
+  }
+
+  .developer-universe .channel-copy strong {
+    font-size: .86rem;
+  }
+
+  .developer-universe .channel-copy em {
+    font-size: .5rem;
+  }
+
+  .developer-universe .contact-primary-action,
+  .developer-universe .copy-email-button {
+    min-height: 44px;
+  }
+
+  .developer-universe .universe-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: .52rem;
+    line-height: 1.6;
+  }
+
+  .developer-universe .stage-index {
+    right: 18px;
+    bottom: -26px;
+    font-size: .62rem;
+  }
+
+  /* Consistent touch behavior and no accidental horizontal page drift. */
+  .developer-universe a,
+  .developer-universe button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .developer-universe img,
+  .developer-universe pre,
+  .developer-universe code {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .developer-universe .stage-shell,
+  .developer-universe .hero-shell {
+    width: calc(100% - 28px);
+  }
+
+  .developer-universe .scene-stage {
+    padding-top: 86px;
+    padding-bottom: 58px;
+  }
+
+  .developer-universe .hero-stage {
+    padding-top: 91px;
+    gap: 17px;
+  }
+
+  .developer-universe .hero-visual {
+    height: clamp(220px, 70vw, 286px);
+  }
+
+  .developer-universe .hero-visual .portrait-card {
+    width: min(70vw, 245px);
+  }
+
+  .developer-universe .hero-title {
+    font-size: clamp(2.45rem, 11.9vw, 3.65rem);
+  }
+
+  .developer-universe .hero-actions {
+    gap: 8px;
+  }
+
+  .developer-universe .hero-actions a {
+    flex-basis: 132px;
+    min-height: 44px;
+    font-size: .54rem;
+  }
+
+  .developer-universe .section-topline {
+    font-size: .44rem;
+  }
+
+  .developer-universe .frontend-lab {
+    min-height: 390px;
+  }
+
+  .developer-universe .frontend-code-body {
+    min-height: 190px;
+    font-size: .51rem;
+  }
+
+  .developer-universe .frontend-browser {
+    width: 90%;
+    min-height: 225px;
+  }
+
+  .developer-universe .browser-navigation > div {
+    display: none;
+  }
+
+  .developer-universe .browser-menu {
+    display: block;
+  }
+
+  .developer-universe .certificate-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .developer-universe .certificate-thumb {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .developer-universe .certificate-thumb img {
+    height: clamp(170px, 55vw, 235px);
+    max-height: 235px;
+  }
+
+  .developer-universe .certificate-thumb > span {
+    font-size: .61rem;
+  }
+
+  .developer-universe .credential-image-link {
+    min-height: 255px;
+  }
+
+  .developer-universe .credential-document {
+    max-height: 235px;
+  }
+
+  .developer-universe .contact-network {
+    padding: 12px;
+  }
+
+  .developer-universe .contact-channel {
+    grid-template-columns: 18px 36px minmax(0, 1fr) 13px;
+    gap: 7px;
+    padding: 10px 8px;
+  }
+
+  .developer-universe .channel-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .developer-universe .channel-copy strong {
+    font-size: .8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .developer-universe .stage-shell,
+  .developer-universe .hero-shell {
+    width: calc(100% - 24px);
+  }
+
+  .developer-universe .hero-title {
+    font-size: clamp(2.25rem, 11.4vw, 2.8rem);
+    letter-spacing: -.08em;
+  }
+
+  .developer-universe .hero-description,
+  .developer-universe .section-copy > p,
+  .developer-universe .contact-copy > p {
+    font-size: .79rem;
+  }
+
+  .developer-universe .hero-actions a {
+    flex-basis: 124px;
+    padding-inline: 8px;
+    font-size: .5rem;
+  }
+
+  .developer-universe .terminal-body {
+    padding-inline: 8px;
+    font-size: .51rem;
+  }
+
+  .developer-universe .terminal-output-row {
+    font-size: .46rem;
+  }
+
+  .developer-universe .terminal-metric strong,
+  .developer-universe .terminal-build-state strong {
+    font-size: .48rem;
+  }
+
+  .developer-universe .frontend-lab {
+    min-height: 365px;
+  }
+
+  .developer-universe .frontend-focus-controls button {
+    padding-inline: 6px;
+    font-size: .45rem;
+  }
+
+  .developer-universe .contact-channel {
+    grid-template-columns: 34px minmax(0, 1fr) 12px;
+  }
+
+  .developer-universe .contact-channel > :first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .developer-universe .hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: 18px;
+    padding-top: 88px;
+  }
+
+  .developer-universe .hero-visual {
+    grid-column: 1;
+    grid-row: 1;
+    height: min(62vw, 330px);
+  }
+
+  .developer-universe .hero-shell {
+    grid-column: 2;
+    grid-row: 1;
+    width: calc(100% - 28px);
+  }
+
+  .developer-universe .hero-copy {
+    text-align: start;
+  }
+
+  .developer-universe .system-label,
+  .developer-universe .hero-role,
+  .developer-universe .hero-actions,
+  .developer-universe .hero-socials {
+    justify-content: flex-start;
+  }
+
+  .developer-universe .hero-title {
+    justify-items: start;
+  }
+
+  .developer-universe .hero-description {
+    margin-inline: 0;
+  }
+
+  .developer-universe .hero-terminal,
+  .developer-universe .hero-socials {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .developer-universe .hero-visual .portrait-card,
+  .developer-universe .hero-visual .portrait-card img,
+  .developer-universe .workflow-card,
+  .developer-universe .contact-channel {
+    transition: none !important;
+  }
+}
