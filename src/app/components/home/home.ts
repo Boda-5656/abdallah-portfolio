@@ -97,6 +97,13 @@ export class Home {
     if (this.certificateLightboxOpen) this.closeCertificateLightbox();
   }
 
+  @HostListener('document:keydown', ['$event'])
+  onLightboxArrowKeys(event: KeyboardEvent): void {
+    if (!this.certificateLightboxOpen) return;
+    if (event.key === 'ArrowRight') this.showNextCertificate();
+    if (event.key === 'ArrowLeft') this.showPreviousCertificate();
+  }
+
   copyEmail(): void {
     if (typeof navigator === 'undefined' || !navigator.clipboard) return;
     navigator.clipboard.writeText('Abdallahaiman2010@gmail.com')
