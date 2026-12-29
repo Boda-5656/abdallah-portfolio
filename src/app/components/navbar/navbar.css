@@ -426,3 +426,5 @@
     animation: none;
   }
 }
+
+@media (min-width:761px) and (max-width:1280px) { .nav-links{gap:clamp(8px,1vw,13px)} .nav-links a{font-size:.65rem} }
