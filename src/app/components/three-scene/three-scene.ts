@@ -190,7 +190,10 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
       });
 
       this.renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, 1.35)
+        Math.min(
+          window.devicePixelRatio || 1,
+          window.innerWidth <= 760 ? 1 : window.innerWidth <= 1100 ? 1.15 : 1.35
+        )
       );
 
       this.renderer.outputColorSpace =
@@ -2456,6 +2459,15 @@ export class ThreeScene implements AfterViewInit, OnDestroy {
     this.camera.aspect = width / height;
 
     this.camera.updateProjectionMatrix();
+
+    // Keep rendering lighter on phones and tablets while retaining desktop detail.
+    const pixelRatioLimit =
+      width <= 760 ? 1 :
+      width <= 1100 ? 1.15 : 1.35;
+
+    this.renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, pixelRatioLimit)
+    );
 
     this.renderer.setSize(
       width,
