@@ -529,39 +529,16 @@
             </div>
 
             <div class="editor-code backend-code">
-
-              <div class="code-row">
-                <span class="line-number">01</span>
-                <span class="code-purple">[ApiController]</span>
-              </div>
-
-              <div class="code-row">
-                <span class="line-number">02</span>
-                <span class="code-purple">public class</span>
-                <span class="code-blue"> ProductsController</span>
-              </div>
-
-              <div class="code-row indent">
-                <span class="line-number">03</span>
-                <span class="code-purple">public async Task</span>
-              </div>
-
-              <div class="code-row indent">
-                <span class="line-number">04</span>
-                <span class="code-blue">GetProducts()</span>
-              </div>
-
-              <div class="code-row indent double-indent">
-                <span class="line-number">05</span>
-                <span class="code-purple">return</span>
-                <span class="code-yellow"> Ok(products);</span>
-              </div>
-
-              <div class="code-row">
-                <span class="line-number">06</span>
-                <span class="code-green">&#125;</span>
-              </div>
-
+              <div class="code-row"><span class="line-number">01</span><span class="code-purple">[ApiController]</span></div>
+              <div class="code-row"><span class="line-number">02</span><span class="code-purple">[Route(</span><span class="code-yellow">"api/[controller]"</span><span class="code-purple">)]</span></div>
+              <div class="code-row"><span class="line-number">03</span><span class="code-purple">public class</span><span class="code-blue"> ProductsController : ControllerBase</span></div>
+              <div class="code-row"><span class="line-number">04</span><span class="code-green">{</span></div>
+              <div class="code-row indent"><span class="line-number">05</span><span class="code-purple">[HttpGet]</span></div>
+              <div class="code-row indent"><span class="line-number">06</span><span class="code-purple">public IActionResult</span><span class="code-blue"> GetProducts()</span></div>
+              <div class="code-row indent"><span class="line-number">07</span><span class="code-green">{</span></div>
+              <div class="code-row indent double-indent"><span class="line-number">08</span><span class="code-purple">return</span><span class="code-yellow"> Ok(</span><span class="code-green">new</span><span> { id = 104, name = </span><span class="code-yellow">"Coffee"</span><span>, available = </span><span class="code-purple">true</span><span> });</span></div>
+              <div class="code-row indent"><span class="line-number">09</span><span class="code-green">}</span></div>
+              <div class="code-row"><span class="line-number">10</span><span class="code-green">}</span></div>
             </div>
 
             <div class="api-response">
@@ -575,7 +552,7 @@
           <div class="api-flow">
             <span class="api-flow-line"></span>
             <span class="api-node"><i class="bi bi-arrow-left-right"></i> REST API</span>
-          </div><div class="backend-proof-panel"><div class="backend-proof-heading"><span>{{ language.t("EXAMPLE / API RESPONSE", "مثال / استجابة API") }}</span><span class="response-status">200 OK</span></div><pre aria-label="Example JSON API response"><code>{{ '{' }}
+          </div><div class="backend-proof-panel"><div class="backend-proof-heading"><span>{{ language.t("REQUEST → RESPONSE", "الطلب ← الاستجابة") }}</span><span class="response-status">200 OK</span></div><div class="backend-request"><span>GET</span><code>/api/products</code><small>HTTP</small></div><pre aria-label="Example JSON API response"><code>{{ '{' }}
   "id": 104,
   "name": "Coffee",
   "available": true
@@ -658,7 +635,7 @@
 
         <article class="project-card portfolio-project">
 
-          <div class="project-preview">
+          <div class="project-preview portfolio-project-visual">
 
             <div class="preview-topbar">
               <div class="window-dots">
@@ -666,34 +643,20 @@
                 <span></span>
                 <span></span>
               </div>
-              <span>my-portfolio / localhost</span>
+              <span>abdallah-portfolio / 3D EXPERIENCE</span>
             </div>
 
-            <div class="preview-layout">
-              <div class="preview-sidebar">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="portfolio-preview-stage">
+              <div class="portfolio-preview-copy">
+                <small>FULL-STACK DEVELOPER</small>
+                <strong>Build beyond<br><em>the interface.</em></strong>
+                <span>ANGULAR · THREE.JS · GSAP</span>
               </div>
-
-              <div class="preview-main">
-                <div class="preview-heading"></div>
-                <div class="preview-subheading"></div>
-
-                <div class="preview-cards">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-
-                <div class="preview-code">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
+              <div class="portfolio-preview-avatar-wrap">
+                <span class="portfolio-preview-orbit"></span>
+                <img src="assets/Profile Photo/png.png" alt="3D portfolio avatar preview" loading="lazy">
               </div>
+              <span class="portfolio-preview-coordinate">3D / INTERACTIVE / WEB</span>
             </div>
 
             <span class="project-number">PROJECT_002</span>
@@ -716,7 +679,7 @@
               <span>ANGULAR</span>
             </div>
 
-            <a class="project-link" href="https://abdallah-portfolio-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">{{ language.t("VIEW LIVE PORTFOLIO", "عرض الموقع المنشور") }} <i class="bi bi-arrow-up-right"></i></a>
+            <div class="project-actions"><a class="project-link" href="https://abdallah-portfolio-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">{{ language.t("LIVE EXPERIENCE", "التجربة المنشورة") }} <i class="bi bi-arrow-up-right"></i></a><a class="project-code-link" href="https://github.com/Boda-5656/abdallah-portfolio" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> {{ language.t("SOURCE CODE", "الكود المصدري") }}</a></div>
           </div>
 
         </article>
