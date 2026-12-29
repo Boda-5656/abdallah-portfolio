@@ -536,13 +536,13 @@
               <div class="code-row"><span class="line-number">01</span><span class="code-purple">[ApiController]</span></div>
               <div class="code-row"><span class="line-number">02</span><span class="code-purple">[Route(</span><span class="code-yellow">"api/[controller]"</span><span class="code-purple">)]</span></div>
               <div class="code-row"><span class="line-number">03</span><span class="code-purple">public class</span><span class="code-blue"> ProductsController : ControllerBase</span></div>
-              <div class="code-row"><span class="line-number">04</span><span class="code-green">&#123;</span></div>
+              <div class="code-row"><span class="line-number">04</span><span class="code-green code-brace-open"></span></div>
               <div class="code-row indent"><span class="line-number">05</span><span class="code-purple">[HttpGet]</span></div>
               <div class="code-row indent"><span class="line-number">06</span><span class="code-purple">public IActionResult</span><span class="code-blue"> GetProducts()</span></div>
-              <div class="code-row indent"><span class="line-number">07</span><span class="code-green">&#123;</span></div>
-              <div class="code-row indent double-indent"><span class="line-number">08</span><span class="code-purple">return</span><span class="code-yellow"> Ok(</span><span class="code-green">new</span><span> &#123; id = 104, name = </span><span class="code-yellow">"Coffee"</span><span>, available = </span><span class="code-purple">true</span><span> &#125;);</span></div>
-              <div class="code-row indent"><span class="line-number">09</span><span class="code-green">&#125;</span></div>
-              <div class="code-row"><span class="line-number">10</span><span class="code-green">&#125;</span></div>
+              <div class="code-row indent"><span class="line-number">07</span><span class="code-green code-brace-open"></span></div>
+              <div class="code-row indent double-indent"><span class="line-number">08</span><span class="code-purple">return</span><span class="code-yellow"> Ok(</span><span class="code-green">new</span><span> </span><span class="code-green code-brace-open"></span><span> id = 104, name = </span><span class="code-yellow">"Coffee"</span><span>, available = </span><span class="code-purple">true</span><span> </span><span class="code-green code-brace-close"></span><span>);</span></div>
+              <div class="code-row indent"><span class="line-number">09</span><span class="code-green code-brace-close"></span></div>
+              <div class="code-row"><span class="line-number">10</span><span class="code-green code-brace-close"></span></div>
             </div>
 
             <div class="api-response">
@@ -556,11 +556,11 @@
           <div class="api-flow">
             <span class="api-flow-line"></span>
             <span class="api-node"><i class="bi bi-arrow-left-right"></i> REST API</span>
-          </div><div class="backend-proof-panel"><div class="backend-proof-heading"><span>{{ language.t("REQUEST → RESPONSE", "الطلب ← الاستجابة") }}</span><span class="response-status">200 OK</span></div><div class="backend-request"><span>GET</span><code>/api/products</code><small>HTTP</small></div><pre aria-label="Example JSON API response"><code>{{ '{' }}
+          </div><div class="backend-proof-panel"><div class="backend-proof-heading"><span>{{ language.t("REQUEST → RESPONSE", "الطلب ← الاستجابة") }}</span><span class="response-status">200 OK</span></div><div class="backend-request"><span>GET</span><code>/api/products</code><small>HTTP</small></div><pre aria-label="Example JSON API response"><code><span class="json-brace-open"></span>
   "id": 104,
   "name": "Coffee",
   "available": true
-{{ '}' }}</code></pre><p>{{ language.t("A simplified illustration of the data returned to the client.", "مثال مبسّط للبيانات التي يمكن أن تعود إلى التطبيق.") }}</p></div>
+<span class="json-brace-close"></span></code></pre><p>{{ language.t("A simplified illustration of the data returned to the client.", "مثال مبسّط للبيانات التي يمكن أن تعود إلى التطبيق.") }}</p></div>
 
         </div>
 
