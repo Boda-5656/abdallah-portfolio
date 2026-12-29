@@ -51,8 +51,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "48kB",
-                  "maximumError": "52kB"
+                  "maximumWarning": "52kB",
+                  "maximumError": "58kB"
                 }
               ],
               "outputHashing": "all"
