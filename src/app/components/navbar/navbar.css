@@ -428,3 +428,69 @@
 }
 
 @media (min-width:761px) and (max-width:1280px) { .nav-links{gap:clamp(8px,1vw,13px)} .nav-links a{font-size:.65rem} }
+
+
+/* Mobile navigation: visible menu control and a scroll-safe dropdown. */
+@media (max-width: 760px) {
+  .menu-button {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 1.05rem;
+  }
+
+  .language-toggle {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    font-size: .7rem;
+  }
+
+  .nav-links-wrap {
+    z-index: 60;
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid rgba(101, 255, 173, .08);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .42);
+    pointer-events: none;
+  }
+
+  .nav-links-wrap.is-open {
+    pointer-events: auto;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 0;
+    text-align: start;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 49px;
+    padding: 12px 13px;
+    font-size: .84rem;
+  }
+
+  .nav-tools {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .menu-button,
+  .language-toggle {
+    flex-basis: 39px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .nav-shell {
+    gap: 6px;
+  }
+}
