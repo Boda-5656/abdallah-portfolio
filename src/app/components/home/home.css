@@ -3869,3 +3869,12 @@
 .backend-request code { color:#d4f6df;font:600 .64rem/1.3 Consolas,monospace; }
 .backend-request small { margin-left:auto;color:#628b70;font:700 .48rem/1 Consolas,monospace;letter-spacing:.1em; }
 @media(max-width:600px) { .portfolio-preview-stage{padding:12px 15px;grid-template-columns:1fr .7fr}.portfolio-preview-copy strong{font-size:1.08rem}.portfolio-preview-avatar-wrap{height:125px}.portfolio-preview-avatar-wrap img{max-height:130px} }
+
+/* Real front-end project handoff */
+.frontend-real-project-link {
+  display:inline-flex;align-items:center;gap:9px;margin-top:13px;
+  color:#80e9a6;font:700 .58rem/1.3 Consolas,monospace;letter-spacing:.08em;
+  text-decoration:none;transition:color .22s ease,transform .22s ease;
+}
+.frontend-real-project-link:hover { color:#c9ffda;transform:translateX(3px); }
+@media(prefers-reduced-motion:reduce) { .frontend-real-project-link { transition:none!important; } }
