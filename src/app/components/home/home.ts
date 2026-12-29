@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { LanguageService } from '../../language.service';
 
@@ -9,15 +8,66 @@ import { LanguageService } from '../../language.service';
   styleUrl: './home.css'
 })
 export class Home {
-
   frontendFocus: 'code' | 'preview' = 'preview';
+
+  readonly certificates = [
+    {
+      id: 'csharp',
+      title: 'C#',
+      category: 'PROGRAMMING LANGUAGE',
+      categoryAr: 'لغة برمجة',
+      icon: 'bi-code-slash',
+      src: 'assets/certificate-BT-DA-CS-AS-AN-4-045.png',
+      alt: 'C Sharp course completion certificate',
+      altAr: 'شهادة إتمام دورة C Sharp'
+    },
+    {
+      id: 'aspnet-api',
+      title: 'ASP.NET Core API',
+      category: 'BACK-END / API DEVELOPMENT',
+      categoryAr: 'تطوير الأنظمة الخلفية وواجهات API',
+      icon: 'bi-diagram-3',
+      src: 'assets/certificate-BT-DA-CS-AS-AN-4-045%20(1).png',
+      alt: 'ASP.NET Core API course completion certificate',
+      altAr: 'شهادة إتمام دورة ASP.NET Core API'
+    },
+    {
+      id: 'angular',
+      title: 'Angular',
+      category: 'FRONT-END FRAMEWORK',
+      categoryAr: 'إطار عمل للواجهات الأمامية',
+      icon: 'bi-window',
+      src: 'assets/certificate-BT-DA-CS-AS-AN-4-045%20(2).png',
+      alt: 'Angular project completion certificate',
+      altAr: 'شهادة إتمام مشروع Angular'
+    },
+    {
+      id: 'database',
+      title: 'Database',
+      category: 'DATA MANAGEMENT',
+      categoryAr: 'إدارة البيانات',
+      icon: 'bi-database',
+      src: 'assets/certificate-BT-DA-CS-AS-AN-4-045%20(3).png',
+      alt: 'Database course completion certificate',
+      altAr: 'شهادة إتمام دورة قواعد البيانات'
+    }
+  ];
+
+  activeCertificateIndex = 0;
+
+  get activeCertificate() {
+    return this.certificates[this.activeCertificateIndex] ?? this.certificates[0];
+  }
+
+  selectCertificate(index: number): void {
+    if (index >= 0 && index < this.certificates.length) {
+      this.activeCertificateIndex = index;
+    }
+  }
 
   setFrontendFocus(view: 'code' | 'preview'): void {
     this.frontendFocus = view;
   }
 
-  constructor(
-    public language: LanguageService
-  ) {}
-
+  constructor(public language: LanguageService) {}
 }
