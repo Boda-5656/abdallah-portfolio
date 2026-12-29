@@ -436,3 +436,16 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* User-provided brand logo in the loading portal */
+.loader-logo {
+  width: 52%;
+  height: 52%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+  filter:
+    drop-shadow(0 0 14px rgba(101, 255, 173, .62))
+    drop-shadow(0 0 34px rgba(36, 217, 135, .34));
+}
