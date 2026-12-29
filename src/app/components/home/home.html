@@ -815,51 +815,22 @@
       </div>
 
       <div class="architecture-flow">
-
-        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 0" [attr.aria-pressed]="activeArchitectureLayer === 0" (click)="selectArchitectureLayer(0)">
-          <div class="architecture-icon"><i class="bi bi-display"></i></button>
-          <strong>{{ language.t("FRONT-END", "الواجهة الأمامية") }}</strong>
-          <small>Angular / TypeScript</small>
-          <span class="node-index">01</span>
-        </div>
-
-        <div class="architecture-connector">
-          <span></span>
-          <i class="bi bi-arrow-right"></i>
-        </div>
-
-        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 1" [attr.aria-pressed]="activeArchitectureLayer === 1" (click)="selectArchitectureLayer(1)">
-          <div class="architecture-icon"><i class="bi bi-diagram-3"></i></button>
-          <strong>{{ language.t("REST API", "واجهة REST API") }}</strong>
-          <small>HTTP / JSON</small>
-          <span class="node-index">02</span>
-        </div>
-
-        <div class="architecture-connector">
-          <span></span>
-          <i class="bi bi-arrow-right"></i>
-        </div>
-
-        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 2" [attr.aria-pressed]="activeArchitectureLayer === 2" (click)="selectArchitectureLayer(2)">
-          <div class="architecture-icon"><i class="bi bi-server"></i></button>
-          <strong>{{ language.t("BACK-END", "الواجهة الخلفية") }}</strong>
-          <small>C# / ASP.NET Core</small>
-          <span class="node-index">03</span>
-        </div>
-
-        <div class="architecture-connector">
-          <span></span>
-          <i class="bi bi-arrow-right"></i>
-        </div>
-
-        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 3" [attr.aria-pressed]="activeArchitectureLayer === 3" (click)="selectArchitectureLayer(3)">
-          <div class="architecture-icon"><i class="bi bi-database"></i></button>
-          <strong>{{ language.t("DATABASE", "قاعدة البيانات") }}</strong>
-          <small>SQL / Data</small>
-          <span class="node-index">04</span>
-        </div>
-
-      </div>
+  <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 0" [attr.aria-pressed]="activeArchitectureLayer === 0" (click)="selectArchitectureLayer(0)">
+    <span class="architecture-icon"><i class="bi bi-display"></i></span><strong>{{ language.t("FRONT-END", "الواجهة الأمامية") }}</strong><small>Angular / TypeScript</small><span class="node-index">01</span>
+  </button>
+  <div class="architecture-connector"><span></span><i class="bi bi-arrow-right"></i></div>
+  <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 1" [attr.aria-pressed]="activeArchitectureLayer === 1" (click)="selectArchitectureLayer(1)">
+    <span class="architecture-icon"><i class="bi bi-diagram-3"></i></span><strong>{{ language.t("REST API", "واجهة REST API") }}</strong><small>HTTP / JSON</small><span class="node-index">02</span>
+  </button>
+  <div class="architecture-connector"><span></span><i class="bi bi-arrow-right"></i></div>
+  <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 2" [attr.aria-pressed]="activeArchitectureLayer === 2" (click)="selectArchitectureLayer(2)">
+    <span class="architecture-icon"><i class="bi bi-server"></i></span><strong>{{ language.t("BACK-END", "الواجهة الخلفية") }}</strong><small>C# / ASP.NET Core</small><span class="node-index">03</span>
+  </button>
+  <div class="architecture-connector"><span></span><i class="bi bi-arrow-right"></i></div>
+  <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 3" [attr.aria-pressed]="activeArchitectureLayer === 3" (click)="selectArchitectureLayer(3)">
+    <span class="architecture-icon"><i class="bi bi-database"></i></span><strong>{{ language.t("DATABASE", "قاعدة البيانات") }}</strong><small>SQL / Data</small><span class="node-index">04</span>
+  </button>
+</div>
 
       <div class="architecture-layer-detail" aria-live="polite"><span>{{ language.isArabic ? 'تفاصيل الطبقة' : 'LAYER DETAILS' }} / 0{{ activeArchitectureLayer + 1 }}</span><strong>{{ language.isArabic ? activeArchitecture.titleAr : activeArchitecture.title }}</strong><p>{{ language.isArabic ? activeArchitecture.detailAr : activeArchitecture.detail }}</p></div>
       <div class="architecture-status">
@@ -881,7 +852,7 @@
 <div class="credential-archive" aria-labelledby="credentialArchiveTitle">
         <div class="credential-heading">
           <div class="credential-heading-copy">
-            <span class="credential-kicker">{{ language.isArabic ? '٠٥ / أرشيف التعلّم' : '05 / LEARNING ARCHIVE' }}</span>
+            <span class="credential-kicker">{{ language.isArabic ? '٠٦ / أرشيف التعلّم' : '06 / LEARNING ARCHIVE' }}</span>
             <h2 id="credentialArchiveTitle">
               {{ language.isArabic ? 'رحلة تعلّم' : 'Learning,' }}
               <span>{{ language.isArabic ? 'بنتائج ملموسة.' : 'made visible.' }}</span>
@@ -971,7 +942,7 @@
           </aside>
         </div>
       </div>
-<div class="stage-index">07 <span>/ 07</span></div></div></section>
+<div class="stage-index">06 <span>/ 07</span></div></div></section>
   <!-- 07 / FINAL TRANSMISSION -->
   <section class="scene-stage content-stage contact-stage" id="contact">
 
@@ -1083,7 +1054,7 @@
               class="contact-channel email-channel"
               href="mailto:Abdallahaiman2010@gmail.com">
 
-              <span class="channel-index">04</span>
+              <span class="channel-index">03</span>
               <span class="channel-icon"><i class="bi bi-envelope-at"></i></span>
 
               <span class="channel-copy">
@@ -1114,7 +1085,7 @@
         <a href="#hero">{{ language.t("BACK TO TOP", "العودة للأعلى") }} <i class="bi bi-arrow-up"></i></a>
       </footer>
 
-      <div class="stage-index">06 <span>/ 07</span></div>
+      <div class="stage-index">07 <span>/ 07</span></div>
 
     </div>
 
