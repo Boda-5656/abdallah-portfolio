@@ -1199,3 +1199,95 @@
     animation: none !important;
   }
 }
+
+
+/* ==========================================
+   DOUBLE-DOOR REVEAL
+   The panels stay hidden while loading, then
+   meet the viewer and slide apart to reveal
+   the portfolio underneath.
+========================================== */
+.loader-doors {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.loader-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.15%;
+  opacity: 0;
+  background:
+    linear-gradient(90deg, rgba(1, 5, 3, .99), rgba(4, 19, 11, .985) 72%, rgba(5, 24, 14, .99)),
+    #020704;
+  box-shadow: 0 0 45px rgba(0, 0, 0, .45);
+  will-change: transform, opacity;
+}
+
+.loader-door-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(133, 255, 185, .42);
+}
+
+.loader-door-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1px solid rgba(133, 255, 185, .42);
+  background:
+    linear-gradient(270deg, rgba(1, 5, 3, .99), rgba(4, 19, 11, .985) 72%, rgba(5, 24, 14, .99)),
+    #020704;
+}
+
+.loader-door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  opacity: .85;
+  background: linear-gradient(180deg, transparent 7%, rgba(155, 255, 194, .8) 48%, transparent 93%);
+  box-shadow: 0 0 20px rgba(101, 255, 173, .38);
+}
+
+.loader-door-left::after { right: 0; }
+.loader-door-right::after { left: 0; }
+
+.intro-loader.is-leaving {
+  animation: none;
+  pointer-events: none;
+}
+
+.intro-loader.is-leaving .loader-door-left {
+  animation: loader-door-left-open 920ms cubic-bezier(.76, 0, .18, 1) 460ms both;
+}
+
+.intro-loader.is-leaving .loader-door-right {
+  animation: loader-door-right-open 920ms cubic-bezier(.76, 0, .18, 1) 460ms both;
+}
+
+@keyframes loader-door-left-open {
+  0% { opacity: 0; transform: translateX(0) skewX(0); }
+  9% { opacity: 1; transform: translateX(0) skewX(0); }
+  23% { opacity: 1; transform: translateX(0) skewX(0); }
+  100% { opacity: 1; transform: translateX(-103%) skewX(-3deg); }
+}
+
+@keyframes loader-door-right-open {
+  0% { opacity: 0; transform: translateX(0) skewX(0); }
+  9% { opacity: 1; transform: translateX(0) skewX(0); }
+  23% { opacity: 1; transform: translateX(0) skewX(0); }
+  100% { opacity: 1; transform: translateX(103%) skewX(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader.is-leaving .loader-door-left,
+  .intro-loader.is-leaving .loader-door-right {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
