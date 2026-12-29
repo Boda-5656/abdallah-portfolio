@@ -20,6 +20,11 @@
     [class.is-leaving]="introLeaving()"
     [attr.aria-label]="(language.isArabic ? 'جارٍ تحميل التجربة' : 'Loading experience')">
 
+    <div class="loader-doors" aria-hidden="true">
+      <span class="loader-door loader-door-left"></span>
+      <span class="loader-door loader-door-right"></span>
+    </div>
+
     <div class="loader-code-field" aria-hidden="true">
       <div class="loader-code-stack loader-code-stack-1">
         <span class="loader-code-line" style="--row:0; --column:0">import &#123; Component, signal &#125; from '@angular/core';</span>
