@@ -67,7 +67,7 @@
 
             <span class="terminal-live">
               <i></i>
-              {{ language.t("LIVE SESSION", "جلسة مباشرة") }}
+              {{ language.t("INTERACTIVE DEMO", "عرض تفاعلي") }}
             </span>
           </div>
 
@@ -140,7 +140,7 @@
               </div>
 
               <div class="terminal-build-state">
-                <span>{{ language.t("BUILD STATE", "حالة البناء") }}</span>
+                <span>{{ language.t("SCENE STATUS", "حالة المشهد") }}</span>
                 <strong><i></i> {{ language.t("READY", "جاهز") }}</strong>
               </div>
             </div>
@@ -458,7 +458,7 @@
             <span class="frontend-tag-symbol">&lt;/&gt;</span>
 
             <span>
-              <strong>{{ language.t("LIVE PREVIEW", "معاينة مباشرة") }}</strong>
+              <strong>{{ language.t("UI CONCEPT PREVIEW", "معاينة توضيحية") }}</strong>
               <small>{{ language.t("CODE → EXPERIENCE", "من الكود إلى التجربة") }}</small>
             </span>
           </div>
@@ -566,7 +566,7 @@
 
             <div class="api-response">
               <span class="response-status">200 OK</span>
-              <span>{{ language.t("REQUEST SUCCESSFUL", "تم تنفيذ الطلب بنجاح") }}</span>
+              <span>{{ language.t("EXAMPLE RESPONSE", "استجابة توضيحية") }}</span>
               <span class="response-dot"></span>
             </div>
 
@@ -575,7 +575,11 @@
           <div class="api-flow">
             <span class="api-flow-line"></span>
             <span class="api-node"><i class="bi bi-arrow-left-right"></i> REST API</span>
-          </div>
+          </div><div class="backend-proof-panel"><div class="backend-proof-heading"><span>{{ language.t("EXAMPLE / API RESPONSE", "مثال / استجابة API") }}</span><span class="response-status">200 OK</span></div><pre aria-label="Example JSON API response"><code>{{ '{' }}
+  "id": 104,
+  "name": "Coffee",
+  "available": true
+{{ '}' }}</code></pre><p>{{ language.t("A simplified illustration of the data returned to the client.", "مثال مبسّط للبيانات التي يمكن أن تعود إلى التطبيق.") }}</p></div>
 
         </div>
 
@@ -607,7 +611,7 @@
         </div>
 
         <p>
-          {{ language.t("A selection of applications, experiments and digital products built with modern web technologies.", "مجموعة من التطبيقات والتجارب والمنتجات الرقمية التي بُنيت باستخدام تقنيات ويب حديثة.") }}
+          {{ language.t("Explore real builds, the technologies behind them and the decisions that shape each experience.", "استكشف تطبيقات فعلية والتقنيات المستخدمة فيها والقرارات التي شكّلت تجربة كل مشروع.") }}
         </p>
       </div>
 
@@ -628,7 +632,7 @@
             <h3>{{ language.t("Coffee Shop", "متجر القهوة") }}</h3>
 
             <p>
-              {{ language.t("A responsive coffee shop experience with a modern interface and clear user journey.", "تجربة متجر قهوة متجاوبة بواجهة عصرية ورحلة استخدام واضحة.") }}
+              {{ language.t("A responsive Angular coffee shop experience focused on clear navigation, product presentation and a smooth customer journey.", "تجربة متجر قهوة متجاوبة باستخدام Angular، مع تنظيم واضح للتنقل وعرض المنتجات ورحلة العميل.") }}
             </p>
 
             <div class="technology-tags">
@@ -693,7 +697,7 @@
             </div>
 
             <span class="project-number">PROJECT_002</span>
-            <span class="project-status building">{{ language.t("IN DEVELOPMENT", "قيد التطوير") }}</span>
+            <span class="project-status building">{{ language.t("LIVE", "منشور") }}</span>
 
           </div>
 
@@ -703,7 +707,7 @@
             <h3>{{ language.t("3D Developer Portfolio", "معرض أعمال مطوّر ثلاثي الأبعاد") }}</h3>
 
             <p>
-              {{ language.t("A cinematic digital environment combining 3D scenes, interactive code visuals and scroll-driven camera movement.", "بيئة رقمية سينمائية تجمع بين مشاهد ثلاثية الأبعاد وعناصر كود تفاعلية وحركة كاميرا مرتبطة بالتمرير.") }}
+              {{ language.t("The portfolio you are exploring: an Angular experience combining Three.js scenes, interactive code visuals and scroll-driven motion.", "هذا الموقع نفسه: تجربة Angular تجمع بين مشاهد Three.js وعناصر كود تفاعلية وحركة مرتبطة بالتمرير.") }}
             </p>
 
             <div class="technology-tags">
@@ -712,10 +716,7 @@
               <span>ANGULAR</span>
             </div>
 
-            <span class="project-link project-link-muted">
-              {{ language.t("CURRENT BUILD", "النسخة قيد التطوير") }}
-              <i class="bi bi-code-slash"></i>
-            </span>
+            <a class="project-link" href="https://abdallah-portfolio-sigma.vercel.app/" target="_blank" rel="noopener noreferrer">{{ language.t("VIEW LIVE PORTFOLIO", "عرض الموقع المنشور") }} <i class="bi bi-arrow-up-right"></i></a>
           </div>
 
         </article>
@@ -734,7 +735,7 @@
     <div class="stage-shell">
 
       <div class="section-topline">
-        <span>{{ language.t("04 / DEVELOPMENT WORKFLOW", "٠٤ / سير عمل التطوير") }}</span>
+        <span>{{ language.t("04 / PRODUCT DELIVERY WORKFLOW", "٠٤ / مراحل التنفيذ") }}</span>
         <span>{{ language.t("ENGINEERING PROCESS", "مراحل التنفيذ") }}</span>
       </div>
 
@@ -747,7 +748,7 @@
         </h2>
 
         <p>
-          {{ language.t("A clear development process that transforms an idea into a working digital experience.", "عملية تطوير واضحة تحوّل الفكرة إلى تجربة رقمية تعمل بكفاءة.") }}
+          {{ language.t("A repeatable process that takes a product from an initial idea to a tested, maintainable release.", "منهج عمل يحوّل الفكرة إلى منتج قابل للاختبار والصيانة والنشر.") }}
         </p>
       </div>
 
@@ -773,13 +774,9 @@
 
         <div class="workflow-arrow"><i class="bi bi-arrow-right"></i></div>
 
-        <article class="workflow-card">
-          <span class="workflow-number">03</span>
-          <div class="workflow-icon"><i class="bi bi-rocket-takeoff"></i></div>
-          <h3>{{ language.t("DEPLOY", "النشر") }}</h3>
-          <p>{{ language.t("Test, optimize and prepare the final application for users.", "اختبار التطبيق وتحسينه وتجهيزه للاستخدام.") }}</p>
-          <span class="workflow-command">$ deploy-app</span>
-        </article>
+        <article class="workflow-card"><span class="workflow-number">03</span><div class="workflow-icon"><i class="bi bi-shield-check"></i></div><h3>{{ language.t("TEST & REFINE", "الاختبار والتحسين") }}</h3><p>{{ language.t("Check responsive layouts, validate flows, fix edge cases and improve performance.", "اختبار الاستجابة، ومراجعة مسارات الاستخدام، ومعالجة الحالات الخاصة وتحسين الأداء.") }}</p><span class="workflow-command">$ npm test</span></article>
+<div class="workflow-arrow"><i class="bi bi-arrow-right"></i></div>
+<article class="workflow-card"><span class="workflow-number">04</span><div class="workflow-icon"><i class="bi bi-rocket-takeoff"></i></div><h3>{{ language.t("DEPLOY", "النشر") }}</h3><p>{{ language.t("Ship the verified build, monitor the release and keep improving.", "نشر النسخة التي تم التحقق منها، ومتابعة الإصدار، والاستمرار في التحسين.") }}</p><span class="workflow-command">$ deploy-app</span></article>
 
       </div>
 
@@ -819,8 +816,8 @@
 
       <div class="architecture-flow">
 
-        <div class="architecture-node">
-          <div class="architecture-icon"><i class="bi bi-display"></i></div>
+        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 0" [attr.aria-pressed]="activeArchitectureLayer === 0" (click)="selectArchitectureLayer(0)">
+          <div class="architecture-icon"><i class="bi bi-display"></i></button>
           <strong>{{ language.t("FRONT-END", "الواجهة الأمامية") }}</strong>
           <small>Angular / TypeScript</small>
           <span class="node-index">01</span>
@@ -831,8 +828,8 @@
           <i class="bi bi-arrow-right"></i>
         </div>
 
-        <div class="architecture-node">
-          <div class="architecture-icon"><i class="bi bi-diagram-3"></i></div>
+        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 1" [attr.aria-pressed]="activeArchitectureLayer === 1" (click)="selectArchitectureLayer(1)">
+          <div class="architecture-icon"><i class="bi bi-diagram-3"></i></button>
           <strong>{{ language.t("REST API", "واجهة REST API") }}</strong>
           <small>HTTP / JSON</small>
           <span class="node-index">02</span>
@@ -843,8 +840,8 @@
           <i class="bi bi-arrow-right"></i>
         </div>
 
-        <div class="architecture-node">
-          <div class="architecture-icon"><i class="bi bi-server"></i></div>
+        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 2" [attr.aria-pressed]="activeArchitectureLayer === 2" (click)="selectArchitectureLayer(2)">
+          <div class="architecture-icon"><i class="bi bi-server"></i></button>
           <strong>{{ language.t("BACK-END", "الواجهة الخلفية") }}</strong>
           <small>C# / ASP.NET Core</small>
           <span class="node-index">03</span>
@@ -855,8 +852,8 @@
           <i class="bi bi-arrow-right"></i>
         </div>
 
-        <div class="architecture-node">
-          <div class="architecture-icon"><i class="bi bi-database"></i></div>
+        <button type="button" class="architecture-node architecture-node-button" [class.is-selected]="activeArchitectureLayer === 3" [attr.aria-pressed]="activeArchitectureLayer === 3" (click)="selectArchitectureLayer(3)">
+          <div class="architecture-icon"><i class="bi bi-database"></i></button>
           <strong>{{ language.t("DATABASE", "قاعدة البيانات") }}</strong>
           <small>SQL / Data</small>
           <span class="node-index">04</span>
@@ -864,12 +861,24 @@
 
       </div>
 
+      <div class="architecture-layer-detail" aria-live="polite"><span>{{ language.isArabic ? 'تفاصيل الطبقة' : 'LAYER DETAILS' }} / 0{{ activeArchitectureLayer + 1 }}</span><strong>{{ language.isArabic ? activeArchitecture.titleAr : activeArchitecture.title }}</strong><p>{{ language.isArabic ? activeArchitecture.detailAr : activeArchitecture.detail }}</p></div>
       <div class="architecture-status">
         <span class="workflow-pulse"></span>
-        {{ language.t("DATA FLOW — CONNECTED", "تدفق البيانات — متصل") }}
+        {{ language.t("ARCHITECTURE OVERVIEW", "نظرة عامة على البنية") }}
       </div>
 
-      <section class="credential-archive" aria-labelledby="credentialArchiveTitle">
+      
+
+      <div class="stage-index">05 <span>/ 07</span></div>
+
+    </div>
+  </section>
+
+
+
+  <!-- 06 / CREDENTIAL ARCHIVE -->
+  <section class="scene-stage content-stage certificates-stage" id="certificates"><div class="stage-shell"><div class="section-topline"><span>{{ language.t("06 / VERIFIED LEARNING", "٠٦ / مسار التعلّم") }}</span><span>{{ language.t("CREDENTIAL ARCHIVE", "أرشيف الشهادات") }}</span></div>
+<div class="credential-archive" aria-labelledby="credentialArchiveTitle">
         <div class="credential-heading">
           <div class="credential-heading-copy">
             <span class="credential-kicker">{{ language.isArabic ? '٠٥ / أرشيف التعلّم' : '05 / LEARNING ARCHIVE' }}</span>
@@ -961,29 +970,23 @@
             </div>
           </aside>
         </div>
-      </section>
-
-      <div class="stage-index">05 <span>/ 07</span></div>
-
-    </div>
-  </section>
-
-
-  <!-- 06 / FINAL TRANSMISSION -->
+      </div>
+<div class="stage-index">07 <span>/ 07</span></div></div></section>
+  <!-- 07 / FINAL TRANSMISSION -->
   <section class="scene-stage content-stage contact-stage" id="contact">
 
     <div class="stage-shell">
 
       <div class="section-topline">
-        <span>{{ language.t("06 / FINAL TRANSMISSION", "٠٦ / ختام الرحلة") }}</span>
-        <span>{{ language.t("DIRECT CHANNELS / ONLINE", "قنوات التواصل / متاحة") }}</span>
+        <span>{{ language.t("07 / FINAL TRANSMISSION", "٠٧ / ختام الرحلة") }}</span>
+        <span>{{ language.t("PROFESSIONAL CONTACT", "قنوات التواصل المهنية") }}</span>
       </div>
 
       <div class="contact-experience">
 
         <div class="contact-copy">
 
-          <span class="section-kicker">{{ language.t("06 — THE NEXT CHAPTER STARTS HERE", "٠٦ — الفصل التالي يبدأ هنا") }}</span>
+          <span class="section-kicker">{{ language.t("07 — THE NEXT CHAPTER STARTS HERE", "٠٧ — الفصل التالي يبدأ هنا") }}</span>
 
           <h2>
             {{ language.t("Let's build", "لنبنِ") }}<br>
@@ -1031,7 +1034,7 @@
 
           <div class="contact-network-heading">
             <span><i class="bi bi-diagram-3"></i> {{ language.t("CHOOSE YOUR CHANNEL", "اختر وسيلة التواصل") }}</span>
-            <small>{{ language.t("4 CONNECTIONS", "٤ قنوات تواصل") }}</small>
+            <small>{{ language.t("3 CONNECTIONS", "٣ قنوات تواصل") }}</small>
           </div>
 
           <div class="contact-channel-grid">
@@ -1074,24 +1077,7 @@
 
             </a>
 
-            <a
-              class="contact-channel instagram-channel"
-              href="https://www.instagram.com/boda_alturky375/"
-              target="_blank"
-              rel="noopener noreferrer">
-
-              <span class="channel-index">03</span>
-              <span class="channel-icon"><i class="bi bi-instagram"></i></span>
-
-              <span class="channel-copy">
-                <small>{{ language.t("PERSONAL ACCOUNT", "حساب شخصي") }}</small>
-                <strong>Instagram</strong>
-                <em>@boda_alturky375</em>
-              </span>
-
-              <i class="bi bi-arrow-up-right channel-arrow"></i>
-
-            </a>
+            
 
             <a
               class="contact-channel email-channel"
@@ -1114,8 +1100,8 @@
 
           <div class="contact-network-footer">
             <span class="network-pulse"></span>
-            <span>{{ language.t("ALL CHANNELS READY", "جميع قنوات التواصل جاهزة") }}</span>
-            <span>{{ language.t("ENDPOINTS / 04", "قنوات الاتصال / ٠٤") }}</span>
+            <span>{{ language.t("PROFESSIONAL LINKS", "روابط التواصل المهنية") }}</span>
+            <span>{{ language.t("ENDPOINTS / 03", "قنوات الاتصال / ٠٣") }}</span>
           </div>
 
         </div>
