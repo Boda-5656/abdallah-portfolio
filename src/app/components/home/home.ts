@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { LanguageService } from '../../language.service';
 
 @Component({
@@ -63,6 +63,8 @@ export class Home {
   ];
 
   activeCertificateIndex = 0;
+  certificateLightboxOpen = false;
+  emailCopied = false;
 
   get activeCertificate() {
     return this.certificates[this.activeCertificateIndex] ?? this.certificates[0];
@@ -72,6 +74,34 @@ export class Home {
     if (index >= 0 && index < this.certificates.length) {
       this.activeCertificateIndex = index;
     }
+  }
+
+  openCertificateLightbox(): void {
+    this.certificateLightboxOpen = true;
+  }
+
+  closeCertificateLightbox(): void {
+    this.certificateLightboxOpen = false;
+  }
+
+  showNextCertificate(): void {
+    this.activeCertificateIndex = (this.activeCertificateIndex + 1) % this.certificates.length;
+  }
+
+  showPreviousCertificate(): void {
+    this.activeCertificateIndex = (this.activeCertificateIndex - 1 + this.certificates.length) % this.certificates.length;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapePressed(): void {
+    if (this.certificateLightboxOpen) this.closeCertificateLightbox();
+  }
+
+  copyEmail(): void {
+    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
+    navigator.clipboard.writeText('Abdallahaiman2010@gmail.com')
+      .then(() => this.emailCopied = true)
+      .catch(() => this.emailCopied = false);
   }
 
   setFrontendFocus(view: 'code' | 'preview'): void {
