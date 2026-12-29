@@ -869,89 +869,99 @@
         {{ language.t("DATA FLOW — CONNECTED", "تدفق البيانات — متصل") }}
       </div>
 
-      <div class="certificate-gallery">
+      <section class="credential-archive" aria-labelledby="credentialArchiveTitle">
+        <div class="credential-heading">
+          <div class="credential-heading-copy">
+            <span class="credential-kicker">{{ language.isArabic ? '٠٥ / أرشيف التعلّم' : '05 / LEARNING ARCHIVE' }}</span>
+            <h2 id="credentialArchiveTitle">
+              {{ language.isArabic ? 'رحلة تعلّم' : 'Learning,' }}
+              <span>{{ language.isArabic ? 'بنتائج ملموسة.' : 'made visible.' }}</span>
+            </h2>
+            <p>
+              {{ language.isArabic
+                ? 'محطات من رحلتي في تعلّم البرمجة وتطبيق المفاهيم في مجالات مختلفة.'
+                : 'A focused collection of milestones from my journey learning and applying software development.' }}
+            </p>
+          </div>
 
-        <div class="certificate-gallery-heading">
-          <span>{{ language.t("LEARNING & CERTIFICATIONS", "التعلّم والشهادات") }}</span>
-          <small>{{ language.t("04 / CERTIFICATES", "٠٤ / الشهادات") }}</small>
+          <div class="credential-total">
+            <strong>04</strong>
+            <span>{{ language.isArabic ? 'شهادات في الأرشيف' : 'RECORDS IN ARCHIVE' }}</span>
+            <small>C# <i></i> API <i></i> ANGULAR <i></i> DATA</small>
+          </div>
         </div>
 
-        <div class="certificate-card-grid">
+        <div class="credential-workspace">
+          <div class="credential-preview-panel">
+            <div class="credential-panel-topline">
+              <span><i class="bi bi-window-stack"></i> {{ language.isArabic ? 'معاينة المستند' : 'DOCUMENT PREVIEW' }}</span>
+              <span class="credential-live-state"><i></i> {{ language.isArabic ? 'الأصل متاح' : 'ORIGINAL AVAILABLE' }}</span>
+            </div>
 
-          <a
-            class="certificate-thumb"
-            href="assets/certificate-BT-DA-CS-AS-AN-4-045.png"
-            target="_blank"
-            rel="noopener noreferrer">
+            <a
+              class="credential-image-link"
+              [href]="activeCertificate.src"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="language.isArabic ? 'فتح الشهادة بحجمها الأصلي: ' + activeCertificate.title : 'Open original certificate: ' + activeCertificate.title">
+              <span class="credential-image-glow" aria-hidden="true"></span>
+              <img
+                class="credential-document"
+                [src]="activeCertificate.src"
+                [alt]="language.isArabic ? activeCertificate.altAr : activeCertificate.alt"
+                loading="lazy"
+                decoding="async">
+              <span class="credential-open-hint">
+                <i class="bi bi-arrows-fullscreen"></i>
+                {{ language.isArabic ? 'اضغط لعرض الحجم الكامل' : 'CLICK TO VIEW FULL SIZE' }}
+              </span>
+            </a>
 
-            <img
-              src="assets/certificate-BT-DA-CS-AS-AN-4-045.png"
-              [attr.alt]="language.t('C Sharp certificate', 'شهادة C Sharp')"
-              loading="lazy"
-              decoding="async">
+            <div class="credential-preview-caption">
+              <div>
+                <span>{{ language.isArabic ? 'الشهادة المختارة' : 'SELECTED RECORD' }} / 0{{ activeCertificateIndex + 1 }}</span>
+                <strong>{{ activeCertificate.title }}</strong>
+              </div>
+              <a
+                [href]="activeCertificate.src"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="language.isArabic ? 'فتح الشهادة الأصلية' : 'Open original certificate'">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
 
-            <span>C#</span>
-            <i class="bi bi-arrow-up-right"></i>
+          <aside class="credential-index" [attr.aria-label]="language.isArabic ? 'قائمة الشهادات' : 'Certificate index'">
+            <div class="credential-index-heading">
+              <span>{{ language.isArabic ? 'فهرس الشهادات' : 'ARCHIVE INDEX' }}</span>
+              <small>{{ language.isArabic ? 'اختر شهادة للمعاينة' : 'SELECT TO PREVIEW' }}</small>
+            </div>
 
-          </a>
+            @for (certificate of certificates; track certificate.id; let index = $index) {
+              <button
+                type="button"
+                class="credential-index-item"
+                [class.is-active]="activeCertificateIndex === index"
+                [attr.aria-pressed]="activeCertificateIndex === index"
+                (click)="selectCertificate(index)">
+                <span class="credential-index-number">0{{ index + 1 }}</span>
+                <span class="credential-index-icon"><i class="bi" [class]="certificate.icon"></i></span>
+                <span class="credential-index-copy">
+                  <strong>{{ certificate.title }}</strong>
+                  <small>{{ language.isArabic ? certificate.categoryAr : certificate.category }}</small>
+                </span>
+                <i class="bi bi-arrow-up-right credential-index-arrow"></i>
+              </button>
+            }
 
-
-          <a
-            class="certificate-thumb"
-            href="assets/certificate-BT-DA-CS-AS-AN-4-045%20(1).png"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            <img
-              src="assets/certificate-BT-DA-CS-AS-AN-4-045%20(1).png"
-              [attr.alt]="language.t('ASP.NET Core API certificate', 'شهادة ASP.NET Core API')"
-              loading="lazy"
-              decoding="async">
-
-            <span>ASP.NET CORE API</span>
-            <i class="bi bi-arrow-up-right"></i>
-
-          </a>
-
-
-          <a
-            class="certificate-thumb"
-            href="assets/certificate-BT-DA-CS-AS-AN-4-045%20(2).png"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            <img
-              src="assets/certificate-BT-DA-CS-AS-AN-4-045%20(2).png"
-              [attr.alt]="language.t('Angular certificate', 'شهادة Angular')"
-              loading="lazy"
-              decoding="async">
-
-            <span>ANGULAR</span>
-            <i class="bi bi-arrow-up-right"></i>
-
-          </a>
-
-
-          <a
-            class="certificate-thumb"
-            href="assets/certificate-BT-DA-CS-AS-AN-4-045%20(3).png"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            <img
-              src="assets/certificate-BT-DA-CS-AS-AN-4-045%20(3).png"
-              [attr.alt]="language.t('Database certificate', 'شهادة قواعد البيانات')"
-              loading="lazy"
-              decoding="async">
-
-            <span>DATABASE</span>
-            <i class="bi bi-arrow-up-right"></i>
-
-          </a>
-
+            <div class="credential-index-footer">
+              <span><i class="bi bi-mouse"></i> {{ language.isArabic ? 'اختر لعرض الشهادة' : 'SELECT A RECORD' }}</span>
+              <span>04 / 04</span>
+            </div>
+          </aside>
         </div>
-
-      </div>
+      </section>
 
       <div class="stage-index">05 <span>/ 07</span></div>
 
